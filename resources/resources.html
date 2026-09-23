@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeSphere | Safety Toolkit</title>
+
+    <link rel="stylesheet" href="resources.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Safe<span>Sphere</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../social-media-safety/privacy.html">Safety</a>
+        <a href="../digital-footprint/footprint.html">Footprint</a>
+        <a href="../scams/scams.html">Scams</a>
+        <a href="../quiz/quiz.html">Quiz</a>
+        <a href="resources.html" class="active">Resources</a>
+    </div>
+
+    <a href="../index.html#safety-check" class="nav-button">
+        Check My Safety
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            SAFESPHERE • SAFETY TOOLKIT
+        </div>
+
+        <h1>
+            Something happened
+            <span>online?</span>
+        </h1>
+
+        <p>
+            You don't always need more information.
+            Sometimes you need to know what to do next.
+            Choose a situation and we'll walk you through it.
+        </p>
+
+        <button class="hero-btn" onclick="scrollToToolkit()">
+            Find Help →
+        </button>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="assets/images/hero.jpg"
+             alt="Laptop and notebook on a desk">
+
+        <div class="image-note">
+            STOP • CHECK • ACT
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TOOLKIT -->
+
+<section class="toolkit-section" id="toolkit">
+
+    <div class="section-label">
+        WHAT DO YOU NEED HELP WITH?
+    </div>
+
+    <h2>
+        Start with the situation.
+    </h2>
+
+    <p class="section-intro">
+        Select the problem closest to what you're experiencing.
+        You can always come back and explore another one.
+    </p>
+
+
+    <div class="problem-grid">
+
+        <button class="problem-card"
+                onclick="showGuide('link', this)">
+
+            <span>🔗</span>
+
+            <strong>
+                I received a suspicious link
+            </strong>
+
+            <small>
+                Unknown links, login pages and strange messages
+            </small>
+
+        </button>
+
+
+        <button class="problem-card"
+                onclick="showGuide('scam', this)">
+
+            <span>🚨</span>
+
+            <strong>
+                I think it's a scam
+            </strong>
+
+            <small>
+                Prize, job, delivery, bank or payment scams
+            </small>
+
+        </button>
+
+
+        <button class="problem-card"
+                onclick="showGuide('hacked', this)">
+
+            <span>🔐</span>
+
+            <strong>
+                My account may be hacked
+            </strong>
+
+            <small>
+                Unknown login, changed password or suspicious activity
+            </small>
+
+        </button>
+
+
+        <button class="problem-card"
+                onclick="showGuide('bullying', this)">
+
+            <span>💬</span>
+
+            <strong>
+                Someone is bullying me
+            </strong>
+
+            <small>
+                Harassment, threats or repeated unwanted messages
+            </small>
+
+        </button>
+
+
+        <button class="problem-card"
+                onclick="showGuide('privacy', this)">
+
+            <span>👁️</span>
+
+            <strong>
+                I am worried about privacy
+            </strong>
+
+            <small>
+                Personal information, photos or location exposure
+            </small>
+
+        </button>
+
+
+        <button class="problem-card"
+                onclick="showGuide('otp', this)">
+
+            <span>🔑</span>
+
+            <strong>
+                Someone asked for my OTP
+            </strong>
+
+            <small>
+                OTPs, PINs, passwords and verification codes
+            </small>
+
+        </button>
+
+    </div>
+
+
+    <!-- GUIDE -->
+
+    <div class="guide" id="guide">
+
+        <div class="guide-header">
+
+            <div class="guide-icon" id="guideIcon">
+                🧭
+            </div>
+
+            <div>
+
+                <div class="guide-label">
+                    YOUR NEXT STEPS
+                </div>
+
+                <h3 id="guideTitle">
+                    Choose a situation above
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <p id="guideIntro" class="guide-intro">
+            Select a situation to see practical steps.
+        </p>
+
+
+        <div id="guideSteps" class="guide-steps"></div>
+
+
+        <div class="guide-warning" id="guideWarning">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHECKLIST -->
+
+<section class="checklist-section">
+
+    <div class="checklist-heading">
+
+        <div>
+
+            <div class="section-label">
+                INTERACTIVE CHECKLIST
+            </div>
+
+            <h2>
+                Before you click, post or reply.
+            </h2>
+
+        </div>
+
+        <p>
+            Use this quick checklist whenever something online
+            feels confusing, urgent or unusual.
+        </p>
+
+    </div>
+
+
+    <div class="checklist-box">
+
+        <div class="checklist-progress">
+
+            <div>
+
+                <strong>
+                    Safety check
+                </strong>
+
+                <span id="checkCount">
+                    0 / 7 completed
+                </span>
+
+            </div>
+
+            <div class="mini-progress">
+                <div id="miniProgress"></div>
+            </div>
+
+        </div>
+
+
+        <div class="check-items">
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I know who sent the message.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I checked the link or website carefully.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I am not being pressured to act quickly.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I am not being asked for a password, PIN or OTP.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I have independently verified the information.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I know what information I am sharing.
+                </span>
+            </label>
+
+
+            <label>
+                <input type="checkbox"
+                       onchange="updateChecklist()">
+                <span>
+                    I know what to do if something goes wrong.
+                </span>
+            </label>
+
+        </div>
+
+
+        <div id="checklistMessage"
+             class="checklist-message">
+
+            Complete the checklist to see your result.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REPORTING -->
+
+<section class="reporting-section">
+
+    <div class="section-label">
+        WHEN SOMETHING GOES WRONG
+    </div>
+
+    <h2>
+        Don't deal with it alone.
+    </h2>
+
+    <p class="reporting-intro">
+        Depending on the situation, you can block, report,
+        secure your account and seek help from trusted people
+        or appropriate authorities.
+    </p>
+
+
+    <div class="report-grid">
+
+        <div class="report-card">
+
+            <span>1</span>
+
+            <h3>Preserve evidence</h3>
+
+            <p>
+                Keep relevant screenshots, messages,
+                usernames, URLs or transaction details
+                when it is safe to do so.
+            </p>
+
+        </div>
+
+
+        <div class="report-card">
+
+            <span>2</span>
+
+            <h3>Use platform tools</h3>
+
+            <p>
+                Block or report abusive, suspicious or
+                fraudulent accounts through the platform.
+            </p>
+
+        </div>
+
+
+        <div class="report-card">
+
+            <span>3</span>
+
+            <h3>Tell someone you trust</h3>
+
+            <p>
+                If you feel threatened, pressured or unsure,
+                talk to a trusted person instead of handling
+                everything alone.
+            </p>
+
+        </div>
+
+
+        <div class="report-card">
+
+            <span>4</span>
+
+            <h3>Seek official help</h3>
+
+            <p>
+                For serious cybercrime or financial fraud,
+                use the appropriate official reporting channel.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INDIA RESOURCES -->
+
+<section class="official-section">
+
+    <div class="official-heading">
+
+        <div>
+
+            <div class="section-label">
+                INDIA • OFFICIAL RESOURCES
+            </div>
+
+            <h2>
+                Useful places to know.
+            </h2>
+
+        </div>
+
+        <p>
+            Save these resources for situations where you
+            need formal reporting or official information.
+        </p>
+
+    </div>
+
+
+    <div class="official-grid">
+
+        <a class="official-card"
+           href="https://www.cybercrime.gov.in/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <span>🇮🇳</span>
+
+            <h3>
+                National Cyber Crime Reporting Portal
+            </h3>
+
+            <p>
+                Government portal for reporting cybercrime
+                and related incidents in India.
+            </p>
+
+            <strong>
+                Visit portal ↗
+            </strong>
+
+        </a>
+
+
+        <a class="official-card"
+           href="https://www.cert-in.org.in/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <span>🛡️</span>
+
+            <h3>
+                CERT-In
+            </h3>
+
+            <p>
+                India's Computer Emergency Response Team
+                and official cybersecurity information source.
+            </p>
+
+            <strong>
+                Visit website ↗
+            </strong>
+
+        </a>
+
+
+        <a class="official-card"
+           href="https://www.rbi.org.in/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <span>🏦</span>
+
+            <h3>
+                Reserve Bank of India
+            </h3>
+
+            <p>
+                Official information and guidance relating
+                to banking and digital payment safety.
+            </p>
+
+            <strong>
+                Visit website ↗
+            </strong>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- QUICK REMINDER -->
+
+<section class="reminder">
+
+    <div class="reminder-inner">
+
+        <div class="reminder-icon">
+            ✦
+        </div>
+
+        <div>
+
+            <div class="section-label">
+                THE SAFESPHERE RULE
+            </div>
+
+            <h2>
+                Pause before you act.
+            </h2>
+
+            <p>
+                If a message makes you feel rushed, scared,
+                excited or pressured, take a moment to verify it.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        Know more. React smarter.
+    </h2>
+
+    <p>
+        Test your knowledge with real-life online situations.
+    </p>
+
+    <a href="../quiz/quiz.html">
+        Take the SafeSphere Quiz →
+    </a>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">
+        Safe<span>Sphere</span>
+    </div>
+
+    <p>
+        Learn • Think • Verify • Share Smart
+    </p>
+
+    <p class="copyright">
+        © 2026 SafeSphere • Social Media Safety & Digital Footprint Awareness
+    </p>
+
+</footer>
+
+
+<script src="resources.js"></script>
+
+</body>
+</html>

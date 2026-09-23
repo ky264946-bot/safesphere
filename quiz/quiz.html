@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeSphere | Safety Quiz</title>
+
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        SafeSphere
+    </div>
+
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../social-media-safety/privacy.html">Safety</a>
+        <a href="../digital-footprint/footprint.html">Footprint</a>
+        <a href="../scams/scams.html">Scams</a>
+        <a class="active" href="quiz.html">Quiz</a>
+        <a href="../resources/resources.html">Resources</a>
+    </div>
+
+</nav>
+
+
+<main>
+
+    <!-- =========================================
+         QUIZ HERO / INTRO
+    ========================================== -->
+
+    <section class="quiz-intro">
+
+        <div class="intro-text">
+
+            <span class="eyebrow">
+                SAFESPHERE CHALLENGE
+            </span>
+
+            <h1>
+                How safe are<br>
+                <span>your online choices?</span>
+            </h1>
+
+            <p>
+                Test yourself through real-life online situations.
+                Each section focuses on a different part of digital
+                safety and helps you understand your choices.
+            </p>
+
+            <div class="quiz-features">
+
+                <div>
+                    <strong>20</strong>
+                    <span>Questions</span>
+                </div>
+
+                <div>
+                    <strong>4</strong>
+                    <span>Sections</span>
+                </div>
+
+                <div>
+                    <strong>100</strong>
+                    <span>Safety Score</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+
+        <div class="intro-visual">
+
+            <div class="hero-image-card">
+
+                <img
+                    src="assets/images/hero.jpg"
+                    alt="Student learning about online safety"
+                >
+
+                <div class="image-overlay">
+                    <span>SAFE SPHERE</span>
+                    <strong>Think before you click.</strong>
+                </div>
+
+            </div>
+
+
+            <div class="floating-card card-one">
+                ✓ Think first
+            </div>
+
+            <div class="floating-card card-two">
+                🔍 Verify it
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         USER DETAILS
+    ========================================== -->
+
+    <section class="details-section" id="detailsSection">
+
+        <div class="section-label">
+            STEP 01
+        </div>
+
+        <h2>
+            Before we begin...
+        </h2>
+
+        <p class="section-description">
+            Tell us a little about yourself so your quiz result
+            can be recorded for our educational project analysis.
+        </p>
+
+
+        <div class="privacy-note">
+
+            <strong>
+                🔒 Your privacy matters
+            </strong>
+
+            <p>
+                We only ask for your name and age for this quiz.
+                We do not ask for passwords, social-media usernames,
+                phone numbers or other account details.
+            </p>
+
+        </div>
+
+
+        <form id="userForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="userName">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Enter your name"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="userAge">
+                        Your Age
+                    </label>
+
+                    <input
+                        type="number"
+                        id="userAge"
+                        placeholder="Enter your age"
+                        min="13"
+                        max="100"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="start-btn">
+
+                Start the Quiz →
+
+            </button>
+
+            <p
+                class="form-message"
+                id="formMessage">
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================================
+         QUIZ
+    ========================================== -->
+
+    <section
+        class="quiz-section hidden"
+        id="quizSection">
+
+        <div class="quiz-top">
+
+            <div>
+
+                <span
+                    class="section-label"
+                    id="sectionLabel">
+                    SECTION 01
+                </span>
+
+                <p id="sectionName">
+                    Social Media Safety
+                </p>
+
+                <small id="questionCounter">
+                    Question 1 of 5
+                </small>
+
+            </div>
+
+
+            <div class="score-badge">
+
+                SafePoints:
+                <span id="liveScore">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECTION PROGRESS -->
+
+        <div class="section-progress">
+
+            <div class="section-step active"
+                 id="step1">
+                1
+            </div>
+
+            <div class="section-line"></div>
+
+            <div class="section-step"
+                 id="step2">
+                2
+            </div>
+
+            <div class="section-line"></div>
+
+            <div class="section-step"
+                 id="step3">
+                3
+            </div>
+
+            <div class="section-line"></div>
+
+            <div class="section-step"
+                 id="step4">
+                4
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION PROGRESS -->
+
+        <div class="progress-container">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION CARD -->
+
+        <div class="question-card">
+
+            <div
+                class="question-topic"
+                id="questionTopic">
+                PRIVACY
+            </div>
+
+
+            <h2 id="questionText">
+                Question goes here
+            </h2>
+
+
+            <div
+                class="options"
+                id="optionsContainer">
+            </div>
+
+
+            <div
+                class="explanation hidden"
+                id="explanation">
+            </div>
+
+
+            <button
+                type="button"
+                class="next-btn hidden"
+                id="nextBtn">
+
+                Next Question →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SECTION RESULT
+    ========================================== -->
+
+    <section
+        class="section-result-section hidden"
+        id="sectionResultSection">
+
+        <div class="section-label">
+            SECTION COMPLETE
+        </div>
+
+
+        <div class="section-result-card">
+
+            <div class="section-result-icon">
+                ✓
+            </div>
+
+
+            <p id="sectionResultTitle">
+                Social Media Safety Complete
+            </p>
+
+
+            <div class="section-score">
+
+                <span id="sectionScore">
+                    0
+                </span>
+
+                <small>/5</small>
+
+            </div>
+
+
+            <h2 id="sectionResultHeading">
+                Good start!
+            </h2>
+
+
+            <p id="sectionResultMessage">
+                Your feedback will appear here.
+            </p>
+
+
+            <button
+                type="button"
+                class="next-section-btn"
+                id="nextSectionBtn">
+
+                Continue to Next Section →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL RESULT
+    ========================================== -->
+
+    <section
+        class="result-section hidden"
+        id="resultSection">
+
+        <div class="section-label">
+            FINAL RESULT
+        </div>
+
+
+        <div class="result-card">
+
+            <div class="result-icon">
+                ✓
+            </div>
+
+
+            <p class="result-greeting">
+
+                Well done,
+                <span id="resultName"></span>!
+
+            </p>
+
+
+            <h2>
+                Your SafeSphere Score
+            </h2>
+
+
+            <div class="score-display">
+
+                <span id="finalScore">
+                    0
+                </span>
+
+                <small>
+                    /100
+                </small>
+
+            </div>
+
+
+            <div
+                class="score-message"
+                id="scoreMessage">
+            </div>
+
+
+            <div class="result-stats">
+
+                <div>
+
+                    <strong id="correctAnswers">
+                        0
+                    </strong>
+
+                    <span>
+                        Correct
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong id="totalQuestions">
+                        20
+                    </strong>
+
+                    <span>
+                        Questions
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong id="resultAge">
+                        0
+                    </strong>
+
+                    <span>
+                        Your Age
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECTION BREAKDOWN -->
+
+            <div class="breakdown">
+
+                <h3>
+                    Your Section Results
+                </h3>
+
+
+                <div class="breakdown-grid">
+
+                    <div>
+                        <span>Social Media Safety</span>
+                        <strong id="safetyScore">0/5</strong>
+                    </div>
+
+                    <div>
+                        <span>Digital Footprint</span>
+                        <strong id="footprintScore">0/5</strong>
+                    </div>
+
+                    <div>
+                        <span>Scams</span>
+                        <strong id="scamScore">0/5</strong>
+                    </div>
+
+                    <div>
+                        <span>Account Security</span>
+                        <strong id="securityScore">0/5</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECOMMENDATION -->
+
+            <div class="review-box">
+
+                <h3>
+                    What should you explore next?
+                </h3>
+
+                <p id="recommendedModule">
+                    Explore SafeSphere to strengthen your
+                    online safety knowledge.
+                </p>
+
+
+                <a
+                    href="../resources/resources.html"
+                    class="resource-btn">
+
+                    Explore Resources →
+
+                </a>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="retry-btn"
+                id="retryBtn">
+
+                Take the Quiz Again
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        SafeSphere • Learn • Think • Verify • Share Smart
+    </p>
+
+</footer>
+
+
+<script src="quiz.js"></script>
+
+</body>
+
+</html>

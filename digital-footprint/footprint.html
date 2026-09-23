@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeSphere | Digital Footprint</title>
+
+    <link rel="stylesheet" href="footprint.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Safe<span>Sphere</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../social-media-safety/privacy.html">Safety</a>
+        <a href="footprint.html" class="active">Footprint</a>
+        <a href="../scams/scams.html">Scams</a>
+        <a href="../quiz/quiz.html">Quiz</a>
+        <a href="../resources/resources.html">Resources</a>
+    </div>
+
+    <a href="../index.html#safety-check" class="nav-button">
+        Check My Safety
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            SAFESPHERE • DIGITAL FOOTPRINT
+        </div>
+
+        <h1>
+            Every click leaves
+            <span>a trace.</span>
+        </h1>
+
+        <p>
+            Your digital footprint is the trail created by your
+            online activity. Some parts are intentional.
+            Others can be left behind without you noticing.
+        </p>
+
+        <button onclick="startFootprint()" class="hero-btn">
+            Explore Your Footprint ↓
+        </button>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="assets/images/hero.jpeg"
+             alt="Person using smartphone">
+
+        <div class="image-note">
+            POST • LIKE • COMMENT • LOCATION
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHAT IS FOOTPRINT -->
+
+<section class="intro">
+
+    <div class="section-label">
+        FIRST, UNDERSTAND THIS
+    </div>
+
+    <h2>
+        Your online life creates a trail.
+    </h2>
+
+    <p>
+        A digital footprint can include the things you deliberately
+        share as well as information created by your online activity.
+        One small action may not reveal much, but several actions
+        together can create a bigger picture.
+    </p>
+
+
+    <div class="footprint-trail">
+
+        <div class="trail-item">
+            <span>01</span>
+            <strong>POST</strong>
+        </div>
+
+        <div class="trail-line"></div>
+
+        <div class="trail-item">
+            <span>02</span>
+            <strong>COMMENT</strong>
+        </div>
+
+        <div class="trail-line"></div>
+
+        <div class="trail-item">
+            <span>03</span>
+            <strong>LIKE</strong>
+        </div>
+
+        <div class="trail-line"></div>
+
+        <div class="trail-item">
+            <span>04</span>
+            <strong>LOCATION</strong>
+        </div>
+
+        <div class="trail-line"></div>
+
+        <div class="trail-item final">
+            <span>05</span>
+            <strong>FOOTPRINT</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUILD FOOTPRINT -->
+
+<section class="builder-section" id="builder">
+
+    <div class="builder-heading">
+
+        <div>
+            <div class="section-label">
+                INTERACTIVE ACTIVITY
+            </div>
+
+            <h2>
+                Build a digital footprint.
+            </h2>
+        </div>
+
+        <p>
+            Meet Maya. Explore the choices she makes online.
+            Click each activity and see what someone could learn
+            from those small pieces of information.
+        </p>
+
+    </div>
+
+
+    <div class="builder-layout">
+
+        <!-- PERSON -->
+
+        <div class="person-card">
+
+            <div class="person-photo">
+                <img src="assets/images/social-media.jpg"
+                     alt="Student using social media">
+            </div>
+
+            <div class="person-info">
+
+                <span>MEET MAYA</span>
+
+                <h3>Maya, 20</h3>
+
+                <p>
+                    College student • Social media user
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITIES -->
+
+        <div class="activity-area">
+
+            <div class="activity-grid">
+
+                <button class="activity-card"
+                        onclick="revealFootprint('post', this)">
+
+                    <span class="activity-icon">📸</span>
+
+                    <strong>Posts a photo</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+
+                <button class="activity-card"
+                        onclick="revealFootprint('comment', this)">
+
+                    <span class="activity-icon">💬</span>
+
+                    <strong>Comments online</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+
+                <button class="activity-card"
+                        onclick="revealFootprint('tag', this)">
+
+                    <span class="activity-icon">🏷️</span>
+
+                    <strong>Gets tagged</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+
+                <button class="activity-card"
+                        onclick="revealFootprint('location', this)">
+
+                    <span class="activity-icon">📍</span>
+
+                    <strong>Shares location</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+
+                <button class="activity-card"
+                        onclick="revealFootprint('bio', this)">
+
+                    <span class="activity-icon">👤</span>
+
+                    <strong>Updates bio</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+
+                <button class="activity-card"
+                        onclick="revealFootprint('event', this)">
+
+                    <span class="activity-icon">🎓</span>
+
+                    <strong>Posts college event</strong>
+
+                    <small>Click to investigate</small>
+
+                </button>
+
+            </div>
+
+
+            <div class="reveal-box" id="revealBox">
+
+                <div class="reveal-top">
+
+                    <span id="revealIcon">👣</span>
+
+                    <div>
+                        <small>WHAT CAN THIS REVEAL?</small>
+                        <h3 id="revealTitle">
+                            Choose an activity
+                        </h3>
+                    </div>
+
+                </div>
+
+                <p id="revealText">
+                    Click any activity above to investigate Maya's
+                    digital footprint.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCOVERY COUNTER -->
+
+<section class="discovery-section">
+
+    <div class="discovery-content">
+
+        <div class="section-label">
+            YOUR DISCOVERY
+        </div>
+
+        <h2>
+            How much did you uncover?
+        </h2>
+
+        <p>
+            You have investigated
+            <strong id="discoveryCount">0</strong>
+            out of 6 activities.
+        </p>
+
+        <div class="discovery-bar">
+
+            <div id="discoveryProgress"></div>
+
+        </div>
+
+        <div class="discovery-result" id="discoveryResult">
+
+            Keep exploring Maya's online activity.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BEFORE AFTER -->
+
+<section class="comparison-section">
+
+    <div class="section-label">
+        THINK BEFORE YOU POST
+    </div>
+
+    <h2>
+        Same moment. Different footprint.
+    </h2>
+
+    <p class="comparison-intro">
+        Small changes in what you share can make a difference.
+    </p>
+
+
+    <div class="comparison-grid">
+
+        <div class="post-card risky">
+
+            <div class="post-label">
+                BEFORE
+            </div>
+
+            <div class="fake-post">
+
+                <div class="post-user">
+                    <div class="avatar">M</div>
+
+                    <div>
+                        <strong>Maya</strong>
+                        <small>2 min ago</small>
+                    </div>
+                </div>
+
+                <p>
+                    Finally home!
+                    <br>
+                    Here's my new apartment 🏠
+                    <br><br>
+                    <strong>Near Central Park, Mumbai</strong>
+                    <br>
+                    Moving in today!
+                </p>
+
+                <div class="post-warning">
+                    ⚠️ Too much information
+                </div>
+
+            </div>
+
+            <ul>
+                <li>Exact location</li>
+                <li>Current activity</li>
+                <li>Personal routine</li>
+            </ul>
+
+        </div>
+
+
+        <div class="arrow">
+            →
+        </div>
+
+
+        <div class="post-card safer">
+
+            <div class="post-label">
+                AFTER
+            </div>
+
+            <div class="fake-post">
+
+                <div class="post-user">
+                    <div class="avatar">M</div>
+
+                    <div>
+                        <strong>Maya</strong>
+                        <small>Yesterday</small>
+                    </div>
+                </div>
+
+                <p>
+                    New beginnings ✨
+                    <br><br>
+                    Finally settling into my new place.
+                    Feeling excited!
+                </p>
+
+                <div class="post-safe">
+                    ✓ Less identifying information
+                </div>
+
+            </div>
+
+            <ul>
+                <li>No exact location</li>
+                <li>No real-time update</li>
+                <li>Still shares the moment</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TIMELINE -->
+
+<section class="timeline-section">
+
+    <div class="section-label">
+        YOUR ONLINE TRAIL
+    </div>
+
+    <h2>
+        One day. Many traces.
+    </h2>
+
+    <p>
+        Imagine a normal day online. Notice how quickly small
+        actions can create a digital trail.
+    </p>
+
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <div class="time">8:30 AM</div>
+
+            <div class="dot"></div>
+
+            <div class="timeline-card">
+
+                <span>📍</span>
+
+                <h3>Location shared</h3>
+
+                <p>
+                    Maya checks into a café before college.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="time">11:15 AM</div>
+
+            <div class="dot"></div>
+
+            <div class="timeline-card">
+
+                <span>💬</span>
+
+                <h3>Comment posted</h3>
+
+                <p>
+                    She leaves a public comment on a trending post.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="time">3:00 PM</div>
+
+            <div class="dot"></div>
+
+            <div class="timeline-card">
+
+                <span>📸</span>
+
+                <h3>Photo uploaded</h3>
+
+                <p>
+                    A college event photo is added to her profile.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="time">8:45 PM</div>
+
+            <div class="dot"></div>
+
+            <div class="timeline-card">
+
+                <span>❤️</span>
+
+                <h3>Content liked</h3>
+
+                <p>
+                    She interacts with several public posts.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHALLENGE -->
+
+<section class="challenge-section">
+
+    <div class="challenge-card">
+
+        <div class="section-label">
+            QUICK CHALLENGE
+        </div>
+
+        <h2>
+            Which post would you think twice about?
+        </h2>
+
+        <p>
+            Imagine you are about to publish one of these.
+            Which one reveals the most information?
+        </p>
+
+
+        <div class="challenge-options">
+
+            <button onclick="answerChallenge(1)">
+                <span>📚</span>
+                <strong>
+                    "Finished my assignment!"
+                </strong>
+            </button>
+
+
+            <button onclick="answerChallenge(2)">
+                <span>🏠</span>
+                <strong>
+                    "Home alone until Sunday. Here's my address!"
+                </strong>
+            </button>
+
+
+            <button onclick="answerChallenge(3)">
+                <span>🎬</span>
+                <strong>
+                    "Movie night was fun!"
+                </strong>
+            </button>
+
+        </div>
+
+
+        <div id="challengeFeedback"
+             class="challenge-feedback">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TAKEAWAY -->
+
+<section class="takeaway">
+
+    <div class="takeaway-inner">
+
+        <div>
+            <div class="section-label">
+                REMEMBER
+            </div>
+
+            <h2>
+                Your digital footprint is part of your story.
+            </h2>
+        </div>
+
+        <p>
+            Before you post, ask yourself:
+            <strong>
+                What does this reveal about me?
+            </strong>
+            <br><br>
+            You don't need to disappear from the internet.
+            You just need to make intentional choices about
+            what you leave behind.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        Ready to test what you learned?
+    </h2>
+
+    <p>
+        Take the SafeSphere challenge and see how you respond
+        to real online situations.
+    </p>
+
+    <a href="../quiz/quiz.html">
+        Take the Quiz →
+    </a>
+
+</section>
+
+
+<footer>
+
+    <div class="footer-logo">
+        Safe<span>Sphere</span>
+    </div>
+
+    <p>
+        Learn • Think • Verify • Share Smart
+    </p>
+
+    <p class="copyright">
+        © 2026 SafeSphere • Social Media Safety & Digital Footprint Awareness
+    </p>
+
+</footer>
+
+
+<script src="footprint.js"></script>
+
+</body>
+</html>
