@@ -1181,9 +1181,7 @@ async function saveQuizResult(timeTaken) {
     try {
 
         const response =
-            await fetch(
-                "http://localhost:5000/api/quiz-results",
-                {
+            await fetch("https://safesphere-backend-c0tp.onrender.com/api/quiz-results", {
                     method: "POST",
 
                     headers: {
