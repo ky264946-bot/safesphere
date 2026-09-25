@@ -154,21 +154,26 @@
 </section>
 
 
-<!-- ================= SCAM TYPES ================= -->
+<!-- ================= COMMON SCAM PATTERNS ================= -->
 
 <section class="scam-types">
 
     <div class="scam-types-heading">
 
         <p class="module-label">
-            COMMON SCAMS
+            COMMON SCAM PATTERNS
         </p>
 
         <h2>
-            What could
-            show up
-            in your inbox?
+            Learn the pattern,
+            not just the example.
         </h2>
+
+        <p>
+            The message can change, but the pressure tactic
+            often stays the same. Recognising the pattern
+            helps you handle unfamiliar scams too.
+        </p>
 
     </div>
 
@@ -181,22 +186,25 @@
                 01
             </span>
 
-            <div class="scam-icon">
-                🎁
-            </div>
-
             <h3>
-                Fake Prize
+                The Unexpected Reward
             </h3>
 
             <p>
-                “Congratulations! You've won!”
-                A message asks you to click a link,
-                pay a fee or provide information.
+                You suddenly receive a prize, cashback,
+                lottery win or exclusive reward that you
+                never entered for.
             </p>
 
+            <div class="pattern-box">
+                <strong>Typical pressure</strong>
+                <span>
+                    "Claim now before your reward expires."
+                </span>
+            </div>
+
             <strong>
-                Watch for: unexpected rewards
+                Check: Did you actually enter or request it?
             </strong>
 
         </article>
@@ -208,22 +216,25 @@
                 02
             </span>
 
-            <div class="scam-icon">
-                💼
-            </div>
-
             <h3>
-                Fake Job
+                The Urgent Problem
             </h3>
 
             <p>
-                An attractive job or internship offer
-                asks for money, sensitive information
-                or unusual actions.
+                A message says your account, delivery,
+                payment or service has a problem and
+                demands immediate action.
             </p>
 
+            <div class="pattern-box">
+                <strong>Typical pressure</strong>
+                <span>
+                    "Act within 10 minutes or lose access."
+                </span>
+            </div>
+
             <strong>
-                Watch for: pressure or upfront payment
+                Check: Can you verify the problem independently?
             </strong>
 
         </article>
@@ -235,21 +246,25 @@
                 03
             </span>
 
-            <div class="scam-icon">
-                🔗
-            </div>
-
             <h3>
-                Phishing Link
+                The Attractive Opportunity
             </h3>
 
             <p>
-                A message claims that your account,
-                delivery or payment needs immediate attention.
+                A job, internship, investment, scholarship
+                or work-from-home opportunity promises
+                unusually attractive benefits.
             </p>
 
+            <div class="pattern-box">
+                <strong>Typical pressure</strong>
+                <span>
+                    "Pay a small fee to secure your position."
+                </span>
+            </div>
+
             <strong>
-                Watch for: suspicious links
+                Check: Is money or unusual information required upfront?
             </strong>
 
         </article>
@@ -261,24 +276,41 @@
                 04
             </span>
 
-            <div class="scam-icon">
-                👤
-            </div>
-
             <h3>
-                Impersonation
+                The Trusted Person
             </h3>
 
             <p>
-                Someone pretends to be a friend,
-                organisation or person you know.
+                Someone appears to be a friend, family member,
+                company representative or support agent and
+                makes an unusual request.
             </p>
 
+            <div class="pattern-box">
+                <strong>Typical pressure</strong>
+                <span>
+                    "Please don't call. I need you to do this now."
+                </span>
+            </div>
+
             <strong>
-                Watch for: unusual requests
+                Check: Verify using another trusted method.
             </strong>
 
         </article>
+
+    </div>
+
+
+    <div class="pattern-rule">
+
+        <span>REMEMBER</span>
+
+        <p>
+            A familiar name, logo or profile does not prove
+            that the message is genuine.
+            <strong>Verify independently.</strong>
+        </p>
 
     </div>
 
@@ -299,13 +331,15 @@
         </p>
 
         <h2>
-            Spot the scam.
+            Don't just spot
+            the red flag.
+            <span>Investigate it.</span>
         </h2>
 
         <p>
-            You received this message.
-            Don't answer immediately.
-            Investigate it first.
+            Read the message carefully. Select the warning
+            signs you can actually identify and then see
+            what those signs mean.
         </p>
 
     </div>
@@ -313,12 +347,15 @@
 
     <div class="message-investigation">
 
+
+        <!-- MESSAGE -->
+
         <div class="fake-message">
 
             <div class="message-top">
 
                 <div class="message-avatar">
-                    🎁
+                    RC
                 </div>
 
                 <div>
@@ -339,7 +376,9 @@
             <div class="message-body">
 
                 <p>
-                    🎉 CONGRATULATIONS!!!
+                    <strong>
+                        CONGRATULATIONS!
+                    </strong>
                 </p>
 
                 <p>
@@ -369,55 +408,88 @@
         </div>
 
 
+        <!-- INVESTIGATION PANEL -->
+
         <div class="red-flag-panel">
 
             <p class="module-label">
-                FIND THE RED FLAGS
+                INVESTIGATE THE MESSAGE
             </p>
 
             <p class="flag-instruction">
-                Click the warning signs you notice.
+                Select every warning sign you can find.
+                Then read what your choices reveal.
             </p>
 
 
             <div class="flag-options">
 
                 <button data-flag="reward">
-                    🎁 Unexpected reward
+                    <span>01</span>
+                    Unexpected reward
                 </button>
 
                 <button data-flag="urgency">
-                    ⏰ Artificial urgency
+                    <span>02</span>
+                    Artificial urgency
                 </button>
 
                 <button data-flag="link">
-                    🔗 Suspicious link
+                    <span>03</span>
+                    Unverified link
                 </button>
 
                 <button data-flag="information">
-                    🔐 Asking for personal details
+                    <span>04</span>
+                    Request for personal information
                 </button>
 
             </div>
 
 
-            <div class="flag-score">
+            <div class="investigation-result">
 
-                <span id="flag-count">
-                    0
-                </span>
+                <div class="flag-count-box">
+
+                    <span id="flag-count">
+                        0
+                    </span>
+
+                    <small>
+                        signs selected
+                    </small>
+
+                </div>
+
 
                 <div>
 
-                    <strong>
-                        red flags found
+                    <strong id="flag-message">
+                        Start by examining the message.
                     </strong>
 
-                    <p id="flag-message">
-                        Start investigating the message.
+                    <p id="flag-explanation">
+                        Look for pressure, unexpected requests,
+                        unusual links and requests for information.
                     </p>
 
                 </div>
+
+            </div>
+
+
+            <div
+                id="investigation-next"
+                class="investigation-next"
+            >
+
+                <strong>
+                    Your next safe move
+                </strong>
+
+                <p id="investigation-action">
+                    Select a warning sign to begin.
+                </p>
 
             </div>
 
@@ -542,7 +614,7 @@
             </span>
 
             <strong>
-                ⭐ 5.0
+                5.0
             </strong>
 
         </div>
@@ -562,19 +634,19 @@
         <div class="job-details">
 
             <span>
-                ⚡ Immediate selection
+                Immediate selection
             </span>
 
             <span>
-                💰 ₹999 registration fee
+                ₹999 registration fee
             </span>
 
             <span>
-                📱 Contact only through WhatsApp
+                Contact only through WhatsApp
             </span>
 
             <span>
-                📄 No official company website
+                No official company website
             </span>
 
         </div>
@@ -614,8 +686,8 @@
         </h2>
 
         <p>
-            Before responding to an unexpected message,
-            pause and check these things.
+            These checks turn "I think this is okay"
+            into a deliberate decision.
         </p>
 
     </div>
@@ -631,7 +703,7 @@
             >
 
             <span>
-                Do I recognise the sender?
+                Do I recognise the sender independently?
             </span>
 
         </label>
@@ -645,7 +717,7 @@
             >
 
             <span>
-                Is someone trying to rush me?
+                Is someone trying to rush or scare me?
             </span>
 
         </label>
@@ -659,7 +731,7 @@
             >
 
             <span>
-                Did I check the link or website?
+                Did I avoid trusting the message link?
             </span>
 
         </label>
@@ -673,7 +745,7 @@
             >
 
             <span>
-                Are they asking for money?
+                Did I stop before sending money or payment details?
             </span>
 
         </label>
@@ -687,7 +759,7 @@
             >
 
             <span>
-                Can I verify it independently?
+                Can I verify the request through an official source?
             </span>
 
         </label>
@@ -702,7 +774,7 @@
             <div>
 
                 <strong>
-                    safety check
+                    checks completed
                 </strong>
 
                 <p id="scam-check-message">
@@ -829,6 +901,198 @@
 </section>
 
 
+<!-- ================= SHARE EXPERIENCE ================= -->
+
+<section class="experience-section" id="share-experience">
+
+    <div class="experience-heading">
+
+        <p class="module-label">
+            REAL-LIFE LEARNING
+        </p>
+
+        <h2>
+            Have you ever
+            seen a scam?
+        </h2>
+
+        <p>
+            Share a short experience so other learners can
+            recognise similar situations. Do not include
+            passwords, OTPs, phone numbers, addresses,
+            account numbers or other private information.
+        </p>
+
+    </div>
+
+
+    <div class="experience-layout">
+
+        <form
+            id="experience-form"
+            class="experience-form"
+        >
+
+            <label>
+                Where did you encounter it?
+
+                <select id="experience-type" required>
+
+                    <option value="">
+                        Select one
+                    </option>
+
+                    <option value="message">
+                        Message / SMS
+                    </option>
+
+                    <option value="social-media">
+                        Social media
+                    </option>
+
+                    <option value="email">
+                        Email
+                    </option>
+
+                    <option value="job">
+                        Job / internship
+                    </option>
+
+                    <option value="shopping">
+                        Shopping / delivery
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+                What was the main warning sign?
+
+                <select id="experience-warning" required>
+
+                    <option value="">
+                        Select one
+                    </option>
+
+                    <option value="urgency">
+                        Urgency / pressure
+                    </option>
+
+                    <option value="money">
+                        Money request
+                    </option>
+
+                    <option value="link">
+                        Suspicious link
+                    </option>
+
+                    <option value="personal-info">
+                        Personal information request
+                    </option>
+
+                    <option value="impersonation">
+                        Someone pretending to be someone else
+                    </option>
+
+                    <option value="too-good">
+                        Too-good-to-be-true offer
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+                Your experience
+
+                <textarea
+                    id="experience-text"
+                    maxlength="500"
+                    placeholder="Example: I received a message saying my parcel would be cancelled unless I paid a small fee..."
+                    required
+                ></textarea>
+
+            </label>
+
+
+            <div class="experience-privacy">
+                Please keep your experience anonymous.
+                Do not mention names, phone numbers,
+                passwords, OTPs or financial details.
+            </div>
+
+
+            <button
+                type="submit"
+                class="experience-submit"
+            >
+                Share my experience
+            </button>
+
+
+            <p
+                id="experience-feedback"
+                class="experience-feedback"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+
+        <div class="experience-side">
+
+            <div class="experience-note">
+
+                <span>
+                    WHY SHARE?
+                </span>
+
+                <h3>
+                    One real-looking example can teach someone
+                    what to notice next time.
+                </h3>
+
+                <p>
+                    Your experience is stored as part of the
+                    SafeSphere educational project. It can help
+                    us understand which scam patterns people
+                    encounter.
+                </p>
+
+            </div>
+
+
+            <div class="experience-rule">
+
+                <strong>
+                    Keep it safe.
+                </strong>
+
+                <p>
+                    Describe the situation, not the private
+                    information involved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- ================= FINAL CHALLENGE ================= -->
 
 <section class="scam-final">
@@ -872,6 +1136,292 @@
         id="final-scam-feedback"
         class="final-scam-feedback"
     ></div>
+
+</section>
+
+
+<!-- ================= SCAM SAFETY TRACKER ================= -->
+
+<section
+    class="scam-tracker"
+    id="scam-tracker"
+>
+
+    <div class="tracker-heading">
+
+        <p class="module-label">
+            YOUR SAFETY TRACKER
+        </p>
+
+        <h2>
+            See what you
+            actually completed.
+        </h2>
+
+        <p>
+            This is an activity tracker, not a security score.
+            It shows the parts of the Scam module you explored
+            and the checks you completed.
+        </p>
+
+    </div>
+
+
+    <div class="tracker-layout">
+
+        <div class="tracker-progress">
+
+            <div class="tracker-progress-top">
+
+                <strong>
+                    Module progress
+                </strong>
+
+                <span id="tracker-percent">
+                    0%
+                </span>
+
+            </div>
+
+
+            <div class="tracker-bar">
+
+                <div
+                    id="tracker-progress-bar"
+                    class="tracker-progress-fill"
+                ></div>
+
+            </div>
+
+
+            <p id="tracker-status">
+                Start exploring the tools.
+            </p>
+
+        </div>
+
+
+        <div class="tracker-items">
+
+            <div
+                class="tracker-item"
+                id="tracker-investigation"
+            >
+
+                <span class="tracker-number">
+                    01
+                </span>
+
+                <div>
+
+                    <strong>
+                        Scam Investigation
+                    </strong>
+
+                    <p>
+                        Identified warning signs in a suspicious message.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-decision"
+            >
+
+                <span class="tracker-number">
+                    02
+                </span>
+
+                <div>
+
+                    <strong>
+                        Verify Before Acting
+                    </strong>
+
+                    <p>
+                        Chose an independent verification route.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-job"
+            >
+
+                <span class="tracker-number">
+                    03
+                </span>
+
+                <div>
+
+                    <strong>
+                        Opportunity Check
+                    </strong>
+
+                    <p>
+                        Investigated a suspicious internship offer.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-checklist"
+            >
+
+                <span class="tracker-number">
+                    04
+                </span>
+
+                <div>
+
+                    <strong>
+                        5-Second Check
+                    </strong>
+
+                    <p>
+                        Completed the practical verification checklist.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-scenarios"
+            >
+
+                <span class="tracker-number">
+                    05
+                </span>
+
+                <div>
+
+                    <strong>
+                        Everyday Scenarios
+                    </strong>
+
+                    <p>
+                        Explored at least one real-life situation.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-experience"
+            >
+
+                <span class="tracker-number">
+                    06
+                </span>
+
+                <div>
+
+                    <strong>
+                        Community Experience
+                    </strong>
+
+                    <p>
+                        Shared an anonymous scam-learning experience.
+                    </p>
+
+                </div>
+
+                <b>
+                    Optional
+                </b>
+
+            </div>
+
+
+            <div
+                class="tracker-item"
+                id="tracker-challenge"
+            >
+
+                <span class="tracker-number">
+                    07
+                </span>
+
+                <div>
+
+                    <strong>
+                        Final Challenge
+                    </strong>
+
+                    <p>
+                        Completed the final decision challenge.
+                    </p>
+
+                </div>
+
+                <b>
+                    Not started
+                </b>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="tracker-next">
+
+        <div>
+
+            <span>
+                YOUR NEXT STEP
+            </span>
+
+            <h3 id="tracker-next-title">
+                Keep practising the pause-check-verify habit.
+            </h3>
+
+        </div>
+
+        <p id="tracker-next-text">
+            Explore the tools above and your tracker will update automatically.
+        </p>
+
+    </div>
 
 </section>
 

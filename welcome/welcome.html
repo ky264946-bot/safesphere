@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | SafeSphere</title>
+
+    <link rel="stylesheet" href="welcome.css">
+</head>
+
+<body>
+
+    <main class="welcome-page">
+
+        <section class="welcome-card">
+
+            <div class="brand">
+                <div class="brand-icon">🛡️</div>
+                <h1>SafeSphere</h1>
+            </div>
+
+            <p class="tagline">
+                Social Media Safety & Digital Footprint Awareness
+            </p>
+
+            <div class="welcome-content">
+
+                <h2>Welcome to SafeSphere!</h2>
+
+                <p class="intro">
+                    Before you begin, tell us a little about yourself.
+                    Your responses will help us understand digital-safety
+                    awareness among participants.
+                </p>
+
+                <form id="participantForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="name">
+                            Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="ageGroup">
+                            Age Group <span>*</span>
+                        </label>
+
+                        <select id="ageGroup" name="ageGroup" required>
+                            <option value="">Select your age group</option>
+                            <option value="Under 13">Under 13</option>
+                            <option value="13-15">13–15</option>
+                            <option value="16-18">16–18</option>
+                            <option value="19-22">19–22</option>
+                            <option value="23+">23+</option>
+                            <option value="Prefer not to say">
+                                Prefer not to say
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="category">
+                            I am a <span>*</span>
+                        </label>
+
+                        <select id="category" name="category" required>
+                            <option value="">Select your category</option>
+                            <option value="School Student">
+                                School Student
+                            </option>
+                            <option value="College Student">
+                                College Student
+                            </option>
+                            <option value="Teacher">
+                                Teacher
+                            </option>
+                            <option value="Parent/Guardian">
+                                Parent/Guardian
+                            </option>
+                            <option value="Other">
+                                Other
+                            </option>
+                            <option value="Prefer not to say">
+                                Prefer not to say
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="institution">
+                            School / Institution Name
+                            <small>(Optional)</small>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="institution"
+                            name="institution"
+                            placeholder="Enter school or institution name"
+                        >
+                    </div>
+
+
+                    <div class="privacy-note">
+
+                        <div class="privacy-icon">🔒</div>
+
+                        <div>
+                            <strong>Your privacy matters</strong>
+
+                            <p>
+                                This information is collected only for our
+                                educational project and statistical analysis.
+                                Please do not enter passwords, OTPs, account
+                                credentials or other sensitive information.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="start-button">
+                        Start SafeSphere
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="welcome.js"></script>
+
+</body>
+</html>

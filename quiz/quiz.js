@@ -1,12 +1,224 @@
 // =====================================================
-// SAFESPHERE QUIZ QUESTIONS
+// SAFESPHERE QUIZ
+// =====================================================
+
+const API_URL =
+    "https://safesphere-backend-c0tp.onrender.com";
+
+const MODULE_NAME =
+    "Safety Quiz";
+
+
+// =====================================================
+// PARTICIPANT DATA
+// =====================================================
+
+function getParticipantData() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem("participantData")
+        ) || {};
+
+    } catch {
+
+        return {};
+
+    }
+
+}
+
+
+function getSessionId() {
+
+    const participant =
+        getParticipantData();
+
+    if (participant.participantId) {
+
+        return `participant-${participant.participantId}`;
+
+    }
+
+
+    let sessionId =
+        localStorage.getItem(
+            "safesphereSessionId"
+        );
+
+
+    if (!sessionId) {
+
+        sessionId =
+            `guest-${Date.now()}-${Math.random()
+                .toString(36)
+                .slice(2, 8)}`;
+
+        localStorage.setItem(
+            "safesphereSessionId",
+            sessionId
+        );
+
+    }
+
+
+    return sessionId;
+
+}
+
+
+// =====================================================
+// INTERACTION TRACKING
+// =====================================================
+
+async function saveInteraction(
+    activity,
+    action,
+    payload = {}
+) {
+
+    const participant =
+        getParticipantData();
+
+
+    const interactionData = {
+
+        /*
+         * Backend expects sessionId.
+         * Do not use session_id here.
+         */
+
+        sessionId:
+            getSessionId(),
+
+        name:
+            participant.name ||
+            userData.name ||
+            "Guest",
+
+        /*
+         * The Welcome page stores ageGroup,
+         * while the Quiz asks for numeric age.
+         *
+         * Use numeric age when available.
+         */
+
+        age:
+            userData.age ||
+            null,
+
+        module:
+            MODULE_NAME,
+
+        activity:
+            activity,
+
+        action:
+            action,
+
+        result:
+            JSON.stringify({
+
+                version: "3.0",
+
+                participant: {
+
+                    participantId:
+                        participant.participantId ||
+                        null,
+
+                    ageGroup:
+                        participant.ageGroup ||
+                        null,
+
+                    category:
+                        participant.category ||
+                        null
+
+                },
+
+                ...payload
+
+            })
+
+    };
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/interactions`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            interactionData
+                        )
+
+                }
+            );
+
+
+        const data =
+            await response
+                .json()
+                .catch(() => ({}));
+
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+
+            console.warn(
+                "Quiz interaction was not saved:",
+                data.message ||
+                `HTTP ${response.status}`
+            );
+
+            return;
+
+        }
+
+
+        console.log(
+            "✅ Quiz interaction saved:",
+            data
+        );
+
+    }
+
+    catch (error) {
+
+        /*
+         * Backend failure should never
+         * stop the Quiz from working.
+         */
+
+        console.warn(
+            "Quiz interaction tracking unavailable:",
+            error.message
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// QUIZ QUESTIONS
 // =====================================================
 
 const sections = [
-
-    // =================================================
-    // SOCIAL MEDIA SAFETY
-    // =================================================
 
     {
         name: "Social Media Safety",
@@ -112,10 +324,6 @@ const sections = [
     },
 
 
-    // =================================================
-    // DIGITAL FOOTPRINT
-    // =================================================
-
     {
         name: "Digital Footprint",
 
@@ -220,10 +428,6 @@ const sections = [
     },
 
 
-    // =================================================
-    // SCAMS
-    // =================================================
-
     {
         name: "Scams",
 
@@ -327,10 +531,6 @@ const sections = [
         ]
     },
 
-
-    // =================================================
-    // ACCOUNT SECURITY
-    // =================================================
 
     {
         name: "Account Security",
@@ -443,9 +643,11 @@ const sections = [
 // =====================================================
 
 let currentSection = 0;
+
 let currentQuestion = 0;
 
 let score = 0;
+
 let correctAnswers = 0;
 
 let sectionScores = [0, 0, 0, 0];
@@ -486,6 +688,11 @@ const userAge =
 const formMessage =
     document.getElementById("formMessage");
 
+const participantStatus =
+    document.getElementById(
+        "participantStatus"
+    );
+
 const sectionLabel =
     document.getElementById("sectionLabel");
 
@@ -518,6 +725,43 @@ const liveScore =
 
 
 // =====================================================
+// CONNECT WITH WELCOME PARTICIPANT DATA
+// =====================================================
+
+function loadParticipantData() {
+
+    const participant =
+        getParticipantData();
+
+
+    if (participant.name) {
+
+        userName.value =
+            participant.name;
+
+        participantStatus.classList.remove(
+            "hidden"
+        );
+
+    }
+
+    /*
+     * The Welcome page collects an age group,
+     * while the existing quiz database requires
+     * a numeric age.
+     *
+     * Therefore the Quiz continues asking for
+     * numeric age rather than inventing an age
+     * from the age group.
+     */
+
+}
+
+
+loadParticipantData();
+
+
+// =====================================================
 // START QUIZ
 // =====================================================
 
@@ -526,6 +770,7 @@ userForm.addEventListener(
     function(event) {
 
         event.preventDefault();
+
 
         const name =
             userName.value.trim();
@@ -552,34 +797,70 @@ userForm.addEventListener(
         }
 
 
-        userData.name = name;
-        userData.age = age;
+        userData.name =
+            name;
+
+        userData.age =
+            age;
+
 
         formMessage.textContent = "";
 
+
         currentSection = 0;
+
         currentQuestion = 0;
 
         score = 0;
+
         correctAnswers = 0;
 
-        sectionScores = [0, 0, 0, 0];
+        sectionScores =
+            [0, 0, 0, 0];
 
-        startTime = Date.now();
 
-        liveScore.textContent = "0";
+        startTime =
+            Date.now();
 
-        detailsSection.classList.add("hidden");
 
-        quizSection.classList.remove("hidden");
+        liveScore.textContent =
+            "0";
 
-        sectionResultSection.classList.add("hidden");
 
-        resultSection.classList.add("hidden");
+        detailsSection.classList.add(
+            "hidden"
+        );
+
+        quizSection.classList.remove(
+            "hidden"
+        );
+
+        sectionResultSection.classList.add(
+            "hidden"
+        );
+
+        resultSection.classList.add(
+            "hidden"
+        );
+
+
+        saveInteraction(
+            "quiz",
+            "started",
+            {
+                totalQuestions: 20,
+
+                sections: sections.map(
+                    section => section.name
+                )
+            }
+        );
+
 
         updateSectionProgress();
 
         loadQuestion();
+
 
         quizSection.scrollIntoView({
             behavior: "smooth"
@@ -622,12 +903,18 @@ function loadQuestion() {
         question.question;
 
 
-    optionsContainer.innerHTML = "";
+    optionsContainer.innerHTML =
+        "";
 
 
-    explanation.classList.add("hidden");
+    explanation.classList.add(
+        "hidden"
+    );
 
-    nextBtn.classList.add("hidden");
+
+    nextBtn.classList.add(
+        "hidden"
+    );
 
 
     const progress =
@@ -644,11 +931,17 @@ function loadQuestion() {
             const button =
                 document.createElement("button");
 
-            button.type = "button";
 
-            button.className = "option-btn";
+            button.type =
+                "button";
 
-            button.textContent = option;
+
+            button.className =
+                "option-btn";
+
+
+            button.textContent =
+                option;
 
 
             button.addEventListener(
@@ -664,7 +957,9 @@ function loadQuestion() {
             );
 
 
-            optionsContainer.appendChild(button);
+            optionsContainer.appendChild(
+                button
+            );
 
         }
     );
@@ -689,16 +984,14 @@ function checkAnswer(
 
 
     const buttons =
-        document.querySelectorAll(".option-btn");
+        document.querySelectorAll(
+            ".option-btn"
+        );
 
-
-    // Prevent selecting another answer
 
     buttons.forEach(
-        function(button) {
-
+        button => {
             button.disabled = true;
-
         }
     );
 
@@ -707,13 +1000,12 @@ function checkAnswer(
         selectedIndex === question.answer;
 
 
-    // =================================================
-    // CORRECT ANSWER
-    // =================================================
-
     if (isCorrect) {
 
-        selectedButton.classList.add("correct");
+        selectedButton.classList.add(
+            "correct"
+        );
+
 
         score += 5;
 
@@ -721,31 +1013,30 @@ function checkAnswer(
 
         sectionScores[currentSection]++;
 
-        liveScore.textContent = score;
+        liveScore.textContent =
+            score;
 
     }
 
-
-    // =================================================
-    // WRONG ANSWER
-    // =================================================
 
     else {
 
-        selectedButton.classList.add("wrong");
+        selectedButton.classList.add(
+            "wrong"
+        );
+
 
         buttons[
             question.answer
-        ].classList.add("correct");
+        ].classList.add(
+            "correct"
+        );
 
     }
 
 
-    // =================================================
-    // INTERACTIVE COMMENT
-    // =================================================
-
     explanation.innerHTML =
+
         `<strong>${
             isCorrect
                 ? "Good choice!"
@@ -755,12 +1046,37 @@ function checkAnswer(
         }`;
 
 
-    explanation.classList.remove("hidden");
+    explanation.classList.remove(
+        "hidden"
+    );
 
 
-    // Show next button
+    saveInteraction(
+        "quiz-question",
+        isCorrect
+            ? "correct"
+            : "incorrect",
+        {
 
-    nextBtn.classList.remove("hidden");
+            section:
+                section.name,
+
+            questionNumber:
+                currentQuestion + 1,
+
+            topic:
+                question.topic,
+
+            selectedCorrectly:
+                isCorrect
+
+        }
+    );
+
+
+    nextBtn.classList.remove(
+        "hidden"
+    );
 
 }
 
@@ -776,7 +1092,9 @@ nextBtn.addEventListener(
         currentQuestion++;
 
 
-        if (currentQuestion >= 5) {
+        if (
+            currentQuestion >= 5
+        ) {
 
             showSectionResult();
 
@@ -786,9 +1104,15 @@ nextBtn.addEventListener(
 
             loadQuestion();
 
+
             window.scrollTo({
-                top: quizSection.offsetTop - 80,
-                behavior: "smooth"
+
+                top:
+                    quizSection.offsetTop - 80,
+
+                behavior:
+                    "smooth"
+
             });
 
         }
@@ -810,9 +1134,14 @@ function showSectionResult() {
         sectionScores[currentSection];
 
 
-    quizSection.classList.add("hidden");
+    quizSection.classList.add(
+        "hidden"
+    );
 
-    sectionResultSection.classList.remove("hidden");
+
+    sectionResultSection.classList.remove(
+        "hidden"
+    );
 
 
     document.getElementById(
@@ -842,30 +1171,33 @@ function showSectionResult() {
     if (sectionScore === 5) {
 
         heading.textContent =
-            "Excellent work!";
+            "Strong understanding";
+
 
         message.textContent =
-            `You answered all 5 questions correctly in ${section.name}. You showed strong awareness in this area.`;
+            `You answered all 5 questions correctly in ${section.name}. Keep applying these habits in real situations.`;
 
     }
 
     else if (sectionScore >= 3) {
 
         heading.textContent =
-            "Good understanding!";
+            "Good understanding";
+
 
         message.textContent =
-            `You got ${sectionScore} out of 5 correct. You already know some important habits, but there are a few areas you can strengthen.`;
+            `You got ${sectionScore} out of 5 correct. You already have useful awareness, with a few areas worth revisiting.`;
 
     }
 
     else {
 
         heading.textContent =
-            "There is more to learn!";
+            "Worth exploring";
+
 
         message.textContent =
-            `You got ${sectionScore} out of 5 correct. Don't worry — this section shows you exactly what you can explore further on SafeSphere.`;
+            `You got ${sectionScore} out of 5 correct. Use this section as a guide for what to practise further on SafeSphere.`;
 
     }
 
@@ -882,16 +1214,37 @@ function showSectionResult() {
     ) {
 
         nextSectionBtn.textContent =
-            "See My Final Score →";
+            "See My Awareness Result";
 
     }
 
     else {
 
         nextSectionBtn.textContent =
-            "Continue to Next Section →";
+            "Continue to Next Section";
 
     }
+
+
+    saveInteraction(
+        "quiz-section",
+        "completed",
+        {
+
+            section:
+                section.name,
+
+            sectionNumber:
+                currentSection + 1,
+
+            correct:
+                sectionScore,
+
+            total:
+                5
+
+        }
+    );
 
 
     updateSectionProgress();
@@ -934,6 +1287,7 @@ document.getElementById(
         sectionResultSection.classList.add(
             "hidden"
         );
+
 
         quizSection.classList.remove(
             "hidden"
@@ -1010,6 +1364,209 @@ function updateSectionProgress() {
 
 
 // =====================================================
+// AWARENESS LEVEL
+// =====================================================
+
+function getAwarenessResult(
+    finalScore
+) {
+
+    if (finalScore >= 90) {
+
+        return {
+
+            level:
+                "Highly Aware",
+
+            message:
+                "Your answers show strong awareness across the main SafeSphere safety areas. Keep using the same pause, check and verify habits in real situations."
+
+        };
+
+    }
+
+
+    if (finalScore >= 75) {
+
+        return {
+
+            level:
+                "Well Aware",
+
+            message:
+                "You have a solid understanding of important online safety habits. A few weaker areas can become stronger through practical use of the SafeSphere modules."
+
+        };
+
+    }
+
+
+    if (finalScore >= 50) {
+
+        return {
+
+            level:
+                "Developing Awareness",
+
+            message:
+                "You already recognise some important online safety choices. Use your section results to identify the areas where a little more practice can help."
+
+        };
+
+    }
+
+
+    return {
+
+        level:
+            "Getting Started",
+
+        message:
+            "The quiz has highlighted several online safety concepts to explore. Use the SafeSphere modules as a practical learning path rather than treating the result as a final judgment."
+
+    };
+
+}
+
+
+// =====================================================
+// AREA ANALYSIS
+// =====================================================
+
+function getAreaAnalysis() {
+
+    const areaNames = [
+        "Social Media Safety",
+        "Digital Footprint",
+        "Scams",
+        "Account Security"
+    ];
+
+
+    let strongestIndex = 0;
+
+    let weakestIndex = 0;
+
+
+    for (
+        let i = 1;
+        i < sectionScores.length;
+        i++
+    ) {
+
+        if (
+            sectionScores[i] >
+            sectionScores[strongestIndex]
+        ) {
+
+            strongestIndex =
+                i;
+
+        }
+
+
+        if (
+            sectionScores[i] <
+            sectionScores[weakestIndex]
+        ) {
+
+            weakestIndex =
+                i;
+
+        }
+
+    }
+
+
+    return {
+
+        strongest:
+            areaNames[strongestIndex],
+
+        weakest:
+            areaNames[weakestIndex]
+
+    };
+
+}
+
+
+// =====================================================
+// NEXT STEP RECOMMENDATION
+// =====================================================
+
+function getNextStep(
+    weakestArea
+) {
+
+    const recommendations = {
+
+        "Social Media Safety": {
+
+            title:
+                "Review your Social Media Safety habits",
+
+            text:
+                "Revisit privacy settings, oversharing, tagging and safe posting decisions.",
+
+            link:
+                "../social-media-safety/privacy.html"
+
+        },
+
+
+        "Digital Footprint": {
+
+            title:
+                "Review your Digital Footprint",
+
+            text:
+                "Try the Footprint Self-Audit and Public Profile Combination Lab to understand what your online activity can reveal.",
+
+            link:
+                "../digital-footprint/footprint.html"
+
+        },
+
+
+        "Scams": {
+
+            title:
+                "Practise recognising scam patterns",
+
+            text:
+                "Try the Scam Investigation Lab and practise verifying unexpected requests before acting.",
+
+            link:
+                "../scams/scams.html"
+
+        },
+
+
+        "Account Security": {
+
+            title:
+                "Strengthen your Account Security habits",
+
+            text:
+                "Review password practices, two-factor authentication and unfamiliar account access.",
+
+            link:
+                "../resources/resources.html"
+
+        }
+
+    };
+
+
+    return recommendations[
+        weakestArea
+    ];
+
+}
+
+
+// =====================================================
 // FINISH QUIZ
 // =====================================================
 
@@ -1021,11 +1578,33 @@ function finishQuiz() {
         );
 
 
-    quizSection.classList.add("hidden");
+    quizSection.classList.add(
+        "hidden"
+    );
 
-    sectionResultSection.classList.add("hidden");
 
-    resultSection.classList.remove("hidden");
+    sectionResultSection.classList.add(
+        "hidden"
+    );
+
+
+    resultSection.classList.remove(
+        "hidden"
+    );
+
+
+    const awareness =
+        getAwarenessResult(score);
+
+
+    const areas =
+        getAreaAnalysis();
+
+
+    const nextStep =
+        getNextStep(
+            areas.weakest
+        );
 
 
     document.getElementById(
@@ -1055,8 +1634,44 @@ function finishQuiz() {
     document.getElementById(
         "totalQuestions"
     ).textContent =
-        20;
+        "20";
 
+
+    // =================================================
+    // AWARENESS
+    // =================================================
+
+    document.getElementById(
+        "awarenessLevel"
+    ).textContent =
+        awareness.level;
+
+
+    document.getElementById(
+        "awarenessMessage"
+    ).textContent =
+        awareness.message;
+
+
+    // =================================================
+    // AREA ANALYSIS
+    // =================================================
+
+    document.getElementById(
+        "strongestArea"
+    ).textContent =
+        areas.strongest;
+
+
+    document.getElementById(
+        "focusArea"
+    ).textContent =
+        areas.weakest;
+
+
+    // =================================================
+    // SECTION SCORES
+    // =================================================
 
     document.getElementById(
         "safetyScore"
@@ -1082,64 +1697,148 @@ function finishQuiz() {
         `${sectionScores[3]}/5`;
 
 
-    const message =
-        document.getElementById(
-            "scoreMessage"
+    // =================================================
+    // NEXT STEP
+    // =================================================
+
+    document.getElementById(
+        "recommendedTitle"
+    ).textContent =
+        nextStep.title;
+
+
+    document.getElementById(
+        "recommendedModule"
+    ).textContent =
+        nextStep.text;
+
+
+    const resourceButton =
+        document.querySelector(
+            ".resource-btn"
         );
 
 
-    const recommendation =
-        document.getElementById(
-            "recommendedModule"
-        );
+    if (resourceButton) {
+
+        resourceButton.textContent =
+            "Explore This Area";
 
 
-    if (score >= 90) {
-
-        message.textContent =
-            "Excellent! Your answers show strong awareness of privacy, scams, digital footprints and account security.";
-
-        recommendation.textContent =
-            "You can now challenge yourself further by exploring the real-life activities across SafeSphere.";
-
-    }
-
-    else if (score >= 75) {
-
-        message.textContent =
-            "Great job! You have a good understanding of online safety, with a few areas that can still be improved.";
-
-        recommendation.textContent =
-            "Explore the sections where you scored lower and try their interactive activities.";
-
-    }
-
-    else if (score >= 50) {
-
-        message.textContent =
-            "Good start! The quiz has highlighted some important online safety habits that you can strengthen.";
-
-        recommendation.textContent =
-            "Explore the Safety, Digital Footprint and Scams sections to build stronger awareness.";
-
-    }
-
-    else {
-
-        message.textContent =
-            "This quiz has shown you a few areas worth learning more about. That is exactly what SafeSphere is here for.";
-
-        recommendation.textContent =
-            "Start exploring SafeSphere step by step and learn how to recognise safer online choices.";
+        resourceButton.href =
+            nextStep.link;
 
     }
 
 
     // =================================================
-    // SAVE ONLY FINAL QUIZ RESULT
+    // SAVE QUIZ RESULT
     // =================================================
 
-    saveQuizResult(timeTaken);
+    saveQuizResult(
+        timeTaken,
+        awareness.level,
+        areas
+    );
+
+
+    // =================================================
+    // SAVE FINAL INTERACTION
+    // =================================================
+
+    saveInteraction(
+        "quiz",
+        "completed",
+        {
+
+            score:
+                score,
+
+            totalQuestions:
+                20,
+
+            correctAnswers:
+                correctAnswers,
+
+            percentage:
+                score,
+
+            awarenessLevel:
+                awareness.level,
+
+            strongestArea:
+                areas.strongest,
+
+            focusArea:
+                areas.weakest,
+
+            sectionScores: {
+
+                socialMediaSafety:
+                    sectionScores[0],
+
+                digitalFootprint:
+                    sectionScores[1],
+
+                scams:
+                    sectionScores[2],
+
+                accountSecurity:
+                    sectionScores[3]
+
+            },
+
+            timeTaken:
+                timeTaken
+
+        }
+    );
+
+
+    // =================================================
+    // LOCAL BACKUP
+    // =================================================
+
+    try {
+
+        localStorage.setItem(
+            "safesphereQuizResult",
+            JSON.stringify({
+
+                name:
+                    userData.name,
+
+                score:
+                    score,
+
+                correctAnswers:
+                    correctAnswers,
+
+                awarenessLevel:
+                    awareness.level,
+
+                strongestArea:
+                    areas.strongest,
+
+                focusArea:
+                    areas.weakest,
+
+                sectionScores:
+                    sectionScores,
+
+                completedAt:
+                    new Date().toISOString()
+
+            })
+        );
+
+    }
+
+    catch {
+
+        // Ignore localStorage errors
+
+    }
 
 
     resultSection.scrollIntoView({
@@ -1150,10 +1849,14 @@ function finishQuiz() {
 
 
 // =====================================================
-// SAVE FINAL QUIZ RESULT TO MYSQL
+// SAVE QUIZ RESULT TO MYSQL
 // =====================================================
 
-async function saveQuizResult(timeTaken) {
+async function saveQuizResult(
+    timeTaken,
+    awarenessLevel,
+    areas
+) {
 
     const result = {
 
@@ -1181,7 +1884,10 @@ async function saveQuizResult(timeTaken) {
     try {
 
         const response =
-            await fetch("https://safesphere-backend-c0tp.onrender.com/api/quiz-results", {
+            await fetch(
+                `${API_URL}/api/quiz-results`,
+                {
+
                     method: "POST",
 
                     headers: {
@@ -1191,39 +1897,50 @@ async function saveQuizResult(timeTaken) {
 
                     body:
                         JSON.stringify(result)
+
                 }
             );
 
 
         const data =
-            await response.json();
+            await response
+                .json()
+                .catch(() => ({}));
 
 
-        if (data.success) {
+        if (
+            !response.ok ||
+            !data.success
+        ) {
 
-            console.log(
-                "✅ Quiz result saved:",
-                data
+            console.warn(
+                "Quiz result was not saved:",
+                data.message ||
+                `HTTP ${response.status}`
             );
+
+            return;
 
         }
 
-        else {
 
-            console.error(
-                "❌ Quiz result was not saved:",
-                data
-            );
-
-        }
+        console.log(
+            "✅ Quiz result saved:",
+            data
+        );
 
     }
 
     catch (error) {
 
-        console.error(
-            "❌ Cannot connect to SafeSphere backend:",
-            error
+        /*
+         * Keep the Quiz working even if
+         * the backend is temporarily unavailable.
+         */
+
+        console.warn(
+            "Quiz result could not be saved:",
+            error.message
         );
 
     }
@@ -1285,7 +2002,8 @@ document.getElementById(
             userData.age;
 
 
-        formMessage.textContent = "";
+        formMessage.textContent =
+            "";
 
 
         detailsSection.scrollIntoView({

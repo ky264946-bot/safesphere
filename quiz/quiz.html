@@ -32,9 +32,9 @@
 
 <main>
 
-    <!-- =========================================
-         QUIZ HERO / INTRO
-    ========================================== -->
+    <!-- ================================
+         HERO
+    ================================= -->
 
     <section class="quiz-intro">
 
@@ -45,14 +45,15 @@
             </span>
 
             <h1>
-                How safe are<br>
+                How aware are<br>
                 <span>your online choices?</span>
             </h1>
 
             <p>
                 Test yourself through real-life online situations.
-                Each section focuses on a different part of digital
-                safety and helps you understand your choices.
+                The quiz brings together what you learned about
+                social media safety, digital footprints, scams and
+                account security.
             </p>
 
             <div class="quiz-features">
@@ -64,12 +65,12 @@
 
                 <div>
                     <strong>4</strong>
-                    <span>Sections</span>
+                    <span>Safety Areas</span>
                 </div>
 
                 <div>
                     <strong>100</strong>
-                    <span>Safety Score</span>
+                    <span>Maximum Points</span>
                 </div>
 
             </div>
@@ -77,11 +78,9 @@
         </div>
 
 
-        <!-- HERO IMAGE -->
-
         <div class="intro-visual">
 
-            <div class="hero-image-card">
+            <div class="quiz-hero-image">
 
                 <img
                     src="assets/images/hero.jpg"
@@ -95,13 +94,12 @@
 
             </div>
 
-
             <div class="floating-card card-one">
-                ✓ Think first
+                Think first
             </div>
 
             <div class="floating-card card-two">
-                🔍 Verify it
+                Verify it
             </div>
 
         </div>
@@ -109,9 +107,9 @@
     </section>
 
 
-    <!-- =========================================
-         USER DETAILS
-    ========================================== -->
+    <!-- ================================
+         DETAILS
+    ================================= -->
 
     <section class="details-section" id="detailsSection">
 
@@ -120,25 +118,38 @@
         </div>
 
         <h2>
-            Before we begin...
+            Before we begin
         </h2>
 
         <p class="section-description">
-            Tell us a little about yourself so your quiz result
-            can be recorded for our educational project analysis.
+            Your quiz result is recorded as part of the SafeSphere
+            educational project. Your participant details from the
+            Welcome page are used where available.
         </p>
+
+
+        <div class="participant-status hidden" id="participantStatus">
+
+            <strong>Participant details found</strong>
+
+            <p>
+                Your SafeSphere participant information is already
+                connected to this quiz.
+            </p>
+
+        </div>
 
 
         <div class="privacy-note">
 
             <strong>
-                🔒 Your privacy matters
+                Your privacy matters
             </strong>
 
             <p>
-                We only ask for your name and age for this quiz.
-                We do not ask for passwords, social-media usernames,
-                phone numbers or other account details.
+                Never enter passwords, OTPs, bank details,
+                private messages, social-media credentials or
+                other sensitive information.
             </p>
 
         </div>
@@ -189,7 +200,7 @@
                 type="submit"
                 class="start-btn">
 
-                Start the Quiz →
+                Start the Quiz
 
             </button>
 
@@ -203,9 +214,9 @@
     </section>
 
 
-    <!-- =========================================
+    <!-- ================================
          QUIZ
-    ========================================== -->
+    ================================= -->
 
     <section
         class="quiz-section hidden"
@@ -235,9 +246,7 @@
             <div class="score-badge">
 
                 SafePoints:
-                <span id="liveScore">
-                    0
-                </span>
+                <span id="liveScore">0</span>
 
             </div>
 
@@ -248,29 +257,25 @@
 
         <div class="section-progress">
 
-            <div class="section-step active"
-                 id="step1">
+            <div class="section-step active" id="step1">
                 1
             </div>
 
             <div class="section-line"></div>
 
-            <div class="section-step"
-                 id="step2">
+            <div class="section-step" id="step2">
                 2
             </div>
 
             <div class="section-line"></div>
 
-            <div class="section-step"
-                 id="step3">
+            <div class="section-step" id="step3">
                 3
             </div>
 
             <div class="section-line"></div>
 
-            <div class="section-step"
-                 id="step4">
+            <div class="section-step" id="step4">
                 4
             </div>
 
@@ -322,7 +327,7 @@
                 class="next-btn hidden"
                 id="nextBtn">
 
-                Next Question →
+                Next Question
 
             </button>
 
@@ -331,9 +336,9 @@
     </section>
 
 
-    <!-- =========================================
+    <!-- ================================
          SECTION RESULT
-    ========================================== -->
+    ================================= -->
 
     <section
         class="section-result-section hidden"
@@ -343,46 +348,38 @@
             SECTION COMPLETE
         </div>
 
-
         <div class="section-result-card">
 
             <div class="section-result-icon">
                 ✓
             </div>
 
-
             <p id="sectionResultTitle">
                 Social Media Safety Complete
             </p>
 
-
             <div class="section-score">
 
-                <span id="sectionScore">
-                    0
-                </span>
+                <span id="sectionScore">0</span>
 
                 <small>/5</small>
 
             </div>
 
-
             <h2 id="sectionResultHeading">
                 Good start!
             </h2>
 
-
             <p id="sectionResultMessage">
                 Your feedback will appear here.
             </p>
-
 
             <button
                 type="button"
                 class="next-section-btn"
                 id="nextSectionBtn">
 
-                Continue to Next Section →
+                Continue to Next Section
 
             </button>
 
@@ -391,9 +388,9 @@
     </section>
 
 
-    <!-- =========================================
+    <!-- ================================
          FINAL RESULT
-    ========================================== -->
+    ================================= -->
 
     <section
         class="result-section hidden"
@@ -412,34 +409,73 @@
 
 
             <p class="result-greeting">
-
                 Well done,
-                <span id="resultName"></span>!
-
+                <span id="resultName"></span>.
             </p>
 
 
             <h2>
-                Your SafeSphere Score
+                How aware are you?
             </h2>
 
 
             <div class="score-display">
 
-                <span id="finalScore">
-                    0
-                </span>
+                <span id="finalScore">0</span>
 
-                <small>
-                    /100
-                </small>
+                <small>/100</small>
 
             </div>
 
 
-            <div
-                class="score-message"
-                id="scoreMessage">
+            <!-- AWARENESS RESULT -->
+
+            <div class="awareness-card">
+
+                <span class="awareness-label">
+                    YOUR AWARENESS LEVEL
+                </span>
+
+                <h3 id="awarenessLevel">
+                    Developing Awareness
+                </h3>
+
+                <p id="awarenessMessage">
+                    Your result will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- PRACTICAL TAKEAWAY -->
+
+            <div class="awareness-takeaway">
+
+                <div>
+
+                    <span class="takeaway-label">
+                        YOUR STRONGEST AREA
+                    </span>
+
+                    <strong id="strongestArea">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span class="takeaway-label">
+                        AREA TO REVISIT
+                    </span>
+
+                    <strong id="focusArea">
+                        —
+                    </strong>
+
+                </div>
+
             </div>
 
 
@@ -491,48 +527,91 @@
             <div class="breakdown">
 
                 <h3>
-                    Your Section Results
+                    Your SafeSphere Areas
                 </h3>
 
 
                 <div class="breakdown-grid">
 
-                    <div>
-                        <span>Social Media Safety</span>
-                        <strong id="safetyScore">0/5</strong>
-                    </div>
+                    <a
+                        href="../social-media-safety/privacy.html"
+                        class="breakdown-item">
 
-                    <div>
-                        <span>Digital Footprint</span>
-                        <strong id="footprintScore">0/5</strong>
-                    </div>
+                        <span>
+                            Social Media Safety
+                        </span>
 
-                    <div>
-                        <span>Scams</span>
-                        <strong id="scamScore">0/5</strong>
-                    </div>
+                        <strong id="safetyScore">
+                            0/5
+                        </strong>
 
-                    <div>
-                        <span>Account Security</span>
-                        <strong id="securityScore">0/5</strong>
-                    </div>
+                    </a>
+
+
+                    <a
+                        href="../digital-footprint/footprint.html"
+                        class="breakdown-item">
+
+                        <span>
+                            Digital Footprint
+                        </span>
+
+                        <strong id="footprintScore">
+                            0/5
+                        </strong>
+
+                    </a>
+
+
+                    <a
+                        href="../scams/scams.html"
+                        class="breakdown-item">
+
+                        <span>
+                            Scams
+                        </span>
+
+                        <strong id="scamScore">
+                            0/5
+                        </strong>
+
+                    </a>
+
+
+                    <a
+                        href="../resources/resources.html"
+                        class="breakdown-item">
+
+                        <span>
+                            Account Security
+                        </span>
+
+                        <strong id="securityScore">
+                            0/5
+                        </strong>
+
+                    </a>
 
                 </div>
 
             </div>
 
 
-            <!-- RECOMMENDATION -->
+            <!-- NEXT STEP -->
 
             <div class="review-box">
 
-                <h3>
-                    What should you explore next?
+                <span class="review-label">
+                    YOUR NEXT STEP
+                </span>
+
+                <h3 id="recommendedTitle">
+                    Keep exploring SafeSphere
                 </h3>
 
                 <p id="recommendedModule">
-                    Explore SafeSphere to strengthen your
-                    online safety knowledge.
+                    Explore the interactive modules to strengthen
+                    your practical online safety habits.
                 </p>
 
 
@@ -540,7 +619,7 @@
                     href="../resources/resources.html"
                     class="resource-btn">
 
-                    Explore Resources →
+                    Explore Resources
 
                 </a>
 

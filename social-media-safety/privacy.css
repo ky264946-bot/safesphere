@@ -1,20 +1,45 @@
-/* =========================
-   SOCIAL MEDIA SAFETY
-========================= */
+/* =========================================================
+   SAFESPHERE
+   SOCIAL MEDIA SAFETY MODULE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+[hidden] {
+    display: none !important;
+}
 
 body {
+    margin: 0;
     background: #FAF8F3;
     color: #202124;
+    font-family: inherit;
+}
+
+button,
+a,
+input {
+    font-family: inherit;
+}
+
+button {
+    border: none;
 }
 
 
-/* =========================
-   MODULE NAVBAR
-========================= */
+/* =========================================================
+   NAVBAR
+========================================================= */
 
 .module-navbar {
     width: 100%;
-    padding: 20px 6%;
+    padding: 18px 6%;
 
     display: flex;
     align-items: center;
@@ -25,15 +50,43 @@ body {
     top: 0;
     z-index: 1000;
 
-    background: rgba(250, 248, 243, 0.95);
+    background: rgba(250, 248, 243, 0.96);
     backdrop-filter: blur(14px);
 
     border-bottom: 1px solid rgba(32, 33, 36, 0.07);
 }
 
+.module-navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #202124;
+
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #DDF3E8;
+    color: #3E8C6C;
+
+    border-radius: 11px;
+
+    font-weight: 800;
+}
+
 .module-nav-links {
     display: flex;
     gap: 25px;
+    align-items: center;
 }
 
 .module-nav-links a {
@@ -42,21 +95,37 @@ body {
     font-size: 0.9rem;
     font-weight: 600;
 
+    text-decoration: none;
+
     transition: 0.25s ease;
 }
 
 .module-nav-links a:hover,
 .module-nav-links a.active {
-    color: #61B890;
+    color: #3E8C6C;
+}
+
+.mobile-menu-button {
+    display: none;
+
+    padding: 9px 12px;
+
+    background: white;
+    border: 1px solid #D8E7DD;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 1.1rem;
 }
 
 
-/* =========================
-   COMMON MODULE
-========================= */
+/* =========================================================
+   COMMON
+========================================================= */
 
 .module-label {
-    margin-bottom: 17px;
+    margin: 0 0 17px;
 
     color: #3E8C6C;
 
@@ -81,26 +150,22 @@ body {
     font-size: 0.88rem;
     font-weight: 700;
 
-    transition: 0.25s ease;
-}
+    text-decoration: none;
 
-.green-button span {
     transition: 0.25s ease;
 }
 
 .green-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(97, 184, 144, 0.25);
+
+    box-shadow:
+        0 12px 25px rgba(97, 184, 144, 0.25);
 }
 
-.green-button:hover span {
-    transform: translateX(4px);
-}
 
-
-/* =========================
+/* =========================================================
    HERO
-========================= */
+========================================================= */
 
 .safety-hero {
     min-height: 700px;
@@ -109,6 +174,7 @@ body {
 
     display: grid;
     grid-template-columns: 1fr 0.85fr;
+
     gap: 90px;
 
     align-items: center;
@@ -119,11 +185,11 @@ body {
 }
 
 .safety-hero h1 {
-    font-family: "Space Grotesk", sans-serif;
+    margin: 0;
 
     font-size: clamp(4rem, 7vw, 7rem);
-    line-height: 0.98;
 
+    line-height: 0.98;
     letter-spacing: -0.065em;
 }
 
@@ -139,6 +205,7 @@ body {
     color: #626269;
 
     font-size: 1rem;
+    line-height: 1.7;
 }
 
 .safety-hero .green-button {
@@ -157,7 +224,8 @@ body {
 
     border-radius: 30px 30px 100px 30px;
 
-    box-shadow: 0 25px 55px rgba(32, 33, 36, 0.14);
+    box-shadow:
+        0 25px 55px rgba(32, 33, 36, 0.14);
 }
 
 .hero-sticker {
@@ -179,23 +247,27 @@ body {
 
     border-radius: 50%;
 
-    font-family: "Space Grotesk", sans-serif;
     font-size: 1.05rem;
     font-weight: 600;
 
     transform: rotate(7deg);
+
+    box-shadow:
+        0 12px 30px rgba(32, 33, 36, 0.08);
 }
 
 .hero-sticker span {
     color: #3E8C6C;
+
     font-size: 0.7rem;
+
     letter-spacing: 0.1em;
 }
 
 
-/* =========================
+/* =========================================================
    INTRO
-========================= */
+========================================================= */
 
 .safety-intro {
     margin: 0 8% 130px;
@@ -203,6 +275,7 @@ body {
     padding: 70px 7%;
 
     display: grid;
+
     grid-template-columns: 80px 1fr;
 
     gap: 40px;
@@ -215,7 +288,6 @@ body {
 .intro-side-number {
     color: #3E8C6C;
 
-    font-family: "Space Grotesk", sans-serif;
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -223,7 +295,11 @@ body {
 .safety-intro h2 {
     max-width: 750px;
 
+    margin: 0;
+
     font-size: clamp(2.7rem, 5vw, 5rem);
+
+    line-height: 1;
 
     letter-spacing: -0.055em;
 }
@@ -236,17 +312,322 @@ body {
     color: #4E6259;
 
     font-size: 1.1rem;
+    line-height: 1.7;
 }
 
 
-/* =========================
-   PRIVACY GAME
-========================= */
+/* =========================================================
+   PASSWORD TOOLKIT
+========================================================= */
+
+.password-section {
+    padding: 0 8% 140px;
+
+    display: grid;
+
+    grid-template-columns: 0.7fr 1.3fr;
+
+    gap: 80px;
+
+    align-items: start;
+}
+
+.password-heading {
+    position: sticky;
+    top: 120px;
+}
+
+.password-heading h2 {
+    margin: 0;
+
+    font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.06em;
+}
+
+.password-heading > p:last-child {
+    max-width: 430px;
+
+    margin-top: 20px;
+
+    color: #66666d;
+
+    line-height: 1.7;
+}
+
+.password-toolkit {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+}
+
+.password-checker,
+.password-generator {
+    padding: 30px;
+
+    background: #F0F5F1;
+
+    border: 1px solid #D8E7DD;
+
+    border-radius: 28px;
+}
+
+.password-generator {
+    background: #F4F0FA;
+    border-color: #E4DDEF;
+}
+
+.tool-label {
+    color: #3E8C6C;
+
+    font-size: 0.68rem;
+    font-weight: 800;
+
+    letter-spacing: 0.1em;
+}
+
+.password-checker label {
+    display: block;
+
+    margin-top: 24px;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.password-input-row {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.password-input-row input {
+    width: 100%;
+
+    min-width: 0;
+
+    padding: 14px 15px;
+
+    background: white;
+
+    border: 1px solid #D8E7DD;
+
+    border-radius: 13px;
+
+    outline: none;
+}
+
+.password-input-row input:focus {
+    border-color: #61B890;
+
+    box-shadow:
+        0 0 0 3px rgba(97, 184, 144, 0.12);
+}
+
+.small-tool-button {
+    padding: 0 14px;
+
+    background: white;
+
+    border: 1px solid #D8E7DD;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.privacy-note {
+    margin-top: 10px;
+
+    color: #77777d;
+
+    font-size: 0.7rem;
+    line-height: 1.5;
+}
+
+.strength-result {
+    margin-top: 25px;
+
+    padding: 18px;
+
+    background: white;
+
+    border-radius: 18px;
+}
+
+.strength-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.strength-top span {
+    color: #66666d;
+
+    font-size: 0.75rem;
+}
+
+.strength-top strong {
+    color: #3E8C6C;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 8px;
+
+    margin-top: 12px;
+
+    background: #E5ECE7;
+
+    border-radius: 100px;
+
+    overflow: hidden;
+}
+
+#password-strength-bar {
+    width: 0;
+    height: 100%;
+
+    background: #61B890;
+
+    border-radius: 100px;
+
+    transition: width 0.3s ease;
+}
+
+.strength-result p {
+    margin-top: 10px;
+
+    color: #77777d;
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+}
+
+.password-rules {
+    margin-top: 18px;
+
+    display: grid;
+
+    gap: 8px;
+}
+
+.password-rules div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #77777d;
+
+    font-size: 0.75rem;
+}
+
+.password-rules div.pass {
+    color: #3E8C6C;
+}
+
+.password-rules div.pass span {
+    font-weight: 900;
+}
+
+.password-generator h3 {
+    margin: 20px 0 10px;
+
+    font-size: 1.6rem;
+}
+
+.password-generator > p {
+    color: #66666d;
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+.generated-password {
+    min-height: 58px;
+
+    margin-top: 22px;
+
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+
+    background: white;
+
+    border: 1px dashed #CFC4E6;
+
+    border-radius: 13px;
+
+    color: #6657D9;
+
+    font-family: monospace;
+
+    font-size: 0.85rem;
+
+    word-break: break-all;
+}
+
+.generator-actions {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.tool-primary-button,
+.tool-secondary-button {
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.tool-primary-button {
+    background: #765BC5;
+    color: white;
+}
+
+.tool-secondary-button {
+    background: white;
+
+    border: 1px solid #D9D1E8;
+}
+
+.generator-status {
+    min-height: 18px;
+
+    margin-top: 10px;
+
+    color: #6657D9 !important;
+
+    font-size: 0.72rem !important;
+}
+
+
+/* =========================================================
+   PRIVACY CHECK
+========================================================= */
 
 .privacy-game-section {
     padding: 0 8% 140px;
 
     display: grid;
+
     grid-template-columns: 0.65fr 1.35fr;
 
     gap: 80px;
@@ -260,7 +641,11 @@ body {
 }
 
 .game-heading h2 {
+    margin: 0;
+
     font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
 
     letter-spacing: -0.06em;
 }
@@ -271,6 +656,8 @@ body {
     margin-top: 20px;
 
     color: #66666d;
+
+    line-height: 1.7;
 }
 
 .privacy-game {
@@ -285,6 +672,7 @@ body {
 
 .privacy-items {
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
 
     gap: 12px;
@@ -296,7 +684,9 @@ body {
     padding: 22px;
 
     display: flex;
+
     flex-direction: column;
+
     align-items: flex-start;
 
     background: #FFFFFF;
@@ -317,16 +707,19 @@ body {
 
     border-color: #61B890;
 
-    box-shadow: 0 12px 25px rgba(32, 33, 36, 0.08);
+    box-shadow:
+        0 12px 25px rgba(32, 33, 36, 0.08);
 }
 
 .privacy-item.selected-private {
     background: #DDF3E8;
+
     border-color: #61B890;
 }
 
 .privacy-item.selected-safe {
     background: #FFF3C4;
+
     border-color: #E4AA35;
 }
 
@@ -337,9 +730,8 @@ body {
 .privacy-item > span:nth-child(2) {
     margin-top: 15px;
 
-    font-family: "Space Grotesk", sans-serif;
-
     font-size: 1.05rem;
+
     font-weight: 600;
 }
 
@@ -353,12 +745,15 @@ body {
 
 .privacy-feedback {
     margin-top: 15px;
+
     padding: 20px;
 
     display: flex;
+
     gap: 15px;
 
     background: #214A3A;
+
     color: white;
 
     border-radius: 18px;
@@ -371,10 +766,12 @@ body {
     flex-shrink: 0;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     background: #61B890;
+
     color: #214A3A;
 
     border-radius: 50%;
@@ -392,12 +789,70 @@ body {
     color: #d1e0d9;
 
     font-size: 0.8rem;
+
+    line-height: 1.5;
+}
+
+.privacy-score {
+    margin-top: 15px;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 18px;
+}
+
+.privacy-score > div:first-child {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.privacy-score strong {
+    color: #3E8C6C;
+
+    font-size: 1.2rem;
+}
+
+.mini-progress {
+    width: 100%;
+    height: 8px;
+
+    margin-top: 13px;
+
+    background: #E5ECE7;
+
+    border-radius: 100px;
+
+    overflow: hidden;
+}
+
+#privacy-score-bar {
+    width: 0%;
+    height: 100%;
+
+    background: #61B890;
+
+    border-radius: 100px;
+
+    transition: width 0.35s ease;
+}
+
+.privacy-score p {
+    margin-top: 10px;
+
+    color: #77777d;
+
+    font-size: 0.78rem;
 }
 
 
-/* =========================
-   POST SECTION
-========================= */
+/* =========================================================
+   POST CHALLENGE
+========================================================= */
 
 .post-section {
     padding: 110px 8% 140px;
@@ -410,7 +865,11 @@ body {
 }
 
 .post-intro h2 {
+    margin: 0;
+
     font-size: clamp(3rem, 6vw, 6rem);
+
+    line-height: 0.95;
 
     letter-spacing: -0.065em;
 }
@@ -421,12 +880,15 @@ body {
     margin-top: 20px;
 
     color: #66666d;
+
+    line-height: 1.7;
 }
 
 .post-area {
     margin-top: 65px;
 
     display: grid;
+
     grid-template-columns: 0.9fr 1.1fr;
 
     gap: 50px;
@@ -445,14 +907,17 @@ body {
 
     overflow: hidden;
 
-    box-shadow: 0 18px 40px rgba(32, 33, 36, 0.08);
+    box-shadow:
+        0 18px 40px rgba(32, 33, 36, 0.08);
 }
 
 .post-header {
     padding: 18px;
 
     display: flex;
+
     align-items: center;
+
     gap: 12px;
 }
 
@@ -461,10 +926,12 @@ body {
     height: 42px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
     background: #DDF3E8;
+
     color: #3E8C6C;
 
     border-radius: 50%;
@@ -499,6 +966,8 @@ body {
 
 .post-content p {
     font-weight: 600;
+
+    line-height: 1.6;
 }
 
 .post-location,
@@ -521,6 +990,7 @@ body {
 
 .post-tags {
     color: #6657D9;
+
     background: #E9E5FF;
 }
 
@@ -528,9 +998,14 @@ body {
     padding: 40px;
 
     background: #214A3A;
+
     color: white;
 
     border-radius: 30px;
+}
+
+.reveal-panel .module-label {
+    color: #61B890;
 }
 
 .reveal-instruction {
@@ -541,7 +1016,9 @@ body {
 
 .reveal-options {
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 10px;
 }
 
@@ -564,7 +1041,9 @@ body {
 .reveal-options button:hover,
 .reveal-options button.active {
     background: #61B890;
+
     color: #17382b;
+
     border-color: #61B890;
 }
 
@@ -576,13 +1055,13 @@ body {
     border-top: 1px solid #466655;
 
     display: flex;
+
     align-items: center;
+
     gap: 18px;
 }
 
 #reveal-count {
-    font-family: "Space Grotesk", sans-serif;
-
     font-size: 3rem;
 
     color: #61B890;
@@ -598,12 +1077,36 @@ body {
     color: #bcd0c5;
 
     font-size: 0.78rem;
+
+    line-height: 1.5;
+}
+
+.interaction-complete {
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 12px 15px;
+
+    background: #DDF3E8;
+
+    color: #214A3A;
+
+    border-radius: 12px;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+}
+
+.interaction-complete.show {
+    display: block;
 }
 
 
-/* =========================
+/* =========================================================
    SAFER POST
-========================= */
+========================================================= */
 
 .safer-post-section {
     padding: 130px 8%;
@@ -612,7 +1115,11 @@ body {
 .safer-heading h2 {
     max-width: 800px;
 
+    margin: 0;
+
     font-size: clamp(3rem, 5vw, 5.3rem);
+
+    line-height: 0.98;
 
     letter-spacing: -0.06em;
 }
@@ -627,6 +1134,7 @@ body {
     margin-top: 55px;
 
     display: grid;
+
     grid-template-columns: 1fr 80px 1fr;
 
     gap: 20px;
@@ -644,17 +1152,20 @@ body {
 
 .comparison-card span {
     font-size: 0.68rem;
+
     font-weight: 700;
+
     letter-spacing: 0.1em;
 }
 
 .comparison-card p {
     margin-top: 35px;
 
-    font-family: "Space Grotesk", sans-serif;
-
     font-size: 1.4rem;
+
     font-weight: 600;
+
+    line-height: 1.5;
 }
 
 .comparison-card div {
@@ -663,6 +1174,8 @@ body {
     color: #66666d;
 
     font-size: 0.8rem;
+
+    line-height: 1.5;
 }
 
 .original {
@@ -683,6 +1196,7 @@ body {
 
 .comparison-arrow {
     display: flex;
+
     justify-content: center;
 
     font-size: 2rem;
@@ -691,17 +1205,231 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
+   DECISION CARDS
+========================================================= */
+
+.decision-section {
+    padding: 120px 8%;
+
+    background: #F4F0FA;
+
+    display: grid;
+
+    grid-template-columns: 0.7fr 1.3fr;
+
+    gap: 80px;
+
+    align-items: start;
+}
+
+.decision-heading {
+    position: sticky;
+
+    top: 120px;
+}
+
+.decision-heading h2 {
+    margin: 0;
+
+    font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.06em;
+}
+
+.decision-heading > p:last-child {
+    max-width: 420px;
+
+    margin-top: 20px;
+
+    color: #66666d;
+
+    line-height: 1.7;
+}
+
+.decision-board {
+    max-width: 700px;
+}
+
+.decision-progress {
+    margin-bottom: 20px;
+}
+
+.decision-progress > span {
+    color: #66666d;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+}
+
+.decision-progress-track {
+    height: 7px;
+
+    margin-top: 10px;
+
+    background: #E1DCEA;
+
+    border-radius: 100px;
+
+    overflow: hidden;
+}
+
+#decision-progress-bar {
+    width: 25%;
+    height: 100%;
+
+    background: #765BC5;
+
+    transition: width 0.35s ease;
+}
+
+.decision-card {
+    padding: 40px;
+
+    background: white;
+
+    border: 1px solid #E4DDEF;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 35px rgba(65, 48, 100, 0.08);
+}
+
+.scenario-tag {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    background: #E9E5FF;
+
+    color: #6657D9;
+
+    border-radius: 100px;
+
+    font-size: 0.65rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.decision-card h3 {
+    margin: 25px 0 30px;
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+    line-height: 1.2;
+}
+
+.decision-options {
+    display: grid;
+
+    gap: 10px;
+}
+
+.decision-options button {
+    padding: 16px 18px;
+
+    background: #FAF9FC;
+
+    border: 1px solid #E2DDEA;
+
+    border-radius: 14px;
+
+    text-align: left;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.decision-options button:hover:not(:disabled) {
+    transform: translateX(5px);
+
+    border-color: #765BC5;
+}
+
+.decision-options button:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.decision-options button.correct {
+    background: #DDF3E8;
+
+    border-color: #61B890;
+}
+
+.decision-options button.incorrect {
+    background: #FFE1DC;
+
+    border-color: #F27C70;
+}
+
+.decision-feedback {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    background: #F0F5F1;
+
+    border-radius: 14px;
+
+    color: #3D5147;
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+.decision-feedback.show {
+    display: block;
+}
+
+.next-decision {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 13px 18px;
+
+    background: #765BC5;
+
+    color: white;
+
+    border-radius: 100px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.next-decision.show {
+    display: inline-block;
+}
+
+
+/* =========================================================
    SETTINGS
-========================= */
+========================================================= */
 
 .settings-section {
     padding: 120px 8%;
 
     background: #214A3A;
+
     color: white;
 
     display: grid;
+
     grid-template-columns: 0.75fr 1.25fr;
 
     gap: 90px;
@@ -711,6 +1439,7 @@ body {
 
 .settings-heading {
     position: sticky;
+
     top: 120px;
 }
 
@@ -719,7 +1448,11 @@ body {
 }
 
 .settings-heading h2 {
+    margin: 0;
+
     font-size: clamp(3rem, 5vw, 5.5rem);
+
+    line-height: 0.98;
 
     letter-spacing: -0.06em;
 }
@@ -730,6 +1463,28 @@ body {
     margin-top: 20px;
 
     color: #c7d7cf;
+
+    line-height: 1.7;
+}
+
+.demo-warning {
+    max-width: 420px;
+
+    margin-top: 25px;
+
+    padding: 13px 15px;
+
+    background: rgba(97, 184, 144, 0.13);
+
+    border: 1px solid #416253;
+
+    border-radius: 14px;
+
+    color: #cde0d6;
+
+    font-size: 0.72rem;
+
+    line-height: 1.5;
 }
 
 .settings-board {
@@ -740,8 +1495,11 @@ body {
     padding: 22px 0;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
+
     gap: 25px;
 
     border-bottom: 1px solid #416253;
@@ -750,7 +1508,7 @@ body {
 .setting-row strong {
     display: block;
 
-    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
 }
 
 .setting-row small {
@@ -769,14 +1527,19 @@ body {
     padding: 10px 14px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 8px;
 
     background: #315444;
+
     color: #d8e5de;
 
     border: 1px solid #517362;
+
     border-radius: 100px;
 
     cursor: pointer;
@@ -795,6 +1558,7 @@ body {
 
 .setting-toggle.active {
     background: #61B890;
+
     color: #17382b;
 
     border-color: #61B890;
@@ -816,14 +1580,14 @@ body {
 
 .exposure-meter > div:first-child {
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 }
 
 .exposure-meter strong {
     color: #61B890;
-
-    font-family: "Space Grotesk", sans-serif;
 
     font-size: 1.5rem;
 }
@@ -842,6 +1606,7 @@ body {
 }
 
 #exposure-bar {
+    width: 60%;
     height: 100%;
 
     background: #61B890;
@@ -860,14 +1625,278 @@ body {
 }
 
 
-/* =========================
+/* =========================================================
+   SECURITY AUDIT
+========================================================= */
+
+.security-audit-section {
+    padding: 130px 8%;
+
+    display: grid;
+
+    grid-template-columns: 0.7fr 1.3fr;
+
+    gap: 80px;
+
+    align-items: start;
+
+    background: #FFFDF8;
+}
+
+.audit-heading {
+    position: sticky;
+
+    top: 120px;
+}
+
+.audit-heading h2 {
+    margin: 0;
+
+    font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.06em;
+}
+
+.audit-heading > p:last-child {
+    max-width: 420px;
+
+    margin-top: 20px;
+
+    color: #66666d;
+
+    line-height: 1.7;
+}
+
+.audit-board {
+    max-width: 720px;
+}
+
+.audit-progress {
+    margin-bottom: 20px;
+}
+
+.audit-progress > div:first-child {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.audit-progress span {
+    color: #66666d;
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+}
+
+.audit-progress strong {
+    color: #3E8C6C;
+}
+
+.audit-progress-track {
+    height: 8px;
+
+    margin-top: 10px;
+
+    background: #E5ECE7;
+
+    border-radius: 100px;
+
+    overflow: hidden;
+}
+
+#audit-progress-bar {
+    width: 0;
+
+    height: 100%;
+
+    background: #61B890;
+
+    transition: width 0.3s ease;
+}
+
+.audit-question-card {
+    padding: 35px;
+
+    background: white;
+
+    border: 1px solid #E4E0D7;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 35px rgba(32, 33, 36, 0.06);
+}
+
+.audit-question-number {
+    color: #3E8C6C;
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.1em;
+}
+
+.audit-question-card h3 {
+    margin: 20px 0 25px;
+
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+    line-height: 1.2;
+}
+
+.audit-options {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.audit-options button {
+    padding: 14px;
+
+    background: #FAF9F6;
+
+    border: 1px solid #E2DED4;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.audit-options button:hover:not(:disabled) {
+    border-color: #61B890;
+
+    transform: translateY(-2px);
+}
+
+.audit-options button.selected {
+    background: #DDF3E8;
+
+    border-color: #61B890;
+}
+
+.audit-options button:disabled {
+    cursor: default;
+}
+
+.audit-feedback {
+    display: none;
+
+    margin-top: 18px;
+
+    padding: 15px;
+
+    background: #F0F5F1;
+
+    color: #40564B;
+
+    border-radius: 13px;
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+.audit-feedback.show {
+    display: block;
+}
+
+.audit-next {
+    display: none;
+
+    margin-top: 18px;
+
+    padding: 12px 18px;
+
+    background: #3E8C6C;
+
+    color: white;
+
+    border-radius: 100px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.audit-next.show {
+    display: inline-block;
+}
+
+.audit-result {
+    display: none;
+
+    margin-top: 20px;
+
+    padding: 30px;
+
+    background: #DDF3E8;
+
+    border-radius: 22px;
+
+    text-align: center;
+}
+
+.audit-result.show {
+    display: block;
+}
+
+.audit-result-icon {
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #61B890;
+
+    color: #17382b;
+
+    border-radius: 50%;
+
+    font-weight: 900;
+}
+
+.audit-result h3 {
+    margin: 0;
+}
+
+.audit-result p {
+    max-width: 500px;
+
+    margin: 12px auto 0;
+
+    color: #4E6259;
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
    SECURITY
-========================= */
+========================================================= */
 
 .security-section {
     padding: 130px 8%;
 
     display: grid;
+
     grid-template-columns: 0.85fr 1.15fr;
 
     gap: 90px;
@@ -891,7 +1920,11 @@ body {
 .security-content h2 {
     max-width: 700px;
 
+    margin: 0;
+
     font-size: clamp(3rem, 5vw, 5.2rem);
+
+    line-height: 0.98;
 
     letter-spacing: -0.06em;
 }
@@ -902,6 +1935,8 @@ body {
     margin-top: 20px;
 
     color: #66666d;
+
+    line-height: 1.7;
 }
 
 .security-points {
@@ -916,13 +1951,13 @@ body {
     padding: 20px 0;
 
     display: grid;
+
     grid-template-columns: 45px 1fr 30px;
 
     align-items: center;
 
     background: transparent;
 
-    border: none;
     border-bottom: 1px solid rgba(32, 33, 36, 0.12);
 
     text-align: left;
@@ -936,11 +1971,12 @@ body {
     color: #3E8C6C;
 
     font-size: 0.7rem;
+
     font-weight: 700;
 }
 
 .security-point strong {
-    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.95rem;
 }
 
 .security-point b {
@@ -951,18 +1987,36 @@ body {
     transition: 0.25s ease;
 }
 
-.security-point:hover {
+.security-detail {
+    display: none;
+
+    grid-column: 2 / 4;
+
+    padding: 12px 0 5px;
+
+    color: #66666d;
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+.security-point.active {
     padding-left: 8px;
 }
 
-.security-point:hover b {
+.security-point.active b {
     transform: rotate(45deg);
 }
 
+.security-point.active .security-detail {
+    display: block;
+}
 
-/* =========================
+
+/* =========================================================
    FINAL CHALLENGE
-========================= */
+========================================================= */
 
 .final-safety-challenge {
     margin: 0 8% 130px;
@@ -970,6 +2024,7 @@ body {
     padding: 65px;
 
     display: grid;
+
     grid-template-columns: 1fr 1fr;
 
     gap: 50px;
@@ -982,6 +2037,8 @@ body {
 }
 
 .final-safety-challenge h2 {
+    margin: 0;
+
     font-size: 3rem;
 
     letter-spacing: -0.05em;
@@ -990,14 +2047,16 @@ body {
 .challenge-quote {
     margin-top: 20px;
 
-    font-family: "Space Grotesk", sans-serif;
-
     font-size: 1.4rem;
+
     font-weight: 600;
+
+    line-height: 1.5;
 }
 
 .final-options {
     display: grid;
+
     gap: 10px;
 }
 
@@ -1021,21 +2080,30 @@ body {
 
 .final-options button:hover {
     transform: translateX(5px);
+
     border-color: #F27C70;
+}
+
+.final-options button.selected {
+    background: #DDF3E8;
+
+    border-color: #61B890;
 }
 
 .final-feedback {
     grid-column: 2;
 
-    padding: 15px;
-
     display: none;
+
+    padding: 15px;
 
     background: white;
 
     border-radius: 15px;
 
     font-size: 0.85rem;
+
+    line-height: 1.5;
 }
 
 .final-feedback.show {
@@ -1043,48 +2111,191 @@ body {
 }
 
 
-/* =========================
-   TAKEAWAY
-========================= */
+/* =========================================================
+   SAFETY SNAPSHOT
+========================================================= */
 
-.safety-takeaway {
+.safety-snapshot {
+    padding: 120px 8%;
+
+    background: #F4F0FA;
+}
+
+.snapshot-heading {
+    max-width: 700px;
+}
+
+.snapshot-heading h2 {
+    margin: 0;
+
+    font-size: clamp(3rem, 5vw, 5.5rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.06em;
+}
+
+.snapshot-heading > p:last-child {
+    max-width: 550px;
+
+    margin-top: 20px;
+
+    color: #66666d;
+
+    line-height: 1.7;
+}
+
+.snapshot-grid {
+    margin-top: 50px;
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 14px;
+}
+
+.snapshot-card {
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid #E4DDEF;
+
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.snapshot-card strong {
+    display: block;
+
+    color: #6657D9;
+
+    font-size: 1.6rem;
+}
+
+.snapshot-card span {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #77777d;
+
+    font-size: 0.72rem;
+}
+
+.snapshot-disclaimer {
+    max-width: 900px;
+
+    margin-top: 25px;
+
+    padding: 17px 20px;
+
+    background: #FFFDF8;
+
+    border: 1px solid #E5DED1;
+
+    border-radius: 15px;
+
+    color: #66666d;
+
+    font-size: 0.75rem;
+
+    line-height: 1.6;
+}
+
+.snapshot-disclaimer strong {
+    color: #3E8C6C;
+}
+
+
+/* =========================================================
+   MODULE SUMMARY
+========================================================= */
+
+.module-summary {
     padding: 120px 8% 150px;
 
     text-align: center;
 }
 
-.safety-takeaway h2 {
-    max-width: 850px;
+.module-summary h2 {
+    max-width: 900px;
 
     margin: auto;
 
     font-size: clamp(3.5rem, 7vw, 7rem);
 
+    line-height: 0.95;
+
     letter-spacing: -0.065em;
 }
 
-.safety-takeaway h2 span {
+.module-summary h2 span {
     color: #3E8C6C;
 }
 
-.safety-takeaway > p:nth-of-type(2) {
+.module-summary > p:not(.module-label) {
     max-width: 600px;
 
-    margin: 25px auto 30px;
+    margin: 25px auto 40px;
 
     color: #66666d;
+
+    line-height: 1.7;
+}
+
+.summary-stats {
+    max-width: 900px;
+
+    margin: 0 auto 40px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.summary-stats div {
+    padding: 25px;
+
+    background: #F0F5F1;
+
+    border-radius: 20px;
+}
+
+.summary-stats strong {
+    display: block;
+
+    color: #3E8C6C;
+
+    font-size: 1.6rem;
+}
+
+.summary-stats span {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #77777d;
+
+    font-size: 0.75rem;
 }
 
 
-/* =========================
+/* =========================================================
    FOOTER
-========================= */
+========================================================= */
 
 .module-footer {
     padding: 40px 8% 50px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
 
     gap: 20px;
@@ -1098,24 +2309,80 @@ body {
 
 .footer-logo {
     display: flex;
+
     align-items: center;
+
     gap: 9px;
 
     color: #202124;
 
-    font-family: "Space Grotesk", sans-serif;
     font-weight: 700;
 }
 
 .module-footer a {
     color: #3E8C6C;
+
     font-weight: 700;
+
+    text-decoration: none;
 }
 
 
-/* =========================
+/* =========================================================
+   IMAGE FALLBACK
+========================================================= */
+
+.image-fallback {
+    background:
+        linear-gradient(
+            135deg,
+            #DDF3E8,
+            #F4F0FA
+        );
+
+    position: relative;
+}
+
+.image-fallback::after {
+    content: "SafeSphere";
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #3E8C6C;
+
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+.image-fallback img {
+    display: none !important;
+}
+
+
+/* =========================================================
    RESPONSIVE
-========================= */
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .password-toolkit {
+        grid-template-columns: 1fr;
+    }
+
+    .snapshot-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
 
 @media (max-width: 1000px) {
 
@@ -1133,16 +2400,27 @@ body {
         gap: 55px;
     }
 
+    .password-section,
     .privacy-game-section,
     .post-area,
+    .decision-section,
     .settings-section,
+    .security-audit-section,
     .security-section {
         grid-template-columns: 1fr;
     }
 
+    .password-heading,
     .game-heading,
-    .settings-heading {
+    .decision-heading,
+    .settings-heading,
+    .audit-heading {
         position: static;
+    }
+
+    .decision-board,
+    .audit-board {
+        max-width: none;
     }
 
     .final-safety-challenge {
@@ -1151,6 +2429,10 @@ body {
 
     .final-feedback {
         grid-column: 1;
+    }
+
+    .summary-stats {
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
@@ -1164,14 +2446,28 @@ body {
         flex-wrap: wrap;
     }
 
+    .mobile-menu-button {
+        display: block;
+    }
+
     .module-nav-links {
         width: 100%;
 
         order: 3;
 
-        overflow-x: auto;
+        display: none;
 
-        padding-top: 5px;
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+        padding: 18px 0 5px;
+    }
+
+    .module-nav-links.open {
+        display: flex;
     }
 
     .safety-hero {
@@ -1190,20 +2486,10 @@ body {
         right: -10px;
     }
 
-    .safety-intro,
-    .privacy-game-section,
-    .post-section,
-    .safer-post-section,
-    .settings-section,
-    .security-section,
-    .safety-takeaway {
+    .safety-intro {
         margin-left: 5%;
         margin-right: 5%;
-        padding-left: 0;
-        padding-right: 0;
-    }
 
-    .safety-intro {
         padding: 45px;
 
         display: block;
@@ -1211,6 +2497,16 @@ body {
 
     .intro-side-number {
         margin-bottom: 25px;
+    }
+
+    .password-section,
+    .privacy-game-section,
+    .post-section,
+    .safer-post-section,
+    .security-section,
+    .security-audit-section {
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
     .privacy-items {
@@ -1225,16 +2521,27 @@ body {
         transform: rotate(90deg);
     }
 
-    .settings-section {
-        margin-left: 0;
-        margin-right: 0;
+    .decision-section {
+        padding: 80px 5%;
+    }
 
+    .decision-card,
+    .audit-question-card {
+        padding: 25px;
+    }
+
+    .settings-section {
         padding: 80px 5%;
     }
 
     .setting-row {
         align-items: flex-start;
+
         flex-direction: column;
+    }
+
+    .audit-options {
+        grid-template-columns: 1fr;
     }
 
     .security-image {
@@ -1248,12 +2555,78 @@ body {
         padding: 40px 25px;
     }
 
+    .safety-snapshot {
+        padding: 80px 5%;
+    }
+
+    .snapshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .module-summary {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
     .module-footer {
         padding-left: 5%;
         padding-right: 5%;
 
         flex-direction: column;
+
         align-items: flex-start;
+    }
+
+}
+
+
+@media (max-width: 430px) {
+
+    .safety-hero h1 {
+        font-size: 3.2rem;
+    }
+
+    .hero-sticker {
+        width: 120px;
+        height: 120px;
+
+        padding: 18px;
+
+        font-size: 0.85rem;
+    }
+
+    .privacy-game,
+    .password-checker,
+    .password-generator {
+        padding: 18px;
+    }
+
+    .password-input-row {
+        flex-direction: column;
+    }
+
+    .small-tool-button {
+        padding: 11px;
+    }
+
+    .reveal-panel {
+        padding: 25px;
+    }
+
+    .comparison-card {
+        padding: 25px;
+    }
+
+    .security-point {
+        grid-template-columns: 35px 1fr 25px;
+    }
+
+    .snapshot-grid {
+        grid-template-columns: 1fr;
     }
 
 }
