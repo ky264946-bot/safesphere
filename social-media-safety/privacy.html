@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
 
     <meta
@@ -12,1682 +10,1484 @@
 
     <meta
         name="description"
-        content="SafeSphere Social Media Safety module - explore privacy, account security and safer social media habits."
+        content="SafeSphere Social Media Safety module helps you understand privacy, password security, digital sharing and safer social media habits."
     >
 
     <title>Social Media Safety | SafeSphere</title>
 
-    <link
-        rel="stylesheet"
-        href="../common/style.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="privacy.css"
-    >
-
+    <link rel="stylesheet" href="../common/style.css">
+    <link rel="stylesheet" href="privacy.css">
 </head>
-
 
 <body>
 
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
 
-<!-- =====================================================
-     NAVBAR
-===================================================== -->
+    <header class="module-navbar">
 
-<header class="module-navbar">
-
-    <a
-        href="../index.html"
-        class="logo"
-    >
-
-        <span class="logo-mark">S</span>
-
-        SafeSphere
-
-    </a>
-
-
-    <button
-        class="mobile-menu-button"
-        id="mobile-menu-button"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-    >
-        ☰
-    </button>
-
-
-    <nav
-        class="module-nav-links"
-        id="module-nav-links"
-    >
-
-        <a href="../index.html">
-            Home
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">S</span>
+            <span>SafeSphere</span>
         </a>
 
-        <a
-            href="privacy.html"
-            class="active"
+        <button
+            class="mobile-menu-button"
+            id="mobile-menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="module-nav-links"
         >
-            Safety
-        </a>
+            ☰
+        </button>
 
-        <a href="../digital-footprint/footprint.html">
-            Footprint
-        </a>
-
-        <a href="../scams/scams.html">
-            Scams
-        </a>
-
-        <a href="../quiz/quiz.html">
-            Quiz
-        </a>
-
-        <a href="../resources/resources.html">
-            Resources
-        </a>
-
-    </nav>
-
-</header>
-
-
-
-<main>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<section class="safety-hero">
-
-    <div class="safety-hero-content">
-
-        <p class="module-label">
-            MODULE 01 • SOCIAL MEDIA SAFETY
-        </p>
-
-        <h1>
-            Your profile
-            says more
-            <span>than you think.</span>
-        </h1>
-
-        <p>
-            Social media is where we share moments,
-            opinions and parts of our everyday lives.
-            But not everything needs to be public.
-        </p>
-
-        <a
-            href="#privacy-game"
-            class="green-button"
+        <nav
+            class="module-nav-links"
+            id="module-nav-links"
+            aria-label="Main navigation"
         >
-            Start exploring
-            <span>↓</span>
-        </a>
+            <a href="../index.html">Home</a>
 
-    </div>
+            <a
+                href="privacy.html"
+                class="active"
+                aria-current="page"
+            >
+                Safety
+            </a>
 
+            <a href="../digital-footprint/footprint.html">
+                Footprint
+            </a>
 
-    <div class="safety-hero-image">
+            <a href="../scams/scams.html">
+                Scams
+            </a>
 
-        <img
-            src="assets/images/privacy-phone.jpeg"
-            alt="Person using a smartphone"
-        >
+            <a href="../quiz/quiz.html">
+                Quiz
+            </a>
 
-        <div class="hero-sticker">
+            <a href="../resources/resources.html">
+                Resources
+            </a>
+        </nav>
 
-            <span>THINK</span>
-
-            before you share.
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     INTRO
-===================================================== -->
-
-<section class="safety-intro">
-
-    <div class="intro-side-number">
-        01
-    </div>
-
-    <div>
-
-        <p class="module-label">
-            WHY IT MATTERS
-        </p>
-
-        <h2>
-            Privacy isn't about
-            hiding everything.
-        </h2>
-
-        <p class="large-text">
-            It is about having a say in what information
-            you share, who can see it and when it is shared.
-        </p>
-
-    </div>
-
-</section>
+    </header>
 
 
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
 
-<!-- =====================================================
-     PASSWORD TOOLKIT
-===================================================== -->
+    <main>
 
-<section
-    class="password-section"
-    id="password-toolkit"
->
+        <section class="safety-hero">
 
-    <div class="password-heading">
+            <div class="safety-hero-content">
 
-        <p class="module-label">
-            PRACTICAL TOOL • ACCOUNT SECURITY
-        </p>
-
-        <h2>
-            Check your
-            password habits.
-        </h2>
-
-        <p>
-            Test an example password directly in your browser.
-            SafeSphere does not send or store the password.
-        </p>
-
-    </div>
-
-
-    <div class="password-toolkit">
-
-
-        <!-- PASSWORD CHECKER -->
-
-        <div class="password-checker">
-
-            <div class="tool-label">
-                PASSWORD STRENGTH CHECKER
-            </div>
-
-            <label for="password-input">
-                Enter an example password
-            </label>
-
-            <div class="password-input-row">
-
-                <input
-                    type="password"
-                    id="password-input"
-                    autocomplete="off"
-                    placeholder="Type an example password"
-                    maxlength="100"
-                >
-
-                <button
-                    type="button"
-                    id="toggle-password"
-                    class="small-tool-button"
-                >
-                    Show
-                </button>
-
-            </div>
-
-            <p class="privacy-note">
-                🔒 Your password stays in this browser.
-                It is never submitted to SafeSphere.
-            </p>
-
-
-            <div class="strength-result">
-
-                <div class="strength-top">
-
-                    <span>
-                        Strength
-                    </span>
-
-                    <strong id="password-strength">
-                        Not checked
-                    </strong>
-
-                </div>
-
-
-                <div class="strength-bar">
-
-                    <div
-                        id="password-strength-bar"
-                    ></div>
-
-                </div>
-
-
-                <p id="password-strength-message">
-                    Start typing to check the characteristics
-                    of your example password.
+                <p class="module-label">
+                    MODULE 01 • SOCIAL MEDIA SAFETY
                 </p>
 
-            </div>
-
-
-            <div
-                class="password-rules"
-                id="password-rules"
-            >
-
-                <div data-rule="length">
-                    <span>○</span>
-                    At least 12 characters
-                </div>
-
-                <div data-rule="upper">
-                    <span>○</span>
-                    Uppercase letter
-                </div>
-
-                <div data-rule="lower">
-                    <span>○</span>
-                    Lowercase letter
-                </div>
-
-                <div data-rule="number">
-                    <span>○</span>
-                    Number
-                </div>
-
-                <div data-rule="special">
-                    <span>○</span>
-                    Special character
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- PASSWORD GENERATOR -->
-
-        <div class="password-generator">
-
-            <div class="tool-label">
-                PASSWORD GENERATOR
-            </div>
-
-            <h3>
-                Need an example?
-            </h3>
-
-            <p>
-                Generate a random password pattern locally
-                and learn what makes it stronger.
-            </p>
-
-            <div
-                class="generated-password"
-                id="generated-password"
-            >
-                Click generate
-            </div>
-
-            <div class="generator-actions">
-
-                <button
-                    type="button"
-                    id="generate-password"
-                    class="tool-primary-button"
-                >
-                    Generate password
-                </button>
-
-                <button
-                    type="button"
-                    id="copy-password"
-                    class="tool-secondary-button"
-                >
-                    Copy
-                </button>
-
-            </div>
-
-            <p
-                class="generator-status"
-                id="generator-status"
-            ></p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     PRIVACY CHECK
-===================================================== -->
-
-<section
-    class="privacy-game-section"
-    id="privacy-game"
->
-
-    <div class="game-heading">
-
-        <p class="module-label">
-            INTERACTIVE 01
-        </p>
-
-        <h2>
-            What should
-            stay private?
-        </h2>
-
-        <p>
-            Tap each item and decide whether you would
-            keep it private or consider it lower risk.
-        </p>
-
-    </div>
-
-
-    <div class="privacy-game">
-
-        <div class="privacy-items">
-
-            <button
-                class="privacy-item"
-                data-private="true"
-                data-category="credentials"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    🔐
-                </span>
-
-                <span>
-                    Password
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-
-            <button
-                class="privacy-item"
-                data-private="true"
-                data-category="location"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    🏠
-                </span>
-
-                <span>
-                    Home address
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-
-            <button
-                class="privacy-item"
-                data-private="true"
-                data-category="location"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    📍
-                </span>
-
-                <span>
-                    Live location
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-
-            <button
-                class="privacy-item"
-                data-private="true"
-                data-category="personal-info"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    🎂
-                </span>
-
-                <span>
-                    Full birthday
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-
-            <button
-                class="privacy-item"
-                data-private="false"
-                data-category="preference"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    🎨
-                </span>
-
-                <span>
-                    Favourite colour
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-
-            <button
-                class="privacy-item"
-                data-private="false"
-                data-category="preference"
-                type="button"
-            >
-
-                <span class="privacy-icon">
-                    🎵
-                </span>
-
-                <span>
-                    Favourite song
-                </span>
-
-                <small>
-                    Tap to decide
-                </small>
-
-            </button>
-
-        </div>
-
-
-        <div class="privacy-feedback">
-
-            <div class="feedback-circle">
-                ?
-            </div>
-
-            <div>
-
-                <strong id="privacy-feedback-title">
-                    Make your choice
-                </strong>
-
-                <p id="privacy-feedback-text">
-                    Click an item to see why it matters.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="privacy-score">
-
-            <div>
-
-                <span>
-                    Privacy awareness
-                </span>
-
-                <strong id="privacy-score">
-                    0 / 6
-                </strong>
-
-            </div>
-
-            <div class="mini-progress">
-
-                <div
-                    id="privacy-score-bar"
-                ></div>
-
-            </div>
-
-            <p id="privacy-score-message">
-                Explore all six items to complete this activity.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     POST BEFORE YOU SHARE
-===================================================== -->
-
-<section class="post-section">
-
-    <div class="post-intro">
-
-        <p class="module-label">
-            INTERACTIVE 02 • POST BEFORE YOU SHARE
-        </p>
-
-        <h2>
-            Would you
-            post this?
-        </h2>
-
-        <p>
-            It looks harmless at first. Look a little closer
-            and identify what information the post could reveal.
-        </p>
-
-    </div>
-
-
-    <div class="post-area">
-
-
-        <div class="social-post">
-
-            <div class="post-header">
-
-                <div class="avatar">
-                    M
-                </div>
-
-                <div>
-
-                    <strong>
-                        Maya
-                    </strong>
-
-                    <span>
-                        Today • Public
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <div class="post-photo">
-
-                <img
-                    src="assets/images/privacy-student.jpg"
-                    alt="Student spending time with friends"
-                >
-
-            </div>
-
-
-            <div class="post-content">
+                <h1>
+                    Your profile says
+                    <span>more than you think.</span>
+                </h1>
 
                 <p>
-                    Finally at our favourite café!
-                    ☕❤️
-
-                    <br>
-
-                    Here till 8 PM today!
+                    Social media lets us share moments, opinions and
+                    everyday life. But not everything needs to be public.
+                    Explore how small choices can protect your privacy
+                    and your digital identity.
                 </p>
 
-                <div class="post-location">
-                    📍 Favourite Café
-                </div>
-
-                <div class="post-tags">
-                    @riya &nbsp; @sam
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="reveal-panel">
-
-            <p class="module-label">
-                TAP THE DETAILS
-            </p>
-
-            <p class="reveal-instruction">
-                What could this post reveal?
-            </p>
-
-
-            <div class="reveal-options">
-
-                <button
-                    type="button"
-                    data-reveal="time"
+                <a
+                    href="#privacy-game"
+                    class="green-button"
                 >
-                    🕐 Time
-                </button>
-
-                <button
-                    type="button"
-                    data-reveal="location"
-                >
-                    📍 Location
-                </button>
-
-                <button
-                    type="button"
-                    data-reveal="friends"
-                >
-                    👥 Friends
-                </button>
-
-                <button
-                    type="button"
-                    data-reveal="routine"
-                >
-                    🔁 Routine
-                </button>
+                    Check Your Privacy
+                    <span>→</span>
+                </a>
 
             </div>
 
 
-            <div class="reveal-result">
+            <div class="safety-hero-image">
 
-                <span id="reveal-count">
-                    0
-                </span>
+                <img
+                    src="assets/images/privacy-phone.jpeg"
+                    alt="Person using a smartphone"
+                >
 
-                <div>
+                <div class="hero-sticker">
+                    <span>REMEMBER</span>
+                    THINK<br>
+                    before<br>
+                    you share.
+                </div>
 
-                    <strong>
-                        details discovered
-                    </strong>
+            </div>
 
-                    <p id="reveal-message">
-                        Start looking at the post.
+        </section>
+
+
+        <!-- =====================================================
+             INTRO
+        ====================================================== -->
+
+        <section class="safety-intro">
+
+            <div class="intro-side-number">
+                01
+            </div>
+
+            <div>
+
+                <h2>
+                    Privacy isn't about
+                    hiding everything.
+                </h2>
+
+                <p class="large-text">
+                    It is about deciding what belongs in public,
+                    what should stay private and what information
+                    deserves a second thought before you share it.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PASSWORD TOOLKIT
+        ====================================================== -->
+
+        <section
+            class="password-section"
+            id="password-toolkit"
+        >
+
+            <div class="password-heading">
+
+                <p class="module-label">
+                    02 • ACCOUNT SECURITY
+                </p>
+
+                <h2>
+                    Make your
+                    password harder
+                    to guess.
+                </h2>
+
+                <p>
+                    A strong password is one of the simplest ways
+                    to protect an account. Try the checker below,
+                    then generate a safer example.
+                </p>
+
+            </div>
+
+
+            <div class="password-toolkit">
+
+                <!-- PASSWORD CHECKER -->
+
+                <div class="password-checker">
+
+                    <span class="tool-label">
+                        PASSWORD CHECKER
+                    </span>
+
+                    <label for="password-input">
+                        Try a password
+                    </label>
+
+                    <div class="password-input-row">
+
+                        <input
+                            type="password"
+                            id="password-input"
+                            placeholder="Enter a sample password"
+                            autocomplete="new-password"
+                            spellcheck="false"
+                        >
+
+                        <button
+                            type="button"
+                            class="small-tool-button"
+                            id="toggle-password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                    <p class="privacy-note">
+                        Your password is checked in this browser.
+                        It is never sent to SafeSphere.
+                    </p>
+
+
+                    <div class="strength-result">
+
+                        <div class="strength-top">
+                            <span>Strength</span>
+
+                            <strong id="password-strength">
+                                Not checked
+                            </strong>
+                        </div>
+
+                        <div class="strength-bar">
+                            <div id="password-strength-bar"></div>
+                        </div>
+
+                        <p id="password-strength-message">
+                            Add a password to check its basic security
+                            characteristics.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="password-rules"
+                        id="password-rules"
+                    >
+
+                        <div data-rule="length">
+                            <span>○</span>
+                            <span>At least 12 characters</span>
+                        </div>
+
+                        <div data-rule="upper">
+                            <span>○</span>
+                            <span>One uppercase letter</span>
+                        </div>
+
+                        <div data-rule="lower">
+                            <span>○</span>
+                            <span>One lowercase letter</span>
+                        </div>
+
+                        <div data-rule="number">
+                            <span>○</span>
+                            <span>One number</span>
+                        </div>
+
+                        <div data-rule="special">
+                            <span>○</span>
+                            <span>One special character</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD GENERATOR -->
+
+                <div class="password-generator">
+
+                    <span class="tool-label">
+                        PASSWORD GENERATOR
+                    </span>
+
+                    <h3>
+                        Need an idea?
+                    </h3>
+
+                    <p>
+                        Generate a random example containing
+                        uppercase letters, lowercase letters,
+                        numbers and symbols.
+                    </p>
+
+                    <div
+                        class="generated-password"
+                        id="generated-password"
+                    >
+                        Click generate
+                    </div>
+
+                    <div class="generator-actions">
+
+                        <button
+                            type="button"
+                            class="tool-primary-button"
+                            id="generate-password"
+                        >
+                            Generate
+                        </button>
+
+                        <button
+                            type="button"
+                            class="tool-secondary-button"
+                            id="copy-password"
+                        >
+                            Copy
+                        </button>
+
+                    </div>
+
+                    <p
+                        class="generator-status"
+                        id="generator-status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PRIVACY CHECK
+        ====================================================== -->
+
+        <section
+            class="privacy-game-section"
+            id="privacy-game"
+        >
+
+            <div class="game-heading">
+
+                <p class="module-label">
+                    03 • QUICK PRIVACY CHECK
+                </p>
+
+                <h2>
+                    What should
+                    stay private?
+                </h2>
+
+                <p>
+                    Tap the information you think should be
+                    protected instead of openly shared.
+                </p>
+
+            </div>
+
+
+            <div class="privacy-game">
+
+                <div class="privacy-items">
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="true"
+                        data-category="credentials"
+                    >
+                        <span class="privacy-icon">🔐</span>
+
+                        <span>Password</span>
+
+                        <small>
+                            Account information
+                        </small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="true"
+                        data-category="location"
+                    >
+                        <span class="privacy-icon">🏠</span>
+
+                        <span>Home address</span>
+
+                        <small>
+                            Location information
+                        </small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="true"
+                        data-category="location"
+                    >
+                        <span class="privacy-icon">📍</span>
+
+                        <span>Live location</span>
+
+                        <small>
+                            Real-time information
+                        </small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="true"
+                        data-category="personal-info"
+                    >
+                        <span class="privacy-icon">🎂</span>
+
+                        <span>Full birthday</span>
+
+                        <small>
+                            Personal information
+                        </small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="false"
+                        data-category="preference"
+                    >
+                        <span class="privacy-icon">🎨</span>
+
+                        <span>Favourite colour</span>
+
+                        <small>
+                            Low-risk preference
+                        </small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="privacy-item"
+                        data-private="false"
+                        data-category="preference"
+                    >
+                        <span class="privacy-icon">🎵</span>
+
+                        <span>Favourite song</span>
+
+                        <small>
+                            Low-risk preference
+                        </small>
+                    </button>
+
+                </div>
+
+
+                <div class="privacy-feedback">
+
+                    <div class="feedback-circle">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong id="privacy-feedback-title">
+                            Start the check
+                        </strong>
+
+                        <p id="privacy-feedback-text">
+                            Select the information you think
+                            should be kept private.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="privacy-score">
+
+                    <div>
+                        <span>
+                            Privacy choices
+                        </span>
+
+                        <strong id="privacy-score">
+                            0 / 6
+                        </strong>
+                    </div>
+
+                    <div class="mini-progress">
+                        <div id="privacy-score-bar"></div>
+                    </div>
+
+                    <p id="privacy-score-message">
+                        Find all the information that deserves
+                        extra protection.
                     </p>
 
                 </div>
 
             </div>
 
+        </section>
 
-            <div
-                class="interaction-complete"
-                id="post-complete"
-            >
-                Activity completed ✓
+
+        <!-- =====================================================
+             POST CHALLENGE
+        ====================================================== -->
+
+        <section class="post-section">
+
+            <div class="post-intro">
+
+                <p class="module-label">
+                    04 • BEFORE YOU SHARE
+                </p>
+
+                <h2>
+                    Your post can
+                    reveal more
+                    than your caption.
+                </h2>
+
+                <p>
+                    Look at this example post. Tap each detail that
+                    reveals information about the person's routine,
+                    location or people around them.
+                </p>
+
             </div>
 
-        </div>
 
-    </div>
+            <div class="post-area">
 
-</section>
+                <article class="social-post">
 
+                    <div class="post-header">
 
+                        <div class="avatar">
+                            M
+                        </div>
 
-<!-- =====================================================
-     SAFER POST
-===================================================== -->
+                        <div>
+                            <strong>
+                                Maya
+                            </strong>
 
-<section class="safer-post-section">
+                            <span>
+                                Today • Public
+                            </span>
+                        </div>
 
-    <div class="safer-heading">
-
-        <p class="module-label">
-            THINK AGAIN
-        </p>
-
-        <h2>
-            Same moment.
-            Less exposure.
-        </h2>
-
-        <p>
-            Sharing doesn't always mean sharing every detail.
-        </p>
-
-    </div>
+                    </div>
 
 
-    <div class="post-comparison">
+                    <div class="post-photo">
 
-        <div class="comparison-card original">
+                        <img
+                            src="assets/images/privacy-student.jpg"
+                            alt="Student using social media"
+                        >
 
-            <span>
-                ORIGINAL
-            </span>
+                    </div>
 
-            <p>
-                Finally at our favourite café!
-                ☕❤️
 
-                <br>
+                    <div class="post-content">
 
-                Here till 8 PM today!
+                        <p>
+                            Finally at our favourite café!
+                            ☕❤️ Here till 8 PM today!
+                        </p>
 
-                <br>
+                        <span class="post-location">
+                            📍 Favourite Café
+                        </span>
 
-                📍 Favourite Café
-            </p>
+                        <span class="post-tags">
+                            @riya @sam
+                        </span>
 
-            <div>
-                More information exposed
+                    </div>
+
+                </article>
+
+
+                <div class="reveal-panel">
+
+                    <p class="module-label">
+                        SPOT THE DETAILS
+                    </p>
+
+                    <p class="reveal-instruction">
+                        Tap the details that reveal more
+                        information than the post seems to.
+                    </p>
+
+
+                    <div class="reveal-options">
+
+                        <button
+                            type="button"
+                            data-reveal="time"
+                        >
+                            ⏰ Time
+                        </button>
+
+                        <button
+                            type="button"
+                            data-reveal="location"
+                        >
+                            📍 Location
+                        </button>
+
+                        <button
+                            type="button"
+                            data-reveal="friends"
+                        >
+                            👥 Friends
+                        </button>
+
+                        <button
+                            type="button"
+                            data-reveal="routine"
+                        >
+                            🔁 Routine
+                        </button>
+
+                    </div>
+
+
+                    <div class="reveal-result">
+
+                        <strong id="reveal-count">
+                            0
+                        </strong>
+
+                        <div>
+                            <strong>
+                                details discovered
+                            </strong>
+
+                            <p id="reveal-message">
+                                Look carefully at the post.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="interaction-complete"
+                        id="post-complete"
+                    >
+                        ✓ You found all the details this post reveals.
+                    </div>
+
+                </div>
+
             </div>
 
-        </div>
+        </section>
 
 
-        <div class="comparison-arrow">
-            →
-        </div>
+        <!-- =====================================================
+             SAFER POST
+        ====================================================== -->
 
+        <section class="safer-post-section">
 
-        <div class="comparison-card safer">
+            <div class="safer-heading">
 
-            <span>
-                SAFER VERSION
-            </span>
+                <p class="module-label">
+                    05 • MAKE IT SAFER
+                </p>
 
-            <p>
-                Had a lovely day with friends.
-                ☕❤️
-            </p>
+                <h2>
+                    A small edit can
+                    remove a lot of risk.
+                </h2>
 
-            <div>
-                The moment is still shared.
-                Specific details are reduced.
+                <p>
+                    The goal isn't to stop sharing.
+                    It is to share more intentionally.
+                </p>
+
             </div>
 
-        </div>
 
-    </div>
+            <div class="post-comparison">
 
-</section>
+                <div class="comparison-card original">
 
+                    <span>
+                        ORIGINAL
+                    </span>
 
+                    <p>
+                        “Finally at our favourite café!
+                        ☕❤️ Here till 8 PM today!”
+                    </p>
 
-<!-- =====================================================
-     PRIVACY DECISION CARDS
-===================================================== -->
+                    <div>
+                        Public location + exact time
+                        + identifiable routine.
+                    </div>
 
-<section class="decision-section">
-
-    <div class="decision-heading">
-
-        <p class="module-label">
-            INTERACTIVE 03 • PRIVACY DECISIONS
-        </p>
-
-        <h2>
-            What would
-            you do?
-        </h2>
-
-        <p>
-            Real social media situations can require
-            a quick decision. Choose the response
-            you would take.
-        </p>
-
-    </div>
+                </div>
 
 
-    <div class="decision-board">
+                <div class="comparison-arrow">
+                    →
+                </div>
 
-        <div class="decision-progress">
 
-            <span id="decision-number">
-                Scenario 1 of 4
-            </span>
+                <div class="comparison-card safer">
 
-            <div class="decision-progress-track">
+                    <span>
+                        SAFER VERSION
+                    </span>
+
+                    <p>
+                        “Had such a nice coffee break
+                        with friends today! ☕”
+                    </p>
+
+                    <div>
+                        The moment is shared without
+                        revealing the exact location or timing.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             DECISION CARDS
+        ====================================================== -->
+
+        <section class="decision-section">
+
+            <div class="decision-heading">
+
+                <p class="module-label">
+                    06 • PRIVACY DECISIONS
+                </p>
+
+                <h2>
+                    What would
+                    you do?
+                </h2>
+
+                <p>
+                    There is often more than one possible action.
+                    Choose the option that protects your information
+                    in the situation.
+                </p>
+
+            </div>
+
+
+            <div class="decision-board">
+
+                <div class="decision-progress">
+
+                    <span id="decision-number">
+                        Decision 1 of 4
+                    </span>
+
+                    <div class="decision-progress-track">
+                        <div id="decision-progress-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="decision-card">
+
+                    <span class="scenario-tag">
+                        SCENARIO
+                    </span>
+
+                    <h3 id="decision-question">
+                        Someone you do not know sends you
+                        a follow request.
+                    </h3>
+
+                    <div
+                        class="decision-options"
+                        id="decision-options"
+                    ></div>
+
+                    <div
+                        class="decision-feedback"
+                        id="decision-feedback"
+                        aria-live="polite"
+                    ></div>
+
+                    <button
+                        type="button"
+                        class="next-decision"
+                        id="next-decision"
+                    >
+                        Next situation →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SETTINGS
+        ====================================================== -->
+
+        <section class="settings-section">
+
+            <div class="settings-heading">
+
+                <p class="module-label">
+                    07 • PRIVACY SETTINGS
+                </p>
+
+                <h2>
+                    Your settings
+                    change your
+                    exposure.
+                </h2>
+
+                <p>
+                    This is a demo account. Experiment with the
+                    settings and see how your overall exposure
+                    changes.
+                </p>
+
+                <div class="demo-warning">
+                    Demo only — these controls do not change
+                    any real social media account.
+                </div>
+
+            </div>
+
+
+            <div class="settings-board">
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>
+                            Profile visibility
+                        </strong>
+
+                        <small>
+                            Who can view your profile?
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="setting-toggle active"
+                        data-setting="Profile visibility"
+                        data-risk="2"
+                        data-on="Public"
+                        data-off="Private"
+                        aria-pressed="true"
+                    >
+                        <span></span>
+                        <b>Public</b>
+                    </button>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>
+                            Location sharing
+                        </strong>
+
+                        <small>
+                            Allow location to be shared?
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="setting-toggle active"
+                        data-setting="Location sharing"
+                        data-risk="2"
+                        data-on="On"
+                        data-off="Off"
+                        aria-pressed="true"
+                    >
+                        <span></span>
+                        <b>On</b>
+                    </button>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>
+                            Tagging
+                        </strong>
+
+                        <small>
+                            Allow people to tag you?
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="setting-toggle active"
+                        data-setting="Tagging"
+                        data-risk="1"
+                        data-on="On"
+                        data-off="Off"
+                        aria-pressed="true"
+                    >
+                        <span></span>
+                        <b>On</b>
+                    </button>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>
+                            Story replies
+                        </strong>
+
+                        <small>
+                            Who can reply to your stories?
+                        </small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="setting-toggle active"
+                        data-setting="Story replies"
+                        data-risk="1"
+                        data-on="Everyone"
+                        data-off="Followers"
+                        aria-pressed="true"
+                    >
+                        <span></span>
+                        <b>Everyone</b>
+                    </button>
+
+                </div>
+
+
+                <div class="exposure-meter">
+
+                    <div>
+
+                        <span>
+                            Demo exposure score
+                        </span>
+
+                        <strong id="exposure-score">
+                            6 / 10
+                        </strong>
+
+                    </div>
+
+                    <div class="meter-track">
+                        <div id="exposure-bar"></div>
+                    </div>
+
+                    <p id="exposure-message">
+                        Several selected settings increase
+                        your exposure.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SECURITY AUDIT
+        ====================================================== -->
+
+        <section
+            class="security-audit-section"
+            id="security-audit"
+        >
+
+            <div class="audit-heading">
+
+                <p class="module-label">
+                    08 • SECURITY AUDIT
+                </p>
+
+                <h2>
+                    How secure
+                    are your habits?
+                </h2>
+
+                <p>
+                    Answer a few everyday account-security questions.
+                    This is an awareness checklist, not a technical
+                    security scan.
+                </p>
+
+            </div>
+
+
+            <div class="audit-board">
+
+                <div class="audit-progress">
+
+                    <div>
+
+                        <span>
+                            Security audit
+                        </span>
+
+                        <strong id="audit-count">
+                            0 / 6
+                        </strong>
+
+                    </div>
+
+                    <div class="audit-progress-track">
+                        <div id="audit-progress-bar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="audit-question-card">
+
+                    <span
+                        class="audit-question-number"
+                        id="audit-question-number"
+                    >
+                        QUESTION 01
+                    </span>
+
+                    <h3 id="audit-question">
+                        Do you use a different password
+                        for important accounts?
+                    </h3>
+
+                    <div class="audit-options">
+
+                        <button
+                            type="button"
+                            data-answer="yes"
+                        >
+                            Yes
+                        </button>
+
+                        <button
+                            type="button"
+                            data-answer="no"
+                        >
+                            No
+                        </button>
+
+                        <button
+                            type="button"
+                            data-answer="unsure"
+                        >
+                            Not sure
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="audit-feedback"
+                        id="audit-feedback"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <button
+                        type="button"
+                        class="audit-next"
+                        id="audit-next"
+                    >
+                        Next question →
+                    </button>
+
+                </div>
+
 
                 <div
-                    id="decision-progress-bar"
-                ></div>
+                    class="audit-result"
+                    id="audit-result"
+                >
+
+                    <div class="audit-result-icon">
+                        ✓
+                    </div>
+
+                    <h3 id="audit-result-title">
+                        Audit complete
+                    </h3>
+
+                    <p id="audit-result-text"></p>
+
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
 
-        <div class="decision-card">
+        <!-- =====================================================
+             ACCOUNT SECURITY
+        ====================================================== -->
 
-            <div class="scenario-tag">
-                SCENARIO
+        <section class="security-section">
+
+            <div class="security-image">
+
+                <img
+                    src="assets/images/privacy-setting.jpeg"
+                    alt="Privacy and account settings"
+                >
+
             </div>
 
-            <h3 id="decision-question">
-                Someone you do not know sends you a follow request.
-            </h3>
+
+            <div class="security-content">
+
+                <p class="module-label">
+                    09 • ACCOUNT SECURITY
+                </p>
+
+                <h2>
+                    Protect the account,
+                    not just the post.
+                </h2>
+
+                <p>
+                    Good social media safety also means protecting
+                    the account behind the profile.
+                </p>
 
 
-            <div
-                class="decision-options"
-                id="decision-options"
-            ></div>
+                <div class="security-points">
+
+                    <button
+                        type="button"
+                        class="security-point"
+                    >
+
+                        <span>
+                            01
+                        </span>
+
+                        <strong>
+                            Use unique passwords
+                        </strong>
+
+                        <b>
+                            +
+                        </b>
+
+                        <div class="security-detail">
+                            Avoid reusing the same password across
+                            important accounts. If one account is
+                            compromised, reused passwords can put
+                            other accounts at risk.
+                        </div>
+
+                    </button>
 
 
-            <div
-                class="decision-feedback"
-                id="decision-feedback"
-            ></div>
+                    <button
+                        type="button"
+                        class="security-point"
+                    >
+
+                        <span>
+                            02
+                        </span>
+
+                        <strong>
+                            Turn on two-factor authentication
+                        </strong>
+
+                        <b>
+                            +
+                        </b>
+
+                        <div class="security-detail">
+                            Two-factor authentication adds another
+                            verification step when signing in.
+                        </div>
+
+                    </button>
 
 
-            <button
-                class="next-decision"
-                id="next-decision"
-                type="button"
-            >
-                Next scenario →
-            </button>
+                    <button
+                        type="button"
+                        class="security-point"
+                    >
 
-        </div>
+                        <span>
+                            03
+                        </span>
 
-    </div>
+                        <strong>
+                            Check active sessions
+                        </strong>
 
-</section>
+                        <b>
+                            +
+                        </b>
 
+                        <div class="security-detail">
+                            Review devices and sessions connected
+                            to your account and sign out of anything
+                            you no longer recognise or use.
+                        </div>
 
-
-<!-- =====================================================
-     PRIVACY SETTINGS
-===================================================== -->
-
-<section class="settings-section">
-
-    <div class="settings-heading">
-
-        <p class="module-label">
-            INTERACTIVE 04 • YOUR SETTINGS
-        </p>
-
-        <h2>
-            How exposed
-            is your profile?
-        </h2>
-
-        <p>
-            Try changing these settings and see how
-            your demonstration exposure changes.
-        </p>
-
-        <div class="demo-warning">
-            Demonstration only — this does not scan
-            your real social-media accounts.
-        </div>
-
-    </div>
+                    </button>
 
 
-    <div class="settings-board">
+                    <button
+                        type="button"
+                        class="security-point"
+                    >
 
-        <div class="setting-row">
+                        <span>
+                            04
+                        </span>
+
+                        <strong>
+                            Never share verification codes
+                        </strong>
+
+                        <b>
+                            +
+                        </b>
+
+                        <div class="security-detail">
+                            Login codes and verification codes are
+                            private. A genuine support process should
+                            not require you to hand your code to another
+                            person.
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             FINAL CHALLENGE
+        ====================================================== -->
+
+        <section class="final-safety-challenge">
 
             <div>
 
-                <strong>
-                    Profile visibility
-                </strong>
+                <p class="module-label">
+                    FINAL CHALLENGE
+                </p>
 
-                <small>
-                    Who can see your posts?
-                </small>
+                <h2>
+                    One last decision.
+                </h2>
 
-            </div>
-
-            <button
-                class="setting-toggle active"
-                data-risk="2"
-                data-on="Public"
-                data-off="Private"
-                type="button"
-            >
-
-                <span></span>
-
-                Public
-
-            </button>
-
-        </div>
-
-
-        <div class="setting-row">
-
-            <div>
-
-                <strong>
-                    Location sharing
-                </strong>
-
-                <small>
-                    Share your current location?
-                </small>
-
-            </div>
-
-            <button
-                class="setting-toggle active"
-                data-risk="2"
-                data-on="On"
-                data-off="Off"
-                type="button"
-            >
-
-                <span></span>
-
-                On
-
-            </button>
-
-        </div>
-
-
-        <div class="setting-row">
-
-            <div>
-
-                <strong>
-                    Tagging
-                </strong>
-
-                <small>
-                    Allow others to tag you?
-                </small>
-
-            </div>
-
-            <button
-                class="setting-toggle active"
-                data-risk="1"
-                data-on="On"
-                data-off="Off"
-                type="button"
-            >
-
-                <span></span>
-
-                On
-
-            </button>
-
-        </div>
-
-
-        <div class="setting-row">
-
-            <div>
-
-                <strong>
-                    Story replies
-                </strong>
-
-                <small>
-                    Who can reply to your stories?
-                </small>
-
-            </div>
-
-            <button
-                class="setting-toggle active"
-                data-risk="1"
-                data-on="Everyone"
-                data-off="Followers"
-                type="button"
-            >
-
-                <span></span>
-
-                Everyone
-
-            </button>
-
-        </div>
-
-
-        <div class="exposure-meter">
-
-            <div>
-
-                <span>
-                    Demonstration exposure
-                </span>
-
-                <strong id="exposure-score">
-                    6 / 10
-                </strong>
+                <p class="challenge-quote">
+                    “Send me your login code.
+                    I just need it for a minute.”
+                </p>
 
             </div>
 
 
-            <div class="meter-track">
-
-                <div
-                    id="exposure-bar"
-                ></div>
-
-            </div>
-
-
-            <p id="exposure-message">
-                Some settings could be tightened.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     ACCOUNT SECURITY AUDIT
-===================================================== -->
-
-<section
-    class="security-audit-section"
-    id="security-audit"
->
-
-    <div class="audit-heading">
-
-        <p class="module-label">
-            INTERACTIVE 05 • SECURITY AUDIT
-        </p>
-
-        <h2>
-            How strong are
-            your account habits?
-        </h2>
-
-        <p>
-            Answer a few practical questions. This is an
-            awareness checklist, not a security test.
-        </p>
-
-    </div>
-
-
-    <div class="audit-board">
-
-        <div class="audit-progress">
-
-            <div>
-
-                <span>
-                    Audit progress
-                </span>
-
-                <strong id="audit-count">
-                    0 / 6
-                </strong>
-
-            </div>
-
-            <div class="audit-progress-track">
-
-                <div
-                    id="audit-progress-bar"
-                ></div>
-
-            </div>
-
-        </div>
-
-
-        <div class="audit-question-card">
-
-            <span class="audit-question-number">
-                CHECK 1
-            </span>
-
-            <h3 id="audit-question">
-                Do you use different passwords for important accounts?
-            </h3>
-
-            <div class="audit-options">
+            <div class="final-options">
 
                 <button
                     type="button"
-                    data-audit-answer="yes"
+                    data-final="send"
                 >
-                    Yes
+                    Send the code
                 </button>
 
                 <button
                     type="button"
-                    data-audit-answer="no"
+                    data-final="refuse"
                 >
-                    No
+                    Refuse to share it
                 </button>
 
                 <button
                     type="button"
-                    data-audit-answer="unsure"
+                    data-final="verify"
                 >
-                    I'm not sure
+                    Verify who is asking first
                 </button>
 
             </div>
 
+
             <div
-                class="audit-feedback"
-                id="audit-feedback"
+                class="final-feedback"
+                id="final-feedback"
+                aria-live="polite"
             ></div>
 
-            <button
-                type="button"
-                class="audit-next"
-                id="audit-next"
-            >
-                Next check →
-            </button>
-
-        </div>
+        </section>
 
 
-        <div
-            class="audit-result"
-            id="audit-result"
-        >
+        <!-- =====================================================
+             SAFETY SNAPSHOT
+             ONLY FINAL SCORE / SUMMARY SECTION
+        ====================================================== -->
 
-            <div class="audit-result-icon">
-                ✓
+        <section class="safety-snapshot">
+
+            <div class="snapshot-heading">
+
+                <p class="module-label">
+                    YOUR SAFETY SNAPSHOT
+                </p>
+
+                <h2>
+                    What you explored.
+                </h2>
+
+                <p>
+                    This snapshot shows your activity in this
+                    module. It is educational and does not scan
+                    your real accounts.
+                </p>
+
             </div>
 
-            <h3 id="audit-result-title">
-                Security audit
-            </h3>
 
-            <p id="audit-result-text">
-                Complete the checks to see your awareness summary.
-            </p>
+            <div class="snapshot-grid">
 
-        </div>
+                <div class="snapshot-card">
 
-    </div>
+                    <strong id="snapshot-privacy">
+                        0 / 6
+                    </strong>
 
-</section>
+                    <span>
+                        Privacy choices
+                    </span>
 
-
-
-<!-- =====================================================
-     ACCOUNT SECURITY
-===================================================== -->
-
-<section class="security-section">
-
-    <div class="security-image">
-
-        <img
-            src="assets/images/privacy-setting.jpeg"
-            alt="Person reviewing smartphone security settings"
-        >
-
-    </div>
-
-
-    <div class="security-content">
-
-        <p class="module-label">
-            ACCOUNT SECURITY
-        </p>
-
-        <h2>
-            Protect the account
-            behind the profile.
-        </h2>
-
-        <p>
-            Privacy settings are only one part of staying safe.
-            Your account itself also needs protection.
-        </p>
-
-
-        <div class="security-points">
-
-            <button
-                class="security-point"
-                type="button"
-            >
-
-                <span>
-                    01
-                </span>
-
-                <strong>
-                    Use unique passwords
-                </strong>
-
-                <b>
-                    +
-                </b>
-
-                <div class="security-detail">
-                    Avoid reusing the same password across important accounts.
                 </div>
 
-            </button>
 
+                <div class="snapshot-card">
 
-            <button
-                class="security-point"
-                type="button"
-            >
+                    <strong id="snapshot-post">
+                        0 / 4
+                    </strong>
 
-                <span>
-                    02
-                </span>
+                    <span>
+                        Post details found
+                    </span>
 
-                <strong>
-                    Turn on two-factor authentication
-                </strong>
-
-                <b>
-                    +
-                </b>
-
-                <div class="security-detail">
-                    An additional verification step can add another layer of protection.
                 </div>
 
-            </button>
 
+                <div class="snapshot-card">
 
-            <button
-                class="security-point"
-                type="button"
-            >
+                    <strong id="snapshot-decisions">
+                        0 / 4
+                    </strong>
 
-                <span>
-                    03
-                </span>
+                    <span>
+                        Decisions completed
+                    </span>
 
-                <strong>
-                    Review active sessions
-                </strong>
-
-                <b>
-                    +
-                </b>
-
-                <div class="security-detail">
-                    Review devices and sessions you do not recognise.
                 </div>
 
-            </button>
 
+                <div class="snapshot-card">
 
-            <button
-                class="security-point"
-                type="button"
-            >
+                    <strong id="snapshot-audit">
+                        0 / 6
+                    </strong>
 
-                <span>
-                    04
-                </span>
+                    <span>
+                        Security questions
+                    </span>
 
-                <strong>
-                    Don't share verification codes
-                </strong>
-
-                <b>
-                    +
-                </b>
-
-                <div class="security-detail">
-                    Login and verification codes should remain private.
                 </div>
 
-            </button>
 
-        </div>
+                <div class="snapshot-card">
 
-    </div>
+                    <strong id="snapshot-settings">
+                        6 / 10
+                    </strong>
 
-</section>
+                    <span>
+                        Demo exposure
+                    </span>
 
+                </div>
 
-
-<!-- =====================================================
-     FINAL CHALLENGE
-===================================================== -->
-
-<section class="final-safety-challenge">
-
-    <div>
-
-        <p class="module-label">
-            FINAL CHALLENGE
-        </p>
-
-        <h2>
-            Your friend asks:
-        </h2>
-
-        <p class="challenge-quote">
-            “Send me your login code.
-            I just need it for a minute.”
-        </p>
-
-    </div>
+            </div>
 
 
-    <div class="final-options">
+            <div class="snapshot-disclaimer">
 
-        <button
-            type="button"
-            data-final="send"
-        >
-            Send it
-        </button>
+                <strong>Privacy note:</strong>
+                SafeSphere does not collect passwords,
+                verification codes, private messages, bank/card
+                information or exact addresses through this
+                educational module. Your activity is used only
+                for the learning experience.
 
-        <button
-            type="button"
-            data-final="refuse"
-        >
-            Refuse
-        </button>
+            </div>
 
-        <button
-            type="button"
-            data-final="verify"
-        >
-            Verify first
-        </button>
+        </section>
 
-    </div>
+    </main>
 
 
-    <div
-        id="final-feedback"
-        class="final-feedback"
-    ></div>
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
 
-</section>
+    <footer class="module-footer">
 
+        <div class="footer-logo">
 
-
-<!-- =====================================================
-     SAFETY SNAPSHOT
-===================================================== -->
-
-<section class="safety-snapshot">
-
-    <div class="snapshot-heading">
-
-        <p class="module-label">
-            YOUR SAFETY SNAPSHOT
-        </p>
-
-        <h2>
-            What you explored.
-        </h2>
-
-        <p>
-            This summary is based only on your interactions
-            with this SafeSphere module.
-        </p>
-
-    </div>
-
-
-    <div class="snapshot-grid">
-
-        <div class="snapshot-card">
-
-            <strong id="snapshot-privacy">
-                0 / 6
-            </strong>
-
-            <span>
-                Privacy items
+            <span class="logo-mark">
+                S
             </span>
 
-        </div>
-
-
-        <div class="snapshot-card">
-
-            <strong id="snapshot-post">
-                0 / 4
-            </strong>
-
-            <span>
-                Post details
-            </span>
+            SafeSphere
 
         </div>
 
-
-        <div class="snapshot-card">
-
-            <strong id="snapshot-decisions">
-                0 / 4
-            </strong>
-
-            <span>
-                Decisions
-            </span>
-
-        </div>
-
-
-        <div class="snapshot-card">
-
-            <strong id="snapshot-audit">
-                0 / 6
-            </strong>
-
-            <span>
-                Security checks
-            </span>
-
-        </div>
-
-
-        <div class="snapshot-card">
-
-            <strong id="snapshot-settings">
-                6 / 10
-            </strong>
-
-            <span>
-                Demo exposure
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <div class="snapshot-disclaimer">
-
-        <strong>
-            Important:
-        </strong>
-
-        This is an educational snapshot, not a scan of
-        your real social-media accounts or online presence.
-        SafeSphere does not collect passwords or verification codes.
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     MODULE SUMMARY
-===================================================== -->
-
-<section class="module-summary">
-
-    <p class="module-label">
-        MODULE PROGRESS
-    </p>
-
-    <h2>
-        Build safer
-        <span>social habits.</span>
-    </h2>
-
-    <p>
-        You explored privacy, oversharing, account security
-        and safer decision-making.
-    </p>
-
-
-    <div class="summary-stats">
-
-        <div>
-
-            <strong id="summary-privacy">
-                0 / 6
-            </strong>
-
-            <span>
-                Privacy items
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong id="summary-post">
-                0 / 4
-            </strong>
-
-            <span>
-                Post details
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong id="summary-decisions">
-                0 / 4
-            </strong>
-
-            <span>
-                Decisions
-            </span>
-
-        </div>
-
-
-        <div>
-
-            <strong id="summary-audit">
-                0 / 6
-            </strong>
-
-            <span>
-                Security audit
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <a
-        href="../digital-footprint/footprint.html"
-        class="green-button"
-    >
-        Explore Digital Footprint
-        <span>→</span>
-    </a>
-
-</section>
-
-
-</main>
-
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer class="module-footer">
-
-    <div class="footer-logo">
-
-        <span class="logo-mark">
-            S
+        <span>
+            Social Media Safety & Digital Footprint Awareness
         </span>
 
-        SafeSphere
+        <a href="../index.html">
+            Back to Home →
+        </a>
 
-    </div>
-
-
-    <p>
-        Social Media Safety & Digital Footprint Awareness
-    </p>
+    </footer>
 
 
-    <a href="../index.html">
-        ← Back to Home
-    </a>
-
-</footer>
-
-
-
-<script src="privacy.js"></script>
+    <script src="privacy.js"></script>
 
 </body>
-
 </html>

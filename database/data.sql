@@ -99,3 +99,22 @@ SELECT *
 FROM quiz_results
 ORDER BY id DESC
 LIMIT 10;
+SELECT *
+FROM interactions
+WHERE module = 'Home'
+ORDER BY id DESC
+LIMIT 20;
+
+SELECT
+    id,
+    session_id,
+    name,
+    age,
+    module,
+    activity,
+    action,
+    created_at
+FROM interactions
+WHERE module = 'Online Scams'
+ORDER BY id DESC
+LIMIT 20;

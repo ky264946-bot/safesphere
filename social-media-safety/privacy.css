@@ -9,10 +9,7 @@
 
 html {
     scroll-behavior: smooth;
-}
-
-[hidden] {
-    display: none !important;
+    font-size: 16px;
 }
 
 body {
@@ -20,6 +17,8 @@ body {
     background: #FAF8F3;
     color: #202124;
     font-family: inherit;
+    font-size: 16px;
+    overflow-x: hidden;
 }
 
 button,
@@ -32,6 +31,14 @@ button {
     border: none;
 }
 
+img {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
 
 /* =========================================================
    NAVBAR
@@ -39,11 +46,14 @@ button {
 
 .module-navbar {
     width: 100%;
-    padding: 18px 6%;
+    min-height: 72px;
+
+    padding: 16px clamp(24px, 6vw, 90px);
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 30px;
 
     position: sticky;
@@ -51,6 +61,7 @@ button {
     z-index: 1000;
 
     background: rgba(250, 248, 243, 0.96);
+
     backdrop-filter: blur(14px);
 
     border-bottom: 1px solid rgba(32, 33, 36, 0.07);
@@ -65,6 +76,8 @@ button {
 
     text-decoration: none;
     font-weight: 800;
+
+    white-space: nowrap;
 }
 
 .logo-mark {
@@ -85,7 +98,7 @@ button {
 
 .module-nav-links {
     display: flex;
-    gap: 25px;
+    gap: clamp(14px, 2vw, 25px);
     align-items: center;
 }
 
@@ -97,12 +110,18 @@ button {
 
     text-decoration: none;
 
-    transition: 0.25s ease;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .module-nav-links a:hover,
 .module-nav-links a.active {
     color: #3E8C6C;
+}
+
+.module-nav-links a:hover {
+    transform: translateY(-1px);
 }
 
 .mobile-menu-button {
@@ -111,7 +130,9 @@ button {
     padding: 9px 12px;
 
     background: white;
+
     border: 1px solid #D8E7DD;
+
     border-radius: 10px;
 
     cursor: pointer;
@@ -152,7 +173,9 @@ button {
 
     text-decoration: none;
 
-    transition: 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .green-button:hover {
@@ -170,12 +193,13 @@ button {
 .safety-hero {
     min-height: 700px;
 
-    padding: 80px 8% 110px;
+    padding: 80px clamp(24px, 8vw, 120px) 110px;
 
     display: grid;
-    grid-template-columns: 1fr 0.85fr;
 
-    gap: 90px;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr);
+
+    gap: clamp(50px, 7vw, 90px);
 
     align-items: center;
 }
@@ -187,13 +211,15 @@ button {
 .safety-hero h1 {
     margin: 0;
 
-    font-size: clamp(4rem, 7vw, 7rem);
+    font-size: clamp(3.5rem, 6.2vw, 6.8rem);
 
     line-height: 0.98;
+
     letter-spacing: -0.065em;
 }
 
 .safety-hero h1 span {
+    display: block;
     color: #3E8C6C;
 }
 
@@ -205,6 +231,7 @@ button {
     color: #626269;
 
     font-size: 1rem;
+
     line-height: 1.7;
 }
 
@@ -214,11 +241,15 @@ button {
 
 .safety-hero-image {
     position: relative;
+
+    min-width: 0;
 }
 
 .safety-hero-image img {
     width: 100%;
-    height: 560px;
+    height: min(560px, 42vw);
+
+    min-height: 430px;
 
     object-fit: cover;
 
@@ -231,7 +262,7 @@ button {
 .hero-sticker {
     position: absolute;
 
-    right: -35px;
+    right: -25px;
     bottom: 35px;
 
     width: 155px;
@@ -270,13 +301,13 @@ button {
 ========================================================= */
 
 .safety-intro {
-    margin: 0 8% 130px;
+    margin: 0 clamp(24px, 8vw, 120px) 130px;
 
-    padding: 70px 7%;
+    padding: 70px clamp(30px, 7vw, 90px);
 
     display: grid;
 
-    grid-template-columns: 80px 1fr;
+    grid-template-columns: 80px minmax(0, 1fr);
 
     gap: 40px;
 
@@ -297,7 +328,7 @@ button {
 
     margin: 0;
 
-    font-size: clamp(2.7rem, 5vw, 5rem);
+    font-size: clamp(2.7rem, 4.8vw, 5rem);
 
     line-height: 1;
 
@@ -312,6 +343,7 @@ button {
     color: #4E6259;
 
     font-size: 1.1rem;
+
     line-height: 1.7;
 }
 
@@ -321,13 +353,13 @@ button {
 ========================================================= */
 
 .password-section {
-    padding: 0 8% 140px;
+    padding: 0 clamp(24px, 8vw, 120px) 140px;
 
     display: grid;
 
-    grid-template-columns: 0.7fr 1.3fr;
+    grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
 
-    gap: 80px;
+    gap: clamp(50px, 7vw, 80px);
 
     align-items: start;
 }
@@ -340,7 +372,7 @@ button {
 .password-heading h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.2rem);
+    font-size: clamp(3rem, 4.8vw, 5.2rem);
 
     line-height: 0.98;
 
@@ -359,12 +391,18 @@ button {
 
 .password-toolkit {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(280px, 0.85fr);
+
     gap: 18px;
 }
 
 .password-checker,
 .password-generator {
+    min-width: 0;
+
     padding: 30px;
 
     background: #F0F5F1;
@@ -406,7 +444,6 @@ button {
 
 .password-input-row input {
     width: 100%;
-
     min-width: 0;
 
     padding: 14px 15px;
@@ -418,6 +455,8 @@ button {
     border-radius: 13px;
 
     outline: none;
+
+    font-size: 0.9rem;
 }
 
 .password-input-row input:focus {
@@ -439,6 +478,8 @@ button {
     cursor: pointer;
 
     font-weight: 700;
+
+    white-space: nowrap;
 }
 
 .privacy-note {
@@ -447,6 +488,7 @@ button {
     color: #77777d;
 
     font-size: 0.7rem;
+
     line-height: 1.5;
 }
 
@@ -465,6 +507,8 @@ button {
 
     justify-content: space-between;
     align-items: center;
+
+    gap: 10px;
 }
 
 .strength-top span {
@@ -535,7 +579,7 @@ button {
     color: #3E8C6C;
 }
 
-.password-rules div.pass span {
+.password-rules div.pass span:first-child {
     font-weight: 900;
 }
 
@@ -624,13 +668,15 @@ button {
 ========================================================= */
 
 .privacy-game-section {
-    padding: 0 8% 140px;
+    padding: 0 clamp(24px, 8vw, 120px) 140px;
 
     display: grid;
 
-    grid-template-columns: 0.65fr 1.35fr;
+    grid-template-columns:
+        minmax(260px, 0.65fr)
+        minmax(0, 1.35fr);
 
-    gap: 80px;
+    gap: clamp(50px, 7vw, 80px);
 
     align-items: start;
 }
@@ -643,7 +689,7 @@ button {
 .game-heading h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.2rem);
+    font-size: clamp(3rem, 4.8vw, 5.2rem);
 
     line-height: 0.98;
 
@@ -661,6 +707,8 @@ button {
 }
 
 .privacy-game {
+    min-width: 0;
+
     padding: 30px;
 
     background: #F0F5F1;
@@ -673,7 +721,7 @@ button {
 .privacy-items {
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 12px;
 }
@@ -684,9 +732,7 @@ button {
     padding: 22px;
 
     display: flex;
-
     flex-direction: column;
-
     align-items: flex-start;
 
     background: #FFFFFF;
@@ -699,7 +745,10 @@ button {
 
     text-align: left;
 
-    transition: 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .privacy-item:hover {
@@ -807,8 +856,9 @@ button {
     display: flex;
 
     justify-content: space-between;
-
     align-items: center;
+
+    gap: 10px;
 }
 
 .privacy-score strong {
@@ -855,7 +905,7 @@ button {
 ========================================================= */
 
 .post-section {
-    padding: 110px 8% 140px;
+    padding: 110px clamp(24px, 8vw, 120px) 140px;
 
     background: #F1EEE7;
 }
@@ -867,7 +917,7 @@ button {
 .post-intro h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 6vw, 6rem);
+    font-size: clamp(3rem, 5.8vw, 6rem);
 
     line-height: 0.95;
 
@@ -889,14 +939,17 @@ button {
 
     display: grid;
 
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns:
+        minmax(320px, 0.9fr)
+        minmax(0, 1.1fr);
 
-    gap: 50px;
+    gap: clamp(30px, 5vw, 50px);
 
     align-items: center;
 }
 
 .social-post {
+    width: 100%;
     max-width: 430px;
 
     background: white;
@@ -975,6 +1028,7 @@ button {
     display: inline-block;
 
     margin-top: 15px;
+
     margin-right: 5px;
 
     padding: 7px 10px;
@@ -995,7 +1049,7 @@ button {
 }
 
 .reveal-panel {
-    padding: 40px;
+    padding: clamp(28px, 4vw, 40px);
 
     background: #214A3A;
 
@@ -1012,6 +1066,8 @@ button {
     margin-bottom: 20px;
 
     color: #D4E4DC;
+
+    line-height: 1.6;
 }
 
 .reveal-options {
@@ -1035,7 +1091,10 @@ button {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .reveal-options button:hover,
@@ -1109,7 +1168,7 @@ button {
 ========================================================= */
 
 .safer-post-section {
-    padding: 130px 8%;
+    padding: 130px clamp(24px, 8vw, 120px);
 }
 
 .safer-heading h2 {
@@ -1117,7 +1176,7 @@ button {
 
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.3rem);
+    font-size: clamp(3rem, 4.8vw, 5.3rem);
 
     line-height: 0.98;
 
@@ -1135,7 +1194,10 @@ button {
 
     display: grid;
 
-    grid-template-columns: 1fr 80px 1fr;
+    grid-template-columns:
+        minmax(0, 1fr)
+        80px
+        minmax(0, 1fr);
 
     gap: 20px;
 
@@ -1210,15 +1272,17 @@ button {
 ========================================================= */
 
 .decision-section {
-    padding: 120px 8%;
+    padding: 120px clamp(24px, 8vw, 120px);
 
     background: #F4F0FA;
 
     display: grid;
 
-    grid-template-columns: 0.7fr 1.3fr;
+    grid-template-columns:
+        minmax(260px, 0.7fr)
+        minmax(0, 1.3fr);
 
-    gap: 80px;
+    gap: clamp(50px, 7vw, 80px);
 
     align-items: start;
 }
@@ -1232,7 +1296,7 @@ button {
 .decision-heading h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.2rem);
+    font-size: clamp(3rem, 4.8vw, 5.2rem);
 
     line-height: 0.98;
 
@@ -1346,7 +1410,9 @@ button {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .decision-options button:hover:not(:disabled) {
@@ -1357,6 +1423,7 @@ button {
 
 .decision-options button:disabled {
     cursor: default;
+
     opacity: 0.9;
 }
 
@@ -1422,7 +1489,7 @@ button {
 ========================================================= */
 
 .settings-section {
-    padding: 120px 8%;
+    padding: 120px clamp(24px, 8vw, 120px);
 
     background: #214A3A;
 
@@ -1430,9 +1497,11 @@ button {
 
     display: grid;
 
-    grid-template-columns: 0.75fr 1.25fr;
+    grid-template-columns:
+        minmax(260px, 0.75fr)
+        minmax(0, 1.25fr);
 
-    gap: 90px;
+    gap: clamp(50px, 7vw, 90px);
 
     align-items: start;
 }
@@ -1450,7 +1519,7 @@ button {
 .settings-heading h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-size: clamp(3rem, 4.8vw, 5.5rem);
 
     line-height: 0.98;
 
@@ -1544,16 +1613,25 @@ button {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .setting-toggle span {
     width: 8px;
     height: 8px;
 
+    flex-shrink: 0;
+
     background: #7d8f87;
 
     border-radius: 50%;
+}
+
+.setting-toggle b {
+    font-size: 0.8rem;
 }
 
 .setting-toggle.active {
@@ -1584,6 +1662,8 @@ button {
     justify-content: space-between;
 
     align-items: center;
+
+    gap: 15px;
 }
 
 .exposure-meter strong {
@@ -1630,13 +1710,15 @@ button {
 ========================================================= */
 
 .security-audit-section {
-    padding: 130px 8%;
+    padding: 130px clamp(24px, 8vw, 120px);
 
     display: grid;
 
-    grid-template-columns: 0.7fr 1.3fr;
+    grid-template-columns:
+        minmax(260px, 0.7fr)
+        minmax(0, 1.3fr);
 
-    gap: 80px;
+    gap: clamp(50px, 7vw, 80px);
 
     align-items: start;
 
@@ -1652,7 +1734,7 @@ button {
 .audit-heading h2 {
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.2rem);
+    font-size: clamp(3rem, 4.8vw, 5.2rem);
 
     line-height: 0.98;
 
@@ -1753,7 +1835,7 @@ button {
 .audit-options {
     display: grid;
 
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 10px;
 }
@@ -1771,7 +1853,9 @@ button {
 
     font-weight: 700;
 
-    transition: 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .audit-options button:hover:not(:disabled) {
@@ -1859,6 +1943,7 @@ button {
     margin: 0 auto 15px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
@@ -1893,13 +1978,15 @@ button {
 ========================================================= */
 
 .security-section {
-    padding: 130px 8%;
+    padding: 130px clamp(24px, 8vw, 120px);
 
     display: grid;
 
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns:
+        minmax(300px, 0.85fr)
+        minmax(0, 1.15fr);
 
-    gap: 90px;
+    gap: clamp(50px, 7vw, 90px);
 
     align-items: center;
 }
@@ -1922,7 +2009,7 @@ button {
 
     margin: 0;
 
-    font-size: clamp(3rem, 5vw, 5.2rem);
+    font-size: clamp(3rem, 4.8vw, 5.2rem);
 
     line-height: 0.98;
 
@@ -1952,7 +2039,7 @@ button {
 
     display: grid;
 
-    grid-template-columns: 45px 1fr 30px;
+    grid-template-columns: 45px minmax(0, 1fr) 30px;
 
     align-items: center;
 
@@ -1964,7 +2051,9 @@ button {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        padding 0.25s ease,
+        background 0.25s ease;
 }
 
 .security-point > span {
@@ -1984,7 +2073,7 @@ button {
 
     font-size: 1.3rem;
 
-    transition: 0.25s ease;
+    transition: transform 0.25s ease;
 }
 
 .security-detail {
@@ -2019,13 +2108,15 @@ button {
 ========================================================= */
 
 .final-safety-challenge {
-    margin: 0 8% 130px;
+    margin: 0 clamp(24px, 8vw, 120px) 130px;
 
-    padding: 65px;
+    padding: clamp(35px, 5vw, 65px);
 
     display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(280px, 1fr);
 
     gap: 50px;
 
@@ -2039,7 +2130,7 @@ button {
 .final-safety-challenge h2 {
     margin: 0;
 
-    font-size: 3rem;
+    font-size: clamp(2.3rem, 4vw, 3rem);
 
     letter-spacing: -0.05em;
 }
@@ -2075,7 +2166,9 @@ button {
 
     cursor: pointer;
 
-    transition: 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
 }
 
 .final-options button:hover {
@@ -2113,10 +2206,11 @@ button {
 
 /* =========================================================
    SAFETY SNAPSHOT
+   THIS IS THE ONLY FINAL SCORE SECTION
 ========================================================= */
 
 .safety-snapshot {
-    padding: 120px 8%;
+    padding: 120px clamp(24px, 8vw, 120px);
 
     background: #F4F0FA;
 }
@@ -2150,12 +2244,15 @@ button {
 
     display: grid;
 
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
 
     gap: 14px;
 }
 
 .snapshot-card {
+    min-width: 0;
+
     padding: 25px;
 
     background: white;
@@ -2211,86 +2308,11 @@ button {
 
 
 /* =========================================================
-   MODULE SUMMARY
-========================================================= */
-
-.module-summary {
-    padding: 120px 8% 150px;
-
-    text-align: center;
-}
-
-.module-summary h2 {
-    max-width: 900px;
-
-    margin: auto;
-
-    font-size: clamp(3.5rem, 7vw, 7rem);
-
-    line-height: 0.95;
-
-    letter-spacing: -0.065em;
-}
-
-.module-summary h2 span {
-    color: #3E8C6C;
-}
-
-.module-summary > p:not(.module-label) {
-    max-width: 600px;
-
-    margin: 25px auto 40px;
-
-    color: #66666d;
-
-    line-height: 1.7;
-}
-
-.summary-stats {
-    max-width: 900px;
-
-    margin: 0 auto 40px;
-
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 15px;
-}
-
-.summary-stats div {
-    padding: 25px;
-
-    background: #F0F5F1;
-
-    border-radius: 20px;
-}
-
-.summary-stats strong {
-    display: block;
-
-    color: #3E8C6C;
-
-    font-size: 1.6rem;
-}
-
-.summary-stats span {
-    display: block;
-
-    margin-top: 5px;
-
-    color: #77777d;
-
-    font-size: 0.75rem;
-}
-
-
-/* =========================================================
    FOOTER
 ========================================================= */
 
 .module-footer {
-    padding: 40px 8% 50px;
+    padding: 40px clamp(24px, 8vw, 120px) 50px;
 
     display: flex;
 
@@ -2317,6 +2339,8 @@ button {
     color: #202124;
 
     font-weight: 700;
+
+    white-space: nowrap;
 }
 
 .module-footer a {
@@ -2368,36 +2392,72 @@ button {
 
 
 /* =========================================================
-   RESPONSIVE
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1400px) {
+
+    .safety-hero h1 {
+        font-size: clamp(4.5rem, 5.8vw, 7rem);
+    }
+
+    .snapshot-grid {
+        gap: 18px;
+    }
+}
+
+
+/* =========================================================
+   1100px
 ========================================================= */
 
 @media (max-width: 1100px) {
+
+    .module-nav-links {
+        gap: 15px;
+    }
+
+    .module-nav-links a {
+        font-size: 0.82rem;
+    }
 
     .password-toolkit {
         grid-template-columns: 1fr;
     }
 
     .snapshot-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
-
 }
 
+
+/* =========================================================
+   1000px
+========================================================= */
 
 @media (max-width: 1000px) {
 
     .module-nav-links {
-        gap: 13px;
+        gap: 12px;
     }
 
     .module-nav-links a {
-        font-size: 0.75rem;
+        font-size: 0.76rem;
     }
 
     .safety-hero {
         grid-template-columns: 1fr;
 
         gap: 55px;
+    }
+
+    .safety-hero-content {
+        max-width: 750px;
+    }
+
+    .safety-hero-image img {
+        height: 500px;
     }
 
     .password-section,
@@ -2423,6 +2483,10 @@ button {
         max-width: none;
     }
 
+    .security-image {
+        height: 500px;
+    }
+
     .final-safety-challenge {
         grid-template-columns: 1fr;
     }
@@ -2431,17 +2495,71 @@ button {
         grid-column: 1;
     }
 
-    .summary-stats {
-        grid-template-columns: repeat(2, 1fr);
+    .snapshot-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
-
 }
 
+
+/* =========================================================
+   800px
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .module-navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .module-nav-links {
+        gap: 9px;
+    }
+
+    .safety-hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .privacy-items {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .post-area {
+        grid-template-columns: 1fr;
+    }
+
+    .social-post {
+        max-width: 100%;
+    }
+
+    .reveal-panel {
+        width: 100%;
+    }
+
+    .snapshot-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .module-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================================
+   700px
+========================================================= */
 
 @media (max-width: 700px) {
 
     .module-navbar {
-        padding: 15px 5%;
+        min-height: 65px;
+
+        padding: 14px 5%;
 
         flex-wrap: wrap;
     }
@@ -2470,20 +2588,37 @@ button {
         display: flex;
     }
 
+    .module-nav-links a {
+        font-size: 0.9rem;
+    }
+
     .safety-hero {
         padding: 55px 5% 80px;
+
+        gap: 40px;
     }
 
     .safety-hero h1 {
-        font-size: 4rem;
+        font-size: clamp(3.2rem, 12vw, 4.5rem);
     }
 
     .safety-hero-image img {
         height: 430px;
+
+        min-height: 0;
+
+        border-radius: 25px 25px 70px 25px;
     }
 
     .hero-sticker {
         right: -10px;
+
+        width: 130px;
+        height: 130px;
+
+        padding: 20px;
+
+        font-size: 0.9rem;
     }
 
     .safety-intro {
@@ -2509,8 +2644,22 @@ button {
         padding-right: 5%;
     }
 
+    .password-section,
+    .privacy-game-section {
+        padding-bottom: 90px;
+    }
+
     .privacy-items {
         grid-template-columns: 1fr;
+    }
+
+    .privacy-item {
+        min-height: 125px;
+    }
+
+    .post-section {
+        padding-top: 80px;
+        padding-bottom: 90px;
     }
 
     .post-comparison {
@@ -2540,8 +2689,18 @@ button {
         flex-direction: column;
     }
 
+    .setting-toggle {
+        width: 100%;
+        max-width: 180px;
+    }
+
     .audit-options {
         grid-template-columns: 1fr;
+    }
+
+    .security-section {
+        padding-top: 90px;
+        padding-bottom: 90px;
     }
 
     .security-image {
@@ -2560,16 +2719,8 @@ button {
     }
 
     .snapshot-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .summary-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .module-summary {
-        padding-left: 5%;
-        padding-right: 5%;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .module-footer {
@@ -2580,28 +2731,47 @@ button {
 
         align-items: flex-start;
     }
-
 }
 
 
-@media (max-width: 430px) {
+/* =========================================================
+   500px
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .safety-hero {
+        padding-top: 45px;
+    }
 
     .safety-hero h1 {
         font-size: 3.2rem;
     }
 
-    .hero-sticker {
-        width: 120px;
-        height: 120px;
-
-        padding: 18px;
-
-        font-size: 0.85rem;
+    .safety-hero-content > p:not(.module-label) {
+        font-size: 0.95rem;
     }
 
-    .privacy-game,
+    .hero-sticker {
+        width: 115px;
+        height: 115px;
+
+        padding: 17px;
+
+        font-size: 0.8rem;
+    }
+
+    .safety-intro {
+        padding: 32px;
+    }
+
+    .safety-intro h2 {
+        font-size: 2.6rem;
+    }
+
     .password-checker,
-    .password-generator {
+    .password-generator,
+    .privacy-game {
         padding: 18px;
     }
 
@@ -2610,7 +2780,18 @@ button {
     }
 
     .small-tool-button {
+        min-height: 45px;
+
         padding: 11px;
+    }
+
+    .generator-actions {
+        flex-direction: column;
+    }
+
+    .tool-primary-button,
+    .tool-secondary-button {
+        width: 100%;
     }
 
     .reveal-panel {
@@ -2621,12 +2802,128 @@ button {
         padding: 25px;
     }
 
+    .comparison-card p {
+        font-size: 1.2rem;
+    }
+
     .security-point {
-        grid-template-columns: 35px 1fr 25px;
+        grid-template-columns:
+            35px minmax(0, 1fr) 25px;
+    }
+
+    .final-safety-challenge h2 {
+        font-size: 2.4rem;
+    }
+
+    .challenge-quote {
+        font-size: 1.15rem;
     }
 
     .snapshot-grid {
         grid-template-columns: 1fr;
     }
 
+    .snapshot-card {
+        padding: 20px;
+    }
+
+    .module-footer {
+        font-size: 0.72rem;
+    }
+}
+
+
+/* =========================================================
+   430px
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .safety-hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero-sticker {
+        width: 105px;
+        height: 105px;
+
+        padding: 15px;
+
+        font-size: 0.75rem;
+    }
+
+    .hero-sticker span {
+        font-size: 0.58rem;
+    }
+
+    .privacy-game,
+    .password-checker,
+    .password-generator {
+        padding: 18px;
+    }
+
+    .reveal-panel {
+        padding: 22px;
+    }
+
+    .comparison-card {
+        padding: 22px;
+    }
+
+    .decision-card,
+    .audit-question-card {
+        padding: 20px;
+    }
+
+    .settings-section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .exposure-meter {
+        padding: 20px;
+    }
+
+    .security-image {
+        height: 330px;
+    }
+
+    .final-safety-challenge {
+        padding: 32px 20px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .safety-hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .safety-intro h2 {
+        font-size: 2.25rem;
+    }
+
+    .password-heading h2,
+    .game-heading h2,
+    .decision-heading h2,
+    .settings-heading h2,
+    .audit-heading h2,
+    .security-content h2,
+    .snapshot-heading h2 {
+        font-size: 2.7rem;
+    }
+
+    .privacy-item {
+        padding: 18px;
+    }
+
+    .final-safety-challenge {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
 }
