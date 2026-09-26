@@ -1,7 +1,6 @@
 const participantForm = document.getElementById("participantForm");
 
 participantForm.addEventListener("submit", function (event) {
-
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -15,58 +14,47 @@ participantForm.addEventListener("submit", function (event) {
     }
 
     const participant = {
-        name: name,
-        ageGroup: ageGroup,
-        category: category,
-        institution: institution
+        name,
+        ageGroup,
+        category,
+        institution
     };
 
     console.log("Participant Details:", participant);
 
-fetch("http://localhost:5000/api/participants",   {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(participant)
-})
-.then(response => response.json())
-.then(data => {
+    fetch("https://safesphere-backend-c0tp.onrender.com/api/participants", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(participant)
+    })
+    .then(async (response) => {
+        const data = await response.json();
 
-    if (!data.success) {
-        throw new Error(data.message || "Could not save participant.");
-    }
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Could not save participant.");
+        }
 
-    console.log("Participant ID:", data.participantId);
+        return data;
+    })
+    .then((data) => {
+        console.log("Participant ID:", data.participantId);
 
-    // Store participant number for use throughout SafeSphere
-    localStorage.setItem(
-        "participantId",
-        data.participantId
-    );
+        localStorage.setItem("participantId", data.participantId);
+        localStorage.setItem("participantName", name);
 
-    localStorage.setItem(
-        "participantName",
-        name
-    );
+        alert(
+            `Welcome to SafeSphere, ${name}!\n\nYour Participant Number is: ${data.participantId}`
+        );
 
-    alert(
-        "Welcome to SafeSphere, " +
-        name +
-        "!\n\nYour Participant Number is: " +
-        data.participantId
-    );
+        window.location.href = "../index.html";
+    })
+    .catch((error) => {
+        console.error("Participant registration error:", error);
 
-    // Temporary navigation
-    window.location.href = "../index.html";
-})
-.catch(error => {
-
-    console.error("Participant registration error:", error);
-
-    alert(
-        "We could not save your participant details.\n\n" +
-        "Please try again."
-    );
-});
+        alert(
+            "We could not save your participant details.\n\nPlease try again."
+        );
+    });
 });
