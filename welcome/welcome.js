@@ -1,464 +1,619 @@
-/* =========================================================
-   SAFESPHERE
-   WELCOME / PARTICIPANT REGISTRATION
-========================================================= */
-
-const participantForm = document.getElementById("participantForm");
-
-const nameInput = document.getElementById("name");
-const ageGroupInput = document.getElementById("ageGroup");
-const categoryInput = document.getElementById("category");
-const institutionInput = document.getElementById("institution");
-
-const nameError = document.getElementById("nameError");
-const ageGroupError = document.getElementById("ageGroupError");
-const categoryError = document.getElementById("categoryError");
-
-const startButton = document.getElementById("startButton");
-const buttonText = startButton.querySelector(".button-text");
-const buttonArrow = startButton.querySelector(".button-arrow");
-const formStatus = document.getElementById("formStatus");
-
+// =====================================================
+// SAFESPHERE
+// PARTICIPANT REGISTRATION
+// =====================================================
 
 const API_URL =
-    "https://safesphere-backend-c0tp.onrender.com/api/participants";
+    "https://safesphere-backend-c0tp.onrender.com";
 
 
-let isSubmitting = false;
+// =====================================================
+// DOM ELEMENTS
+// =====================================================
 
+const form =
+    document.getElementById("participantForm");
 
-/* =========================================================
-   HELPER — SHOW ERROR
-========================================================= */
+const startButton =
+    document.getElementById("startButton");
 
-function showError(input, errorElement, message) {
+const statusMessage =
+    document.getElementById("statusMessage");
 
-    input.classList.add("invalid");
 
-    errorElement.textContent = message;
-}
+// =====================================================
+// GENERATE REGISTRATION KEY
+// =====================================================
 
+function generateRegistrationKey() {
 
-/* =========================================================
-   HELPER — CLEAR ERROR
-========================================================= */
+    const storageKey =
+        "safeSphereRegistrationKey";
 
-function clearError(input, errorElement) {
+    try {
 
-    input.classList.remove("invalid");
+        const existingKey =
+            localStorage.getItem(storageKey);
 
-    errorElement.textContent = "";
-}
+        if (existingKey) {
 
+            return existingKey;
 
-/* =========================================================
-   NAME VALIDATION
-========================================================= */
-
-function validateName() {
-
-    const name = nameInput.value.trim();
-
-    clearError(nameInput, nameError);
-
-    if (!name) {
-
-        showError(
-            nameInput,
-            nameError,
-            "Please enter your name."
-        );
-
-        return false;
-    }
-
-
-    /*
-     * At least two alphabetic characters.
-     *
-     * Allows:
-     * Kavita
-     * Kavita Yadav
-     * Mary-Jane
-     * O'Connor
-     *
-     * Rejects:
-     * A
-     * 123
-     * A1
-     * @@@
-     */
-
-    const validNamePattern =
-        /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
-
-
-    if (!validNamePattern.test(name)) {
-
-        showError(
-            nameInput,
-            nameError,
-            "Please enter a valid name using letters only."
-        );
-
-        return false;
-    }
-
-
-    const alphabeticCharacters =
-        name.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
-
-
-    if (alphabeticCharacters.length < 2) {
-
-        showError(
-            nameInput,
-            nameError,
-            "Please enter at least two letters."
-        );
-
-        return false;
-    }
-
-
-    return true;
-}
-
-
-/* =========================================================
-   AGE GROUP VALIDATION
-========================================================= */
-
-function validateAgeGroup() {
-
-    clearError(ageGroupInput, ageGroupError);
-
-    if (!ageGroupInput.value) {
-
-        showError(
-            ageGroupInput,
-            ageGroupError,
-            "Please select your age group."
-        );
-
-        return false;
-    }
-
-    return true;
-}
-
-
-/* =========================================================
-   CATEGORY VALIDATION
-========================================================= */
-
-function validateCategory() {
-
-    clearError(categoryInput, categoryError);
-
-    if (!categoryInput.value) {
-
-        showError(
-            categoryInput,
-            categoryError,
-            "Please select your category."
-        );
-
-        return false;
-    }
-
-    return true;
-}
-
-
-/* =========================================================
-   LIVE VALIDATION
-========================================================= */
-
-nameInput.addEventListener("blur", validateName);
-
-ageGroupInput.addEventListener(
-    "change",
-    validateAgeGroup
-);
-
-categoryInput.addEventListener(
-    "change",
-    validateCategory
-);
-
-
-/* =========================================================
-   CLEAR NAME ERROR WHILE TYPING
-========================================================= */
-
-nameInput.addEventListener("input", function () {
-
-    if (nameInput.classList.contains("invalid")) {
-        validateName();
-    }
-
-});
-
-
-/* =========================================================
-   FORM SUBMISSION
-========================================================= */
-
-participantForm.addEventListener(
-    "submit",
-    async function (event) {
-
-        event.preventDefault();
-
-
-        /*
-         * Prevent accidental double-clicks or
-         * repeated submissions while waiting
-         * for the backend.
-         */
-
-        if (isSubmitting) {
-            return;
         }
 
 
-        const validName = validateName();
-
-        const validAgeGroup = validateAgeGroup();
-
-        const validCategory = validateCategory();
+        let newKey;
 
 
         if (
-            !validName ||
-            !validAgeGroup ||
-            !validCategory
+            window.crypto &&
+            typeof window.crypto.randomUUID === "function"
         ) {
 
-            formStatus.textContent =
-                "Please correct the highlighted fields.";
+            newKey =
+                window.crypto.randomUUID();
 
-            formStatus.className =
-                "form-status error";
+        } else {
 
-            return;
+            newKey =
+                "ss-" +
+                Date.now().toString(36) +
+                "-" +
+                Math.random()
+                    .toString(36)
+                    .substring(2, 12);
+
         }
 
 
-        const name =
-            nameInput.value.trim();
-
-        const ageGroup =
-            ageGroupInput.value;
-
-        const category =
-            categoryInput.value;
-
-        const institution =
-            institutionInput.value.trim();
-
-
-        const participant = {
-            name,
-            ageGroup,
-            category,
-            institution
-        };
-
-
-        console.log(
-            "Participant Details:",
-            participant
+        localStorage.setItem(
+            storageKey,
+            newKey
         );
 
 
-        /* -------------------------------------------------
-           START SUBMISSION
-        ------------------------------------------------- */
+        return newKey;
 
-        isSubmitting = true;
+    } catch (error) {
 
-        startButton.disabled = true;
+        return (
+            "ss-" +
+            Date.now().toString(36) +
+            "-" +
+            Math.random()
+                .toString(36)
+                .substring(2, 12)
+        );
 
-        buttonText.textContent =
-            "Setting up your SafeSphere...";
+    }
 
-        buttonArrow.textContent =
-            "•••";
+}
 
-        formStatus.textContent =
-            "Please wait while we register your participation.";
 
-        formStatus.className =
-            "form-status";
+// =====================================================
+// GET REGISTRATION KEY
+// =====================================================
 
+function getRegistrationKey() {
 
-        try {
+    const storageKey =
+        "safeSphereRegistrationKey";
 
-            const response = await fetch(
-                API_URL,
-                {
-                    method: "POST",
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+    try {
 
-                    body:
-                        JSON.stringify(participant)
-                }
-            );
+        let key =
+            localStorage.getItem(storageKey);
 
 
-            let data;
+        if (!key) {
 
-            try {
-
-                data =
-                    await response.json();
-
-            } catch {
-
-                throw new Error(
-                    "The server returned an invalid response."
-                );
-
-            }
-
-
-            if (
-                !response.ok ||
-                !data.success ||
-                !data.participantId
-            ) {
-
-                throw new Error(
-                    data.message ||
-                    "Could not save participant details."
-                );
-
-            }
-
-
-            console.log(
-                "Participant ID:",
-                data.participantId
-            );
-
-
-            /* -------------------------------------------------
-               STORE COMPLETE PARTICIPANT IDENTITY
-            ------------------------------------------------- */
-
-            const participantData = {
-
-                participantId:
-                    data.participantId,
-
-                name,
-
-                ageGroup,
-
-                category,
-
-                institution
-            };
-
-
-            localStorage.setItem(
-                "participantData",
-                JSON.stringify(participantData)
-            );
-
-
-            /*
-             * Keep existing compatibility keys.
-             */
-
-            localStorage.setItem(
-                "participantId",
-                String(data.participantId)
-            );
-
-
-            localStorage.setItem(
-                "participantName",
-                name
-            );
-
-
-            console.log(
-                "Saved participantData:",
-                participantData
-            );
-
-
-            /* -------------------------------------------------
-               SUCCESS
-            ------------------------------------------------- */
-
-            formStatus.textContent =
-                "Registration successful.";
-
-            formStatus.className =
-                "form-status success";
-
-
-            buttonText.textContent =
-                "Welcome to SafeSphere";
-
-            buttonArrow.textContent =
-                "✓";
-
-
-            /*
-             * Give the browser a moment to save the
-             * localStorage value before navigating.
-             */
-
-            setTimeout(function () {
-
-                window.location.href =
-                    "../index.html";
-
-            }, 500);
-
-
-        } catch (error) {
-
-            console.error(
-                "Participant registration error:",
-                error
-            );
-
-
-            formStatus.textContent =
-                "We couldn't connect to SafeSphere. Please try again.";
-
-            formStatus.className =
-                "form-status error";
-
-
-            startButton.disabled = false;
-
-            buttonText.textContent =
-                "Start SafeSphere";
-
-            buttonArrow.textContent =
-                "→";
-
-
-            isSubmitting = false;
-
-
-            alert(
-                "We could not save your participant details.\n\n" +
-                "Please check your internet connection and try again."
-            );
+            key =
+                generateRegistrationKey();
 
         }
 
+
+        return key;
+
+    } catch (error) {
+
+        return generateRegistrationKey();
+
     }
-);
+
+}
+
+
+// =====================================================
+// SHOW STATUS
+// =====================================================
+
+function showStatus(
+    message,
+    type = "info"
+) {
+
+    if (!statusMessage) {
+
+        return;
+
+    }
+
+
+    statusMessage.textContent =
+        message;
+
+    statusMessage.className =
+        `status-message ${type}`;
+
+}
+
+
+// =====================================================
+// VALIDATE NAME
+// =====================================================
+
+function validateName(name) {
+
+    const cleanName =
+        name.trim();
+
+
+    if (!cleanName) {
+
+        return "Please enter your name.";
+
+    }
+
+
+    if (cleanName.length < 2) {
+
+        return "Please enter a valid name.";
+
+    }
+
+
+    // Prevent obvious single-character/test input
+    if (
+        cleanName.length === 1 ||
+        /^[^a-zA-Z]+$/.test(cleanName)
+    ) {
+
+        return "Please enter a valid name.";
+
+    }
+
+
+    return "";
+
+}
+
+
+// =====================================================
+// VALIDATE FORM
+// =====================================================
+
+function validateForm() {
+
+    const nameInput =
+        document.getElementById("name");
+
+    const ageGroupInput =
+        document.getElementById("ageGroup");
+
+    const categoryInput =
+        document.getElementById("category");
+
+    const institutionInput =
+        document.getElementById("institution");
+
+
+    const name =
+        nameInput
+            ? nameInput.value.trim()
+            : "";
+
+    const ageGroup =
+        ageGroupInput
+            ? ageGroupInput.value
+            : "";
+
+    const category =
+        categoryInput
+            ? categoryInput.value
+            : "";
+
+    const institution =
+        institutionInput
+            ? institutionInput.value.trim()
+            : "";
+
+
+    // -------------------------------------------------
+    // NAME
+    // -------------------------------------------------
+
+    const nameError =
+        validateName(name);
+
+
+    if (nameError) {
+
+        alert(nameError);
+
+        if (nameInput) {
+
+            nameInput.focus();
+
+        }
+
+        return null;
+
+    }
+
+
+    // -------------------------------------------------
+    // AGE GROUP
+    // -------------------------------------------------
+
+    if (!ageGroup) {
+
+        alert(
+            "Please select your age group."
+        );
+
+        if (ageGroupInput) {
+
+            ageGroupInput.focus();
+
+        }
+
+        return null;
+
+    }
+
+
+    // -------------------------------------------------
+    // CATEGORY
+    // -------------------------------------------------
+
+    if (!category) {
+
+        alert(
+            "Please select your category."
+        );
+
+        if (categoryInput) {
+
+            categoryInput.focus();
+
+        }
+
+        return null;
+
+    }
+
+
+    return {
+
+        name,
+
+        ageGroup,
+
+        category,
+
+        institution
+
+    };
+
+}
+
+
+// =====================================================
+// STORE PARTICIPANT DATA
+// =====================================================
+
+function storeParticipantData(
+    data,
+    fallbackData
+) {
+
+    const participantId =
+        data.participantId;
+
+
+    if (
+        participantId === undefined ||
+        participantId === null ||
+        participantId === ""
+    ) {
+
+        throw new Error(
+            "Participant ID was not returned."
+        );
+
+    }
+
+
+    const participant =
+        data.participant || {};
+
+
+    const participantData = {
+
+        participantId:
+            participantId,
+
+        name:
+            participant.name ||
+            fallbackData.name,
+
+        ageGroup:
+            participant.ageGroup ||
+            fallbackData.ageGroup,
+
+        category:
+            participant.category ||
+            fallbackData.category,
+
+        institution:
+            participant.institution ??
+            fallbackData.institution
+
+    };
+
+
+    localStorage.setItem(
+        "participantData",
+        JSON.stringify(participantData)
+    );
+
+
+    localStorage.setItem(
+        "participantId",
+        String(participantId)
+    );
+
+
+    localStorage.setItem(
+        "participantName",
+        participantData.name
+    );
+
+
+    return participantData;
+
+}
+
+
+// =====================================================
+// SUBMIT PARTICIPANT
+// =====================================================
+
+if (form) {
+
+    form.addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
+
+
+            // -------------------------------------------------
+            // VALIDATE
+            // -------------------------------------------------
+
+            const formData =
+                validateForm();
+
+
+            if (!formData) {
+
+                return;
+
+            }
+
+
+            // -------------------------------------------------
+            // PREVENT DOUBLE CLICK
+            // -------------------------------------------------
+
+            if (
+                startButton &&
+                startButton.disabled
+            ) {
+
+                return;
+
+            }
+
+
+            const registrationKey =
+                getRegistrationKey();
+
+
+            // -------------------------------------------------
+            // DISABLE BUTTON
+            // -------------------------------------------------
+
+            if (startButton) {
+
+                startButton.disabled =
+                    true;
+
+                startButton.textContent =
+                    "Connecting...";
+
+            }
+
+
+            showStatus(
+                "Saving your participant details...",
+                "loading"
+            );
+
+
+            try {
+
+                // -------------------------------------------------
+                // SEND PARTICIPANT DATA
+                // -------------------------------------------------
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/participants`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    name:
+                                        formData.name,
+
+                                    ageGroup:
+                                        formData.ageGroup,
+
+                                    category:
+                                        formData.category,
+
+                                    institution:
+                                        formData.institution,
+
+                                    registrationKey:
+                                        registrationKey
+
+                                })
+
+                        }
+                    );
+
+
+                let data;
+
+
+                try {
+
+                    data =
+                        await response.json();
+
+                } catch (jsonError) {
+
+                    throw new Error(
+                        "The server returned an invalid response."
+                    );
+
+                }
+
+
+                // -------------------------------------------------
+                // SERVER ERROR
+                // -------------------------------------------------
+
+                if (
+                    !response.ok ||
+                    !data.success
+                ) {
+
+                    throw new Error(
+                        data.message ||
+                        "Could not register participant."
+                    );
+
+                }
+
+
+                // -------------------------------------------------
+                // STORE PARTICIPANT
+                // -------------------------------------------------
+
+                const participantData =
+                    storeParticipantData(
+                        data,
+                        formData
+                    );
+
+
+                // -------------------------------------------------
+                // SAVE REGISTRATION STATE
+                // -------------------------------------------------
+
+                localStorage.setItem(
+                    "safeSphereRegistrationComplete",
+                    "true"
+                );
+
+
+                // -------------------------------------------------
+                // SHOW SUCCESS
+                // -------------------------------------------------
+
+                if (startButton) {
+
+                    startButton.textContent =
+                        data.existing
+                            ? "Welcome Back ✓"
+                            : "Welcome to SafeSphere ✓";
+
+                }
+
+
+                showStatus(
+                    data.existing
+                        ? "Welcome back! Your existing participant profile was restored."
+                        : "Registration successful! Welcome to SafeSphere.",
+                    "success"
+                );
+
+
+                // -------------------------------------------------
+                // NAVIGATE
+                // -------------------------------------------------
+
+                setTimeout(
+                    () => {
+
+                        window.location.href =
+                            "../index.html";
+
+                    },
+                    700
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "❌ Participant registration error:",
+                    error
+                );
+
+
+                showStatus(
+                    error.message ||
+                    "Something went wrong. Please try again.",
+                    "error"
+                );
+
+
+                if (startButton) {
+
+                    startButton.disabled =
+                        false;
+
+                    startButton.textContent =
+                        "Start SafeSphere";
+
+                }
+
+            }
+
+        }
+    );
+
+}

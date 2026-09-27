@@ -30,7 +30,7 @@ app.get("/", (req, res) => {
 
 
 // =====================================================
-// SAVE PARTICIPANT DETAILS
+// SAVE / FIND PARTICIPANT
 // =====================================================
 
 app.post("/api/participants", (req, res) => {
@@ -39,7 +39,8 @@ app.post("/api/participants", (req, res) => {
         name,
         ageGroup,
         category,
-        institution
+        institution,
+        registrationKey
     } = req.body;
 
 
@@ -47,11 +48,20 @@ app.post("/api/participants", (req, res) => {
     // VALIDATION
     // -------------------------------------------------
 
-    if (!name || !ageGroup || !category) {
+    if (
+        !name ||
+        !ageGroup ||
+        !category ||
+        !registrationKey
+    ) {
 
         return res.status(400).json({
+
             success: false,
-            message: "Name, age group and category are required."
+
+            message:
+                "Name, age group, category and registration key are required."
+
         });
 
     }
@@ -79,76 +89,314 @@ app.post("/api/participants", (req, res) => {
                 .substring(0, 150)
             : null;
 
+    const cleanRegistrationKey =
+        String(registrationKey)
+            .trim()
+            .substring(0, 100);
 
-    if (!cleanName || !cleanAgeGroup || !cleanCategory) {
+
+    if (
+        !cleanName ||
+        !cleanAgeGroup ||
+        !cleanCategory ||
+        !cleanRegistrationKey
+    ) {
 
         return res.status(400).json({
+
             success: false,
-            message: "Invalid participant details."
+
+            message:
+                "Invalid participant details."
+
         });
 
     }
 
 
     // -------------------------------------------------
-    // INSERT PARTICIPANT
+    // CHECK EXISTING REGISTRATION
     // -------------------------------------------------
 
-    const sql = `
-        INSERT INTO participants
-        (
+    const checkSQL = `
+        SELECT
+            participant_id,
             name,
             age_group,
             category,
             institution
-        )
-        VALUES (?, ?, ?, ?)
+        FROM participants
+        WHERE registration_key = ?
+        LIMIT 1
     `;
 
 
-    const values = [
-        cleanName,
-        cleanAgeGroup,
-        cleanCategory,
-        cleanInstitution
-    ];
+    db.query(
+        checkSQL,
+        [cleanRegistrationKey],
+        (checkError, existingRows) => {
+
+            if (checkError) {
+
+                console.error(
+                    "❌ Registration check failed:",
+                    checkError.message
+                );
+
+                return res.status(500).json({
+
+                    success: false,
+
+                    message:
+                        "Could not check participant registration."
+
+                });
+
+            }
 
 
-    db.query(sql, values, (err, result) => {
+            // -------------------------------------------------
+            // EXISTING PARTICIPANT FOUND
+            // -------------------------------------------------
 
-        if (err) {
+            if (existingRows.length > 0) {
 
-            console.error(
-                "❌ Error saving participant:",
-                err.message
+                const existingParticipant =
+                    existingRows[0];
+
+
+                console.log(
+                    `♻️ Existing participant returned: ${existingParticipant.participant_id}`
+                );
+
+
+                return res.status(200).json({
+
+                    success: true,
+
+                    existing: true,
+
+                    message:
+                        "Participant already registered.",
+
+                    participantId:
+                        existingParticipant.participant_id,
+
+                    participant: {
+
+                        participantId:
+                            existingParticipant.participant_id,
+
+                        name:
+                            existingParticipant.name,
+
+                        ageGroup:
+                            existingParticipant.age_group,
+
+                        category:
+                            existingParticipant.category,
+
+                        institution:
+                            existingParticipant.institution
+
+                    }
+
+                });
+
+            }
+
+
+            // -------------------------------------------------
+            // CREATE NEW PARTICIPANT
+            // -------------------------------------------------
+
+            const insertSQL = `
+                INSERT INTO participants
+                (
+                    name,
+                    age_group,
+                    category,
+                    institution,
+                    registration_key
+                )
+                VALUES (?, ?, ?, ?, ?)
+            `;
+
+
+            const values = [
+
+                cleanName,
+
+                cleanAgeGroup,
+
+                cleanCategory,
+
+                cleanInstitution,
+
+                cleanRegistrationKey
+
+            ];
+
+
+            db.query(
+                insertSQL,
+                values,
+                (insertError, result) => {
+
+                    if (insertError) {
+
+                        // -----------------------------------------
+                        // HANDLE DUPLICATE KEY RACE CONDITION
+                        // -----------------------------------------
+
+                        if (
+                            insertError.code ===
+                            "ER_DUP_ENTRY"
+                        ) {
+
+                            console.log(
+                                "♻️ Duplicate registration detected. Looking up existing participant."
+                            );
+
+
+                            db.query(
+                                checkSQL,
+                                [cleanRegistrationKey],
+                                (retryError, retryRows) => {
+
+                                    if (
+                                        retryError ||
+                                        retryRows.length === 0
+                                    ) {
+
+                                        console.error(
+                                            "❌ Could not recover duplicate registration:",
+                                            retryError
+                                                ? retryError.message
+                                                : "Participant not found."
+                                        );
+
+                                        return res.status(500).json({
+
+                                            success: false,
+
+                                            message:
+                                                "Could not complete participant registration."
+
+                                        });
+
+                                    }
+
+
+                                    const participant =
+                                        retryRows[0];
+
+
+                                    return res.status(200).json({
+
+                                        success: true,
+
+                                        existing: true,
+
+                                        message:
+                                            "Participant already registered.",
+
+                                        participantId:
+                                            participant.participant_id,
+
+                                        participant: {
+
+                                            participantId:
+                                                participant.participant_id,
+
+                                            name:
+                                                participant.name,
+
+                                            ageGroup:
+                                                participant.age_group,
+
+                                            category:
+                                                participant.category,
+
+                                            institution:
+                                                participant.institution
+
+                                        }
+
+                                    });
+
+                                }
+                            );
+
+                            return;
+                        }
+
+
+                        console.error(
+                            "❌ Error saving participant:",
+                            insertError.message
+                        );
+
+
+                        return res.status(500).json({
+
+                            success: false,
+
+                            message:
+                                "Could not save participant details."
+
+                        });
+
+                    }
+
+
+                    // -----------------------------------------
+                    // NEW PARTICIPANT CREATED
+                    // -----------------------------------------
+
+                    console.log(
+                        `✅ New participant created: ${result.insertId}`
+                    );
+
+
+                    res.status(201).json({
+
+                        success: true,
+
+                        existing: false,
+
+                        message:
+                            "Participant registered successfully!",
+
+                        participantId:
+                            result.insertId,
+
+                        participant: {
+
+                            participantId:
+                                result.insertId,
+
+                            name:
+                                cleanName,
+
+                            ageGroup:
+                                cleanAgeGroup,
+
+                            category:
+                                cleanCategory,
+
+                            institution:
+                                cleanInstitution
+
+                        }
+
+                    });
+
+                }
             );
 
-            return res.status(500).json({
-                success: false,
-                message: "Could not save participant details."
-            });
-
         }
-
-
-        console.log(
-            `✅ Participant created: ${result.insertId}`
-        );
-
-
-        res.status(201).json({
-
-            success: true,
-
-            message:
-                "Participant registered successfully!",
-
-            participantId:
-                result.insertId
-
-        });
-
-    });
+    );
 
 });
 
@@ -343,16 +591,12 @@ app.post("/api/quiz-results", (req, res) => {
             }
 
 
-            // -------------------------------------------------
-            // GET PARTICIPANT NAME FROM DATABASE
-            // -------------------------------------------------
-
             const participantName =
                 participantRows[0].name;
 
 
             // -------------------------------------------------
-            // HANDLE AGE
+            // AGE
             // -------------------------------------------------
 
             let participantAge = null;
@@ -579,10 +823,6 @@ app.post("/api/interactions", (req, res) => {
 
             }
 
-
-            // -------------------------------------------------
-            // GET PARTICIPANT NAME FROM DATABASE
-            // -------------------------------------------------
 
             const participantName =
                 participantRows[0].name;
