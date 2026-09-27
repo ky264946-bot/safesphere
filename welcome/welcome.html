@@ -4,7 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta
+        name="description"
+        content="SafeSphere — Social Media Safety and Digital Footprint Awareness"
+    >
+
     <title>Welcome | SafeSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
     <link rel="stylesheet" href="/welcome/welcome.css">
 </head>
@@ -13,131 +26,307 @@
 
     <main class="welcome-page">
 
-        <section class="welcome-card">
+        <section class="welcome-shell">
 
-            <div class="brand">
-                <div class="brand-icon">🛡️</div>
-                <h1>SafeSphere</h1>
+            <!-- LEFT INTRODUCTION -->
+            <div class="welcome-intro">
+
+                <div class="brand">
+                    <div class="brand-icon">
+                        <span>🛡️</span>
+                    </div>
+
+                    <div>
+                        <h1>SafeSphere</h1>
+                        <p>Digital Safety Awareness</p>
+                    </div>
+                </div>
+
+                <div class="intro-content">
+
+                    <div class="eyebrow">
+                        YOUR DIGITAL SAFETY JOURNEY
+                    </div>
+
+                    <h2>
+                        Build your own
+                        <span>digital safety shield.</span>
+                    </h2>
+
+                    <p class="intro-text">
+                        Explore practical activities that help you make
+                        safer decisions on social media, understand your
+                        digital footprint, recognise scams and protect
+                        your online accounts.
+                    </p>
+
+                    <div class="feature-list">
+
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Learn</strong>
+                                <span>Understand everyday digital risks.</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Check</strong>
+                                <span>Try practical safety self-checks.</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <div>
+                                <strong>Practice</strong>
+                                <span>Make safer choices through activities.</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="intro-footer">
+                    <span class="status-dot"></span>
+                    <span>Educational project by B.Sc. IT students</span>
+                </div>
+
             </div>
 
-            <p class="tagline">
-                Social Media Safety & Digital Footprint Awareness
-            </p>
 
-            <div class="welcome-content">
+            <!-- RIGHT FORM -->
+            <div class="welcome-form-area">
 
-                <h2>Welcome to SafeSphere!</h2>
+                <div class="form-heading">
 
-                <p class="intro">
-                    Before you begin, tell us a little about yourself.
-                    Your responses will help us understand digital-safety
-                    awareness among participants.
-                </p>
+                    <div class="welcome-badge">
+                        Welcome
+                    </div>
+
+                    <h2>Let's get started.</h2>
+
+                    <p>
+                        Tell us a little about yourself before entering
+                        SafeSphere.
+                    </p>
+
+                </div>
+
 
                 <form id="participantForm" novalidate>
 
+                    <!-- NAME -->
                     <div class="form-group">
+
                         <label for="name">
-                            Name <span>*</span>
+                            Name
+                            <span class="required">*</span>
                         </label>
 
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your name"
-                            required
-                        >
+                        <div class="input-wrapper">
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                autocomplete="name"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <small
+                            class="field-error"
+                            id="nameError"
+                            aria-live="polite"
+                        ></small>
+
                     </div>
 
 
+                    <!-- AGE GROUP -->
                     <div class="form-group">
+
                         <label for="ageGroup">
-                            Age Group <span>*</span>
+                            Age Group
+                            <span class="required">*</span>
                         </label>
 
-                        <select id="ageGroup" name="ageGroup" required>
-                            <option value="">Select your age group</option>
-                            <option value="Under 13">Under 13</option>
-                            <option value="13-15">13–15</option>
-                            <option value="16-18">16–18</option>
-                            <option value="19-22">19–22</option>
-                            <option value="23+">23+</option>
+                        <select
+                            id="ageGroup"
+                            name="ageGroup"
+                            required
+                        >
+                            <option value="">
+                                Select your age group
+                            </option>
+
+                            <option value="Under 13">
+                                Under 13
+                            </option>
+
+                            <option value="13-15">
+                                13–15
+                            </option>
+
+                            <option value="16-18">
+                                16–18
+                            </option>
+
+                            <option value="19-22">
+                                19–22
+                            </option>
+
+                            <option value="23+">
+                                23+
+                            </option>
+
                             <option value="Prefer not to say">
                                 Prefer not to say
                             </option>
                         </select>
+
+                        <small
+                            class="field-error"
+                            id="ageGroupError"
+                            aria-live="polite"
+                        ></small>
+
                     </div>
 
 
+                    <!-- CATEGORY -->
                     <div class="form-group">
+
                         <label for="category">
-                            I am a <span>*</span>
+                            I am a
+                            <span class="required">*</span>
                         </label>
 
-                        <select id="category" name="category" required>
-                            <option value="">Select your category</option>
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                        >
+                            <option value="">
+                                Select your category
+                            </option>
+
                             <option value="School Student">
                                 School Student
                             </option>
+
                             <option value="College Student">
                                 College Student
                             </option>
+
                             <option value="Teacher">
                                 Teacher
                             </option>
+
                             <option value="Parent/Guardian">
-                                Parent/Guardian
+                                Parent / Guardian
                             </option>
+
                             <option value="Other">
                                 Other
                             </option>
+
                             <option value="Prefer not to say">
                                 Prefer not to say
                             </option>
                         </select>
+
+                        <small
+                            class="field-error"
+                            id="categoryError"
+                            aria-live="polite"
+                        ></small>
+
                     </div>
 
 
+                    <!-- INSTITUTION -->
                     <div class="form-group">
+
                         <label for="institution">
-                            School / Institution Name
-                            <small>(Optional)</small>
+                            School / Institution
+                            <span class="optional">Optional</span>
                         </label>
 
                         <input
                             type="text"
                             id="institution"
                             name="institution"
-                            placeholder="Enter school or institution name"
+                            placeholder="Enter school or institution"
+                            autocomplete="organization"
+                            maxlength="150"
                         >
+
                     </div>
 
 
+                    <!-- PRIVACY -->
                     <div class="privacy-note">
 
-                        <div class="privacy-icon">🔒</div>
+                        <div class="privacy-icon">
+                            🔒
+                        </div>
 
                         <div>
+
                             <strong>Your privacy matters</strong>
 
                             <p>
-                                This information is collected only for our
-                                educational project and statistical analysis.
-                                Please do not enter passwords, OTPs, account
-                                credentials or other sensitive information.
+                                Your details are used only for this
+                                educational project and statistical
+                                analysis. Never enter passwords, OTPs,
+                                account credentials or other sensitive
+                                information.
                             </p>
+
                         </div>
 
                     </div>
 
 
-                    <button type="submit" class="start-button">
-                        Start SafeSphere
-                        <span>→</span>
+                    <!-- SUBMIT -->
+                    <button
+                        type="submit"
+                        class="start-button"
+                        id="startButton"
+                    >
+
+                        <span class="button-text">
+                            Start SafeSphere
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
                     </button>
 
+
+                    <p
+                        class="form-status"
+                        id="formStatus"
+                        aria-live="polite"
+                    ></p>
+
                 </form>
+
+
+                <div class="form-note">
+                    <span>✦</span>
+                    No password or account is required to participate.
+                </div>
 
             </div>
 

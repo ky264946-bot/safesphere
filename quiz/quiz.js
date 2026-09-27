@@ -21,7 +21,9 @@ function getParticipantData() {
             localStorage.getItem("participantData")
         ) || {};
 
-    } catch {
+    }
+
+    catch {
 
         return {};
 
@@ -30,10 +32,56 @@ function getParticipantData() {
 }
 
 
+// =====================================================
+// PARTICIPANT ACCESS GUARD
+// =====================================================
+
+function requireParticipant() {
+
+    const participant =
+        getParticipantData();
+
+
+    /*
+     * If the participant has not completed
+     * the Welcome page, send them there.
+     */
+
+    if (
+        !participant.participantId ||
+        !participant.name
+    ) {
+
+        window.location.replace(
+            "../welcome/welcome.html"
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+// =====================================================
+// REQUIRE PARTICIPANT BEFORE QUIZ
+// =====================================================
+
+requireParticipant();
+
+
+// =====================================================
+// SESSION ID
+// =====================================================
+
 function getSessionId() {
 
     const participant =
         getParticipantData();
+
 
     if (participant.participantId) {
 
@@ -55,6 +103,7 @@ function getSessionId() {
                 .toString(36)
                 .slice(2, 8)}`;
 
+
         localStorage.setItem(
             "safesphereSessionId",
             sessionId
@@ -66,6 +115,34 @@ function getSessionId() {
     return sessionId;
 
 }
+
+
+// =====================================================
+// PARTICIPANT VARIABLES
+// =====================================================
+
+let participantData =
+    getParticipantData();
+
+
+let userData = {
+
+    name:
+        participantData.name || "",
+
+    participantId:
+        participantData.participantId || null,
+
+    ageGroup:
+        participantData.ageGroup || "",
+
+    category:
+        participantData.category || "",
+
+    institution:
+        participantData.institution || ""
+
+};
 
 
 // =====================================================
@@ -82,12 +159,15 @@ async function saveInteraction(
         getParticipantData();
 
 
+    /*
+     * Every interaction is connected
+     * directly to the participant record.
+     */
+
     const interactionData = {
 
-        /*
-         * Backend expects sessionId.
-         * Do not use session_id here.
-         */
+        participantId:
+            participant.participantId || null,
 
         sessionId:
             getSessionId(),
@@ -98,14 +178,11 @@ async function saveInteraction(
             "Guest",
 
         /*
-         * The Welcome page stores ageGroup,
-         * while the Quiz asks for numeric age.
-         *
-         * Use numeric age when available.
+         * Welcome collects ageGroup,
+         * not exact age.
          */
 
         age:
-            userData.age ||
             null,
 
         module:
@@ -120,7 +197,8 @@ async function saveInteraction(
         result:
             JSON.stringify({
 
-                version: "3.0",
+                version:
+                    "4.0",
 
                 participant: {
 
@@ -134,6 +212,10 @@ async function saveInteraction(
 
                     category:
                         participant.category ||
+                        null,
+
+                    institution:
+                        participant.institution ||
                         null
 
                 },
@@ -152,11 +234,14 @@ async function saveInteraction(
                 `${API_URL}/api/interactions`,
                 {
 
-                    method: "POST",
+                    method:
+                        "POST",
 
                     headers: {
+
                         "Content-Type":
                             "application/json"
+
                     },
 
                     body:
@@ -191,7 +276,7 @@ async function saveInteraction(
 
 
         console.log(
-            "✅ Quiz interaction saved:",
+            "Quiz interaction saved:",
             data
         );
 
@@ -201,7 +286,7 @@ async function saveInteraction(
 
         /*
          * Backend failure should never
-         * stop the Quiz from working.
+         * stop the Quiz.
          */
 
         console.warn(
@@ -220,444 +305,669 @@ async function saveInteraction(
 
 const sections = [
 
+    // =================================================
+    // SECTION 1
+    // =================================================
+
     {
-        name: "Social Media Safety",
+
+        name:
+            "Social Media Safety",
 
         questions: [
 
             {
-                topic: "PRIVACY",
+
+                topic:
+                    "PRIVACY",
 
                 question:
                     "You are posting a photo from college. Your location is visible in the background. What should you do?",
 
                 options: [
+
                     "Post it immediately",
+
                     "Check whether the location reveals private information",
+
                     "Add your home address",
+
                     "Tag everyone you know"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "Photos can reveal locations and other information. Check what is visible before posting."
+
             },
 
+
             {
-                topic: "SHARING",
+
+                topic:
+                    "SHARING",
 
                 question:
                     "A new online friend asks for your home address. What should you do?",
 
                 options: [
+
                     "Send it to them",
+
                     "Send your live location",
+
                     "Avoid sharing your address",
+
                     "Ask them for their address first"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Your home address is personal information and should not be shared with unknown people online."
+
             },
 
+
             {
-                topic: "PROFILE PRIVACY",
+
+                topic:
+                    "PROFILE PRIVACY",
 
                 question:
                     "You want to reduce who can see your social-media posts. Which setting should you check?",
 
                 options: [
+
                     "Profile privacy settings",
+
                     "Phone brightness",
+
                     "Notification sound",
+
                     "Wallpaper settings"
+
                 ],
 
-                answer: 0,
+                answer:
+                    0,
 
                 explanation:
                     "Privacy settings control who can access or interact with your online content."
+
             },
 
+
             {
-                topic: "TAGGING",
+
+                topic:
+                    "TAGGING",
 
                 question:
                     "A friend tags you in a photo that reveals information you did not want to share publicly. What is a safer action?",
 
                 options: [
+
                     "Ignore it every time",
+
                     "Ask the friend to remove it or adjust the tag",
+
                     "Share the photo again",
+
                     "Add your location"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "You can communicate with the person who posted the content and use available tagging or privacy controls."
+
             },
 
+
             {
-                topic: "POSTING",
+
+                topic:
+                    "POSTING",
 
                 question:
                     "Before posting something publicly, what is a useful question to ask yourself?",
 
                 options: [
+
                     "Will everyone like it?",
+
                     "Could this reveal information I want to keep private?",
+
                     "Can I post it quickly?",
+
                     "Will it get many likes?"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "Thinking about what information a post reveals can help you avoid accidental oversharing."
+
             }
 
         ]
+
     },
 
 
+    // =================================================
+    // SECTION 2
+    // =================================================
+
     {
-        name: "Digital Footprint",
+
+        name:
+            "Digital Footprint",
 
         questions: [
 
             {
-                topic: "DIGITAL FOOTPRINT",
+
+                topic:
+                    "DIGITAL FOOTPRINT",
 
                 question:
                     "Which activity can become part of your digital footprint?",
 
                 options: [
+
                     "Posting a public comment",
+
                     "Thinking about a post",
+
                     "Reading a book offline",
+
                     "Walking outside"
+
                 ],
 
-                answer: 0,
+                answer:
+                    0,
 
                 explanation:
                     "Public online activity such as comments can contribute to your digital footprint."
+
             },
 
+
             {
-                topic: "ONLINE HISTORY",
+
+                topic:
+                    "ONLINE HISTORY",
 
                 question:
                     "Why should you think before posting something publicly?",
 
                 options: [
+
                     "Online content may remain accessible or be copied",
+
                     "Posts always disappear immediately",
+
                     "Nobody can take screenshots",
+
                     "Only your friends can see everything"
+
                 ],
 
-                answer: 0,
+                answer:
+                    0,
 
                 explanation:
                     "Online content can be copied, shared or remain accessible even after you remove the original post."
+
             },
 
+
             {
-                topic: "COMMENTS",
+
+                topic:
+                    "COMMENTS",
 
                 question:
                     "You are angry and want to post an insulting public comment. What is safer?",
 
                 options: [
+
                     "Post immediately",
+
                     "Tag more people",
+
                     "Pause before posting",
+
                     "Share the comment everywhere"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Pausing gives you time to consider whether the comment could create problems later."
+
             },
 
+
             {
-                topic: "PHOTOS",
+
+                topic:
+                    "PHOTOS",
 
                 question:
                     "A photo can contribute to your digital footprint because it may reveal:",
 
                 options: [
+
                     "Only the camera brand",
+
                     "Location, people or other personal information",
+
                     "Nothing about you",
+
                     "Only the photo size"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "Photos can reveal personal details such as locations, people, events or other visible information."
+
             },
 
+
             {
-                topic: "FUTURE IMPACT",
+
+                topic:
+                    "FUTURE IMPACT",
 
                 question:
                     "Which habit can help maintain a safer digital footprint?",
 
                 options: [
+
                     "Post without checking",
+
                     "Share everything publicly",
+
                     "Think about future consequences before posting",
+
                     "Accept every online request"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Considering future consequences helps you make more responsible decisions about what you put online."
+
             }
 
         ]
+
     },
 
 
+    // =================================================
+    // SECTION 3
+    // =================================================
+
     {
-        name: "Scams",
+
+        name:
+            "Scams",
 
         questions: [
 
             {
-                topic: "PHISHING",
+
+                topic:
+                    "PHISHING",
 
                 question:
                     "You receive a message saying you won a prize and must click a link within 10 minutes. What should you do?",
 
                 options: [
+
                     "Click immediately",
+
                     "Forward it to friends",
+
                     "Check the sender and verify the offer independently",
+
                     "Give the sender your OTP"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Urgency is commonly used to pressure people into acting without checking."
+
             },
 
+
             {
-                topic: "BANK SCAMS",
+
+                topic:
+                    "BANK SCAMS",
 
                 question:
                     "A message claims to be from your bank and asks for your OTP. What should you do?",
 
                 options: [
+
                     "Send the OTP",
+
                     "Share your PIN too",
+
                     "Do not share the OTP and contact the bank through an official channel",
+
                     "Reply asking for another OTP"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "An OTP should not be shared with someone contacting you unexpectedly. Use an official bank channel to verify the situation."
+
             },
 
+
             {
-                topic: "DELIVERY SCAMS",
+
+                topic:
+                    "DELIVERY SCAMS",
 
                 question:
                     "You receive a delivery message with a link asking for a small payment. What should you do first?",
 
                 options: [
+
                     "Click the link immediately",
+
                     "Verify the delivery through the official delivery service",
+
                     "Enter your card details",
+
                     "Forward the message to everyone"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "Verify delivery information through an official website or app rather than trusting an unexpected link."
+
             },
 
+
             {
-                topic: "FAKE JOBS",
+
+                topic:
+                    "FAKE JOBS",
 
                 question:
                     "Someone offers you a job online but asks you to pay money before receiving the offer letter. What should you do?",
 
                 options: [
+
                     "Pay immediately",
+
                     "Send your bank password",
+
                     "Verify the organisation and offer independently",
+
                     "Share the offer with everyone"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Unexpected payment demands should be treated carefully. Verify the organisation and offer through independent official sources."
+
             },
 
+
             {
-                topic: "IMPERSONATION",
+
+                topic:
+                    "IMPERSONATION",
 
                 question:
                     "A friend's account suddenly messages you asking for money. What should you do first?",
 
                 options: [
+
                     "Send the money immediately",
+
                     "Verify the request through another trusted method",
+
                     "Ask for their password",
+
                     "Forward the request"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "An account can be compromised or impersonated. Verify unusual requests through another trusted communication method."
+
             }
 
         ]
+
     },
 
 
+    // =================================================
+    // SECTION 4
+    // =================================================
+
     {
-        name: "Account Security",
+
+        name:
+            "Account Security",
 
         questions: [
 
             {
-                topic: "PASSWORDS",
+
+                topic:
+                    "PASSWORDS",
 
                 question:
                     "You use the same password for Instagram, email and your college account. What is safer?",
 
                 options: [
+
                     "Use the same password everywhere",
+
                     "Make the password shorter",
+
                     "Use different strong passwords",
+
                     "Share the password with a friend"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Different passwords reduce the risk of one compromised account affecting your other accounts."
+
             },
 
+
             {
-                topic: "TWO-FACTOR AUTHENTICATION",
+
+                topic:
+                    "TWO-FACTOR AUTHENTICATION",
 
                 question:
                     "What does two-factor authentication add to an account?",
 
                 options: [
+
                     "A second layer of verification",
+
                     "A public profile",
+
                     "More followers",
+
                     "A longer username"
+
                 ],
 
-                answer: 0,
+                answer:
+                    0,
 
                 explanation:
                     "Two-factor authentication adds another verification step beyond the password."
+
             },
 
+
             {
-                topic: "PASSWORD SHARING",
+
+                topic:
+                    "PASSWORD SHARING",
 
                 question:
                     "A friend asks for your account password because they say they need to help you. What should you do?",
 
                 options: [
+
                     "Share it",
+
                     "Send it temporarily",
+
                     "Keep your password private",
+
                     "Post it in the group chat"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Passwords are sensitive account credentials and should be kept private."
+
             },
 
+
             {
-                topic: "ACCOUNT ACCESS",
+
+                topic:
+                    "ACCOUNT ACCESS",
 
                 question:
                     "You notice an unfamiliar login to your account. What should you do?",
 
                 options: [
+
                     "Ignore it",
+
                     "Review account security and change your password if needed",
+
                     "Share the login details",
+
                     "Post the login publicly"
+
                 ],
 
-                answer: 1,
+                answer:
+                    1,
 
                 explanation:
                     "An unfamiliar login should be investigated using the account's security controls."
+
             },
 
+
             {
-                topic: "VERIFICATION",
+
+                topic:
+                    "VERIFICATION",
 
                 question:
                     "Which habit is most useful when you are unsure about something online?",
 
                 options: [
+
                     "Act quickly",
+
                     "Trust the first message",
+
                     "Pause and verify",
+
                     "Share it immediately"
+
                 ],
 
-                answer: 2,
+                answer:
+                    2,
 
                 explanation:
                     "Pausing and verifying gives you time to identify misleading information, scams or security risks."
+
             }
 
         ]
+
     }
 
 ];
 
 
 // =====================================================
-// VARIABLES
+// QUIZ VARIABLES
 // =====================================================
 
-let currentSection = 0;
+let currentSection =
+    0;
 
-let currentQuestion = 0;
+let currentQuestion =
+    0;
 
-let score = 0;
+let score =
+    0;
 
-let correctAnswers = 0;
+let correctAnswers =
+    0;
 
-let sectionScores = [0, 0, 0, 0];
+let sectionScores =
+    [0, 0, 0, 0];
 
-let startTime = null;
-
-let userData = {
-    name: "",
-    age: null
-};
+let startTime =
+    null;
 
 
 // =====================================================
@@ -665,95 +975,216 @@ let userData = {
 // =====================================================
 
 const userForm =
-    document.getElementById("userForm");
+    document.getElementById(
+        "userForm"
+    );
+
 
 const detailsSection =
-    document.getElementById("detailsSection");
+    document.getElementById(
+        "detailsSection"
+    );
+
 
 const quizSection =
-    document.getElementById("quizSection");
+    document.getElementById(
+        "quizSection"
+    );
 
-const sectionResultSection =
-    document.getElementById("sectionResultSection");
 
 const resultSection =
-    document.getElementById("resultSection");
+    document.getElementById(
+        "resultSection"
+    );
 
-const userName =
-    document.getElementById("userName");
-
-const userAge =
-    document.getElementById("userAge");
 
 const formMessage =
-    document.getElementById("formMessage");
+    document.getElementById(
+        "formMessage"
+    );
+
 
 const participantStatus =
     document.getElementById(
         "participantStatus"
     );
 
+
+const quizParticipantName =
+    document.getElementById(
+        "quizParticipantName"
+    );
+
+
+const quizParticipantId =
+    document.getElementById(
+        "quizParticipantId"
+    );
+
+
+const quizParticipantAgeGroup =
+    document.getElementById(
+        "quizParticipantAgeGroup"
+    );
+
+
+const quizParticipantCategory =
+    document.getElementById(
+        "quizParticipantCategory"
+    );
+
+
 const sectionLabel =
-    document.getElementById("sectionLabel");
+    document.getElementById(
+        "sectionLabel"
+    );
+
 
 const sectionName =
-    document.getElementById("sectionName");
+    document.getElementById(
+        "sectionName"
+    );
+
 
 const questionCounter =
-    document.getElementById("questionCounter");
+    document.getElementById(
+        "questionCounter"
+    );
+
 
 const questionTopic =
-    document.getElementById("questionTopic");
+    document.getElementById(
+        "questionTopic"
+    );
+
 
 const questionText =
-    document.getElementById("questionText");
+    document.getElementById(
+        "questionText"
+    );
+
 
 const optionsContainer =
-    document.getElementById("optionsContainer");
+    document.getElementById(
+        "optionsContainer"
+    );
+
 
 const explanation =
-    document.getElementById("explanation");
+    document.getElementById(
+        "explanation"
+    );
+
 
 const nextBtn =
-    document.getElementById("nextBtn");
+    document.getElementById(
+        "nextBtn"
+    );
+
 
 const progressBar =
-    document.getElementById("progressBar");
+    document.getElementById(
+        "progressBar"
+    );
+
 
 const liveScore =
-    document.getElementById("liveScore");
+    document.getElementById(
+        "liveScore"
+    );
 
 
 // =====================================================
-// CONNECT WITH WELCOME PARTICIPANT DATA
+// LOAD PARTICIPANT
 // =====================================================
 
 function loadParticipantData() {
 
-    const participant =
+    participantData =
         getParticipantData();
 
 
-    if (participant.name) {
+    if (
+        !participantData.participantId ||
+        !participantData.name
+    ) {
 
-        userName.value =
-            participant.name;
-
-        participantStatus.classList.remove(
+        participantStatus.classList.add(
             "hidden"
         );
 
+
+        quizParticipantName.textContent =
+            "Not connected";
+
+
+        quizParticipantId.textContent =
+            "—";
+
+
+        quizParticipantAgeGroup.textContent =
+            "—";
+
+
+        quizParticipantCategory.textContent =
+            "—";
+
+
+        formMessage.textContent =
+            "Please complete the SafeSphere Welcome page first.";
+
+        return false;
+
     }
 
-    /*
-     * The Welcome page collects an age group,
-     * while the existing quiz database requires
-     * a numeric age.
-     *
-     * Therefore the Quiz continues asking for
-     * numeric age rather than inventing an age
-     * from the age group.
-     */
+
+    userData.name =
+        participantData.name;
+
+
+    userData.participantId =
+        participantData.participantId;
+
+
+    userData.ageGroup =
+        participantData.ageGroup ||
+        "";
+
+
+    userData.category =
+        participantData.category ||
+        "";
+
+
+    userData.institution =
+        participantData.institution ||
+        "";
+
+
+    quizParticipantName.textContent =
+        participantData.name;
+
+
+    quizParticipantId.textContent =
+        participantData.participantId;
+
+
+    quizParticipantAgeGroup.textContent =
+        participantData.ageGroup ||
+        "Not provided";
+
+
+    quizParticipantCategory.textContent =
+        participantData.category ||
+        "Not provided";
+
+
+    participantStatus.classList.remove(
+        "hidden"
+    );
+
+
+    return true;
 
 }
 
@@ -772,48 +1203,39 @@ userForm.addEventListener(
         event.preventDefault();
 
 
-        const name =
-            userName.value.trim();
+        /*
+         * Re-read Welcome data in case
+         * participant information changed.
+         */
 
-        const age =
-            Number(userAge.value);
-
-
-        if (name.length < 2) {
-
-            formMessage.textContent =
-                "Please enter your name.";
+        if (
+            !loadParticipantData()
+        ) {
 
             return;
+
         }
 
 
-        if (!age || age < 13 || age > 100) {
-
-            formMessage.textContent =
-                "Please enter a valid age between 13 and 100.";
-
-            return;
-        }
+        formMessage.textContent =
+            "";
 
 
-        userData.name =
-            name;
-
-        userData.age =
-            age;
+        currentSection =
+            0;
 
 
-        formMessage.textContent = "";
+        currentQuestion =
+            0;
 
 
-        currentSection = 0;
+        score =
+            0;
 
-        currentQuestion = 0;
 
-        score = 0;
+        correctAnswers =
+            0;
 
-        correctAnswers = 0;
 
         sectionScores =
             [0, 0, 0, 0];
@@ -831,13 +1253,11 @@ userForm.addEventListener(
             "hidden"
         );
 
+
         quizSection.classList.remove(
             "hidden"
         );
 
-        sectionResultSection.classList.add(
-            "hidden"
-        );
 
         resultSection.classList.add(
             "hidden"
@@ -848,22 +1268,32 @@ userForm.addEventListener(
             "quiz",
             "started",
             {
-                totalQuestions: 20,
 
-                sections: sections.map(
-                    section => section.name
-                )
+                totalQuestions:
+                    20,
+
+                sections:
+                    sections.map(
+                        section =>
+                            section.name
+                    ),
+
+                participantId:
+                    participantData.participantId
+
             }
         );
 
 
         updateSectionProgress();
 
+
         loadQuestion();
 
 
         quizSection.scrollIntoView({
-            behavior: "smooth"
+            behavior:
+                "smooth"
         });
 
     }
@@ -877,10 +1307,15 @@ userForm.addEventListener(
 function loadQuestion() {
 
     const section =
-        sections[currentSection];
+        sections[
+            currentSection
+        ];
+
 
     const question =
-        section.questions[currentQuestion];
+        section.questions[
+            currentQuestion
+        ];
 
 
     sectionLabel.textContent =
@@ -918,7 +1353,10 @@ function loadQuestion() {
 
 
     const progress =
-        ((currentQuestion + 1) / 5) * 100;
+        (
+            (currentQuestion + 1) /
+            5
+        ) * 100;
 
 
     progressBar.style.width =
@@ -926,10 +1364,15 @@ function loadQuestion() {
 
 
     question.options.forEach(
-        function(option, index) {
+        function(
+            option,
+            index
+        ) {
 
             const button =
-                document.createElement("button");
+                document.createElement(
+                    "button"
+                );
 
 
             button.type =
@@ -977,10 +1420,15 @@ function checkAnswer(
 ) {
 
     const section =
-        sections[currentSection];
+        sections[
+            currentSection
+        ];
+
 
     const question =
-        section.questions[currentQuestion];
+        section.questions[
+            currentQuestion
+        ];
 
 
     const buttons =
@@ -991,13 +1439,17 @@ function checkAnswer(
 
     buttons.forEach(
         button => {
-            button.disabled = true;
+
+            button.disabled =
+                true;
+
         }
     );
 
 
     const isCorrect =
-        selectedIndex === question.answer;
+        selectedIndex ===
+        question.answer;
 
 
     if (isCorrect) {
@@ -1007,17 +1459,22 @@ function checkAnswer(
         );
 
 
-        score += 5;
+        score +=
+            5;
+
 
         correctAnswers++;
 
-        sectionScores[currentSection]++;
+
+        sectionScores[
+            currentSection
+        ]++;
+
 
         liveScore.textContent =
             score;
 
     }
-
 
     else {
 
@@ -1096,7 +1553,7 @@ nextBtn.addEventListener(
             currentQuestion >= 5
         ) {
 
-            showSectionResult();
+            completeCurrentSection();
 
         }
 
@@ -1122,108 +1579,21 @@ nextBtn.addEventListener(
 
 
 // =====================================================
-// SECTION RESULT
+// COMPLETE CURRENT SECTION
 // =====================================================
 
-function showSectionResult() {
+function completeCurrentSection() {
 
     const section =
-        sections[currentSection];
+        sections[
+            currentSection
+        ];
+
 
     const sectionScore =
-        sectionScores[currentSection];
-
-
-    quizSection.classList.add(
-        "hidden"
-    );
-
-
-    sectionResultSection.classList.remove(
-        "hidden"
-    );
-
-
-    document.getElementById(
-        "sectionResultTitle"
-    ).textContent =
-        `${section.name} Complete`;
-
-
-    document.getElementById(
-        "sectionScore"
-    ).textContent =
-        sectionScore;
-
-
-    const heading =
-        document.getElementById(
-            "sectionResultHeading"
-        );
-
-
-    const message =
-        document.getElementById(
-            "sectionResultMessage"
-        );
-
-
-    if (sectionScore === 5) {
-
-        heading.textContent =
-            "Strong understanding";
-
-
-        message.textContent =
-            `You answered all 5 questions correctly in ${section.name}. Keep applying these habits in real situations.`;
-
-    }
-
-    else if (sectionScore >= 3) {
-
-        heading.textContent =
-            "Good understanding";
-
-
-        message.textContent =
-            `You got ${sectionScore} out of 5 correct. You already have useful awareness, with a few areas worth revisiting.`;
-
-    }
-
-    else {
-
-        heading.textContent =
-            "Worth exploring";
-
-
-        message.textContent =
-            `You got ${sectionScore} out of 5 correct. Use this section as a guide for what to practise further on SafeSphere.`;
-
-    }
-
-
-    const nextSectionBtn =
-        document.getElementById(
-            "nextSectionBtn"
-        );
-
-
-    if (
-        currentSection ===
-        sections.length - 1
-    ) {
-
-        nextSectionBtn.textContent =
-            "See My Awareness Result";
-
-    }
-
-    else {
-
-        nextSectionBtn.textContent =
-            "Continue to Next Section";
-
-    }
+        sectionScores[
+            currentSection
+        ];
 
 
     saveInteraction(
@@ -1247,64 +1617,42 @@ function showSectionResult() {
     );
 
 
+    if (
+        currentSection >=
+        sections.length - 1
+    ) {
+
+        finishQuiz();
+
+        return;
+
+    }
+
+
+    currentSection++;
+
+
+    currentQuestion =
+        0;
+
+
     updateSectionProgress();
 
 
-    sectionResultSection.scrollIntoView({
-        behavior: "smooth"
+    loadQuestion();
+
+
+    window.scrollTo({
+
+        top:
+            quizSection.offsetTop - 80,
+
+        behavior:
+            "smooth"
+
     });
 
 }
-
-
-// =====================================================
-// NEXT SECTION
-// =====================================================
-
-document.getElementById(
-    "nextSectionBtn"
-).addEventListener(
-    "click",
-    function() {
-
-        if (
-            currentSection >=
-            sections.length - 1
-        ) {
-
-            finishQuiz();
-
-            return;
-
-        }
-
-
-        currentSection++;
-
-        currentQuestion = 0;
-
-
-        sectionResultSection.classList.add(
-            "hidden"
-        );
-
-
-        quizSection.classList.remove(
-            "hidden"
-        );
-
-
-        updateSectionProgress();
-
-        loadQuestion();
-
-
-        quizSection.scrollIntoView({
-            behavior: "smooth"
-        });
-
-    }
-);
 
 
 // =====================================================
@@ -1326,7 +1674,9 @@ function updateSectionProgress() {
 
 
         if (!step) {
+
             continue;
+
         }
 
 
@@ -1371,7 +1721,9 @@ function getAwarenessResult(
     finalScore
 ) {
 
-    if (finalScore >= 90) {
+    if (
+        finalScore >= 90
+    ) {
 
         return {
 
@@ -1386,7 +1738,9 @@ function getAwarenessResult(
     }
 
 
-    if (finalScore >= 75) {
+    if (
+        finalScore >= 75
+    ) {
 
         return {
 
@@ -1401,7 +1755,9 @@ function getAwarenessResult(
     }
 
 
-    if (finalScore >= 50) {
+    if (
+        finalScore >= 50
+    ) {
 
         return {
 
@@ -1436,16 +1792,24 @@ function getAwarenessResult(
 function getAreaAnalysis() {
 
     const areaNames = [
+
         "Social Media Safety",
+
         "Digital Footprint",
+
         "Scams",
+
         "Account Security"
+
     ];
 
 
-    let strongestIndex = 0;
+    let strongestIndex =
+        0;
 
-    let weakestIndex = 0;
+
+    let weakestIndex =
+        0;
 
 
     for (
@@ -1456,7 +1820,9 @@ function getAreaAnalysis() {
 
         if (
             sectionScores[i] >
-            sectionScores[strongestIndex]
+            sectionScores[
+                strongestIndex
+            ]
         ) {
 
             strongestIndex =
@@ -1467,7 +1833,9 @@ function getAreaAnalysis() {
 
         if (
             sectionScores[i] <
-            sectionScores[weakestIndex]
+            sectionScores[
+                weakestIndex
+            ]
         ) {
 
             weakestIndex =
@@ -1481,10 +1849,14 @@ function getAreaAnalysis() {
     return {
 
         strongest:
-            areaNames[strongestIndex],
+            areaNames[
+                strongestIndex
+            ],
 
         weakest:
-            areaNames[weakestIndex]
+            areaNames[
+                weakestIndex
+            ]
 
     };
 
@@ -1492,7 +1864,7 @@ function getAreaAnalysis() {
 
 
 // =====================================================
-// NEXT STEP RECOMMENDATION
+// NEXT STEP
 // =====================================================
 
 function getNextStep(
@@ -1574,16 +1946,14 @@ function finishQuiz() {
 
     const timeTaken =
         Math.round(
-            (Date.now() - startTime) / 1000
+            (
+                Date.now() -
+                startTime
+            ) / 1000
         );
 
 
     quizSection.classList.add(
-        "hidden"
-    );
-
-
-    sectionResultSection.classList.add(
         "hidden"
     );
 
@@ -1594,7 +1964,9 @@ function finishQuiz() {
 
 
     const awareness =
-        getAwarenessResult(score);
+        getAwarenessResult(
+            score
+        );
 
 
     const areas =
@@ -1607,6 +1979,10 @@ function finishQuiz() {
         );
 
 
+    // =================================================
+    // PARTICIPANT
+    // =================================================
+
     document.getElementById(
         "resultName"
     ).textContent =
@@ -1614,10 +1990,15 @@ function finishQuiz() {
 
 
     document.getElementById(
-        "resultAge"
+        "resultParticipantId"
     ).textContent =
-        userData.age;
+        userData.participantId ||
+        "—";
 
+
+    // =================================================
+    // OVERALL SCORE
+    // =================================================
 
     document.getElementById(
         "finalScore"
@@ -1670,7 +2051,7 @@ function finishQuiz() {
 
 
     // =================================================
-    // SECTION SCORES
+    // MODULE-WISE SCORES
     // =================================================
 
     document.getElementById(
@@ -1743,13 +2124,16 @@ function finishQuiz() {
 
 
     // =================================================
-    // SAVE FINAL INTERACTION
+    // FINAL INTERACTION
     // =================================================
 
     saveInteraction(
         "quiz",
         "completed",
         {
+
+            participantId:
+                userData.participantId,
 
             score:
                 score,
@@ -1802,11 +2186,22 @@ function finishQuiz() {
     try {
 
         localStorage.setItem(
+
             "safesphereQuizResult",
+
             JSON.stringify({
+
+                participantId:
+                    userData.participantId,
 
                 name:
                     userData.name,
+
+                ageGroup:
+                    userData.ageGroup,
+
+                category:
+                    userData.category,
 
                 score:
                     score,
@@ -1826,10 +2221,14 @@ function finishQuiz() {
                 sectionScores:
                     sectionScores,
 
+                timeTaken:
+                    timeTaken,
+
                 completedAt:
                     new Date().toISOString()
 
             })
+
         );
 
     }
@@ -1842,7 +2241,10 @@ function finishQuiz() {
 
 
     resultSection.scrollIntoView({
-        behavior: "smooth"
+
+        behavior:
+            "smooth"
+
     });
 
 }
@@ -1858,13 +2260,28 @@ async function saveQuizResult(
     areas
 ) {
 
+    const participant =
+        getParticipantData();
+
+
+    /*
+     * The backend uses participantId to
+     * identify the participant and gets
+     * the participant name from MySQL.
+     *
+     * Exact age is intentionally NULL
+     * because Welcome collects ageGroup,
+     * not an exact age.
+     */
+
     const result = {
 
-        name:
-            userData.name,
+        participantId:
+            participant.participantId ||
+            null,
 
         age:
-            userData.age,
+            null,
 
         score:
             score,
@@ -1881,6 +2298,22 @@ async function saveQuizResult(
     };
 
 
+    /*
+     * Do not attempt to save a quiz result
+     * without a valid participant ID.
+     */
+
+    if (!result.participantId) {
+
+        console.warn(
+            "Quiz result was not saved: participantId is missing."
+        );
+
+        return;
+
+    }
+
+
     try {
 
         const response =
@@ -1888,15 +2321,20 @@ async function saveQuizResult(
                 `${API_URL}/api/quiz-results`,
                 {
 
-                    method: "POST",
+                    method:
+                        "POST",
 
                     headers: {
+
                         "Content-Type":
                             "application/json"
+
                     },
 
                     body:
-                        JSON.stringify(result)
+                        JSON.stringify(
+                            result
+                        )
 
                 }
             );
@@ -1914,9 +2352,12 @@ async function saveQuizResult(
         ) {
 
             console.warn(
+
                 "Quiz result was not saved:",
+
                 data.message ||
                 `HTTP ${response.status}`
+
             );
 
             return;
@@ -1925,7 +2366,7 @@ async function saveQuizResult(
 
 
         console.log(
-            "✅ Quiz result saved:",
+            "Quiz result saved:",
             data
         );
 
@@ -1934,13 +2375,16 @@ async function saveQuizResult(
     catch (error) {
 
         /*
-         * Keep the Quiz working even if
-         * the backend is temporarily unavailable.
+         * Quiz continues even if
+         * backend is temporarily unavailable.
          */
 
         console.warn(
+
             "Quiz result could not be saved:",
+
             error.message
+
         );
 
     }
@@ -1958,13 +2402,28 @@ document.getElementById(
     "click",
     function() {
 
-        currentSection = 0;
+        /*
+         * Identity is NOT cleared.
+         *
+         * The participant remains the
+         * same person from Welcome.
+         */
 
-        currentQuestion = 0;
+        currentSection =
+            0;
 
-        score = 0;
 
-        correctAnswers = 0;
+        currentQuestion =
+            0;
+
+
+        score =
+            0;
+
+
+        correctAnswers =
+            0;
+
 
         sectionScores =
             [0, 0, 0, 0];
@@ -1979,27 +2438,12 @@ document.getElementById(
         );
 
 
-        sectionResultSection.classList.add(
-            "hidden"
-        );
-
-
-        quizSection.classList.add(
-            "hidden"
-        );
-
-
         detailsSection.classList.remove(
             "hidden"
         );
 
 
-        userName.value =
-            userData.name;
-
-
-        userAge.value =
-            userData.age;
+        loadParticipantData();
 
 
         formMessage.textContent =
@@ -2007,7 +2451,10 @@ document.getElementById(
 
 
         detailsSection.scrollIntoView({
-            behavior: "smooth"
+
+            behavior:
+                "smooth"
+
         });
 
     }
