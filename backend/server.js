@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const crypto = require("crypto");
 
 const db = require("./db");
 
@@ -16,7 +17,96 @@ app.use(express.json());
 
 
 // =====================================================
-// HOME / SERVER TEST
+// ADMIN CONFIGURATION
+// =====================================================
+
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
+
+const adminSessions = new Map();
+
+
+// =====================================================
+// ADMIN TOKEN
+// =====================================================
+
+function createAdminToken() {
+
+    const randomPart = crypto
+        .randomBytes(32)
+        .toString("hex");
+
+    const rawToken =
+        randomPart +
+        "." +
+        Date.now() +
+        "." +
+        ADMIN_SECRET;
+
+    return crypto
+        .createHash("sha256")
+        .update(rawToken)
+        .digest("hex");
+}
+
+
+// =====================================================
+// ADMIN AUTHENTICATION MIDDLEWARE
+// =====================================================
+
+function requireAdmin(req, res, next) {
+
+    const authorization =
+        req.headers.authorization || "";
+
+    if (!authorization.startsWith("Bearer ")) {
+
+        return res.status(401).json({
+            success: false,
+            message: "Admin authentication required."
+        });
+
+    }
+
+    const token =
+        authorization.substring(7).trim();
+
+    if (!token || !adminSessions.has(token)) {
+
+        return res.status(401).json({
+            success: false,
+            message: "Invalid or expired admin session."
+        });
+
+    }
+
+    const session =
+        adminSessions.get(token);
+
+    const SESSION_DURATION =
+        8 * 60 * 60 * 1000;
+
+    if (
+        Date.now() - session.createdAt
+        > SESSION_DURATION
+    ) {
+
+        adminSessions.delete(token);
+
+        return res.status(401).json({
+            success: false,
+            message: "Admin session expired. Please login again."
+        });
+
+    }
+
+    next();
+}
+
+
+// =====================================================
+// HOME
 // =====================================================
 
 app.get("/", (req, res) => {
@@ -30,7 +120,44 @@ app.get("/", (req, res) => {
 
 
 // =====================================================
-// SAVE / FIND PARTICIPANT
+// DATABASE TEST
+// =====================================================
+
+app.get("/api/test-db", (req, res) => {
+
+    db.query(
+        "SELECT 1 AS test",
+        (err, results) => {
+
+            if (err) {
+
+                console.error(
+                    "Database test failed:",
+                    err.message
+                );
+
+                return res.status(500).json({
+                    success: false,
+                    message: "Database connection failed."
+                });
+
+            }
+
+            res.json({
+                success: true,
+                message:
+                    "SafeSphere database connected successfully!",
+                data: results
+            });
+
+        }
+    );
+
+});
+
+
+// =====================================================
+// PARTICIPANTS
 // =====================================================
 
 app.post("/api/participants", (req, res) => {
@@ -44,10 +171,6 @@ app.post("/api/participants", (req, res) => {
     } = req.body;
 
 
-    // -------------------------------------------------
-    // VALIDATION
-    // -------------------------------------------------
-
     if (
         !name ||
         !ageGroup ||
@@ -56,12 +179,9 @@ app.post("/api/participants", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
             message:
                 "Name, age group, category and registration key are required."
-
         });
 
     }
@@ -103,20 +223,12 @@ app.post("/api/participants", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
-            message:
-                "Invalid participant details."
-
+            message: "Invalid participant details."
         });
 
     }
 
-
-    // -------------------------------------------------
-    // CHECK EXISTING REGISTRATION
-    // -------------------------------------------------
 
     const checkSQL = `
         SELECT
@@ -134,41 +246,27 @@ app.post("/api/participants", (req, res) => {
     db.query(
         checkSQL,
         [cleanRegistrationKey],
-        (checkError, existingRows) => {
+        (checkError, rows) => {
 
             if (checkError) {
 
                 console.error(
-                    "❌ Registration check failed:",
+                    "Registration check failed:",
                     checkError.message
                 );
 
                 return res.status(500).json({
-
                     success: false,
-
                     message:
                         "Could not check participant registration."
-
                 });
 
             }
 
 
-            // -------------------------------------------------
-            // EXISTING PARTICIPANT FOUND
-            // -------------------------------------------------
+            if (rows.length > 0) {
 
-            if (existingRows.length > 0) {
-
-                const existingParticipant =
-                    existingRows[0];
-
-
-                console.log(
-                    `♻️ Existing participant returned: ${existingParticipant.participant_id}`
-                );
-
+                const participant = rows[0];
 
                 return res.status(200).json({
 
@@ -180,24 +278,24 @@ app.post("/api/participants", (req, res) => {
                         "Participant already registered.",
 
                     participantId:
-                        existingParticipant.participant_id,
+                        participant.participant_id,
 
                     participant: {
 
                         participantId:
-                            existingParticipant.participant_id,
+                            participant.participant_id,
 
                         name:
-                            existingParticipant.name,
+                            participant.name,
 
                         ageGroup:
-                            existingParticipant.age_group,
+                            participant.age_group,
 
                         category:
-                            existingParticipant.category,
+                            participant.category,
 
                         institution:
-                            existingParticipant.institution
+                            participant.institution
 
                     }
 
@@ -205,10 +303,6 @@ app.post("/api/participants", (req, res) => {
 
             }
 
-
-            // -------------------------------------------------
-            // CREATE NEW PARTICIPANT
-            // -------------------------------------------------
 
             const insertSQL = `
                 INSERT INTO participants
@@ -226,13 +320,9 @@ app.post("/api/participants", (req, res) => {
             const values = [
 
                 cleanName,
-
                 cleanAgeGroup,
-
                 cleanCategory,
-
                 cleanInstitution,
-
                 cleanRegistrationKey
 
             ];
@@ -245,19 +335,10 @@ app.post("/api/participants", (req, res) => {
 
                     if (insertError) {
 
-                        // -----------------------------------------
-                        // HANDLE DUPLICATE KEY RACE CONDITION
-                        // -----------------------------------------
-
                         if (
                             insertError.code ===
                             "ER_DUP_ENTRY"
                         ) {
-
-                            console.log(
-                                "♻️ Duplicate registration detected. Looking up existing participant."
-                            );
-
 
                             db.query(
                                 checkSQL,
@@ -269,20 +350,10 @@ app.post("/api/participants", (req, res) => {
                                         retryRows.length === 0
                                     ) {
 
-                                        console.error(
-                                            "❌ Could not recover duplicate registration:",
-                                            retryError
-                                                ? retryError.message
-                                                : "Participant not found."
-                                        );
-
                                         return res.status(500).json({
-
                                             success: false,
-
                                             message:
                                                 "Could not complete participant registration."
-
                                         });
 
                                     }
@@ -329,34 +400,22 @@ app.post("/api/participants", (req, res) => {
                             );
 
                             return;
+
                         }
 
 
                         console.error(
-                            "❌ Error saving participant:",
+                            "Error saving participant:",
                             insertError.message
                         );
 
-
                         return res.status(500).json({
-
                             success: false,
-
                             message:
                                 "Could not save participant details."
-
                         });
 
                     }
-
-
-                    // -----------------------------------------
-                    // NEW PARTICIPANT CREATED
-                    // -----------------------------------------
-
-                    console.log(
-                        `✅ New participant created: ${result.insertId}`
-                    );
 
 
                     res.status(201).json({
@@ -402,54 +461,7 @@ app.post("/api/participants", (req, res) => {
 
 
 // =====================================================
-// DATABASE TEST
-// =====================================================
-
-app.get("/api/test-db", (req, res) => {
-
-    db.query(
-        "SELECT 1 AS test",
-        (err, results) => {
-
-            if (err) {
-
-                console.error(
-                    "❌ Database test failed:",
-                    err.message
-                );
-
-                return res.status(500).json({
-
-                    success: false,
-
-                    message:
-                        "Database connection failed."
-
-                });
-
-            }
-
-
-            res.json({
-
-                success: true,
-
-                message:
-                    "SafeSphere database connected successfully!",
-
-                data:
-                    results
-
-            });
-
-        }
-    );
-
-});
-
-
-// =====================================================
-// SAVE QUIZ RESULTS
+// QUIZ RESULTS
 // =====================================================
 
 app.post("/api/quiz-results", (req, res) => {
@@ -464,10 +476,6 @@ app.post("/api/quiz-results", (req, res) => {
     } = req.body;
 
 
-    // -------------------------------------------------
-    // VALIDATION
-    // -------------------------------------------------
-
     if (
         participantId === undefined ||
         participantId === null ||
@@ -478,12 +486,9 @@ app.post("/api/quiz-results", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
             message:
                 "Participant ID and required quiz information are missing."
-
         });
 
     }
@@ -511,12 +516,8 @@ app.post("/api/quiz-results", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
-            message:
-                "Invalid participant ID."
-
+            message: "Invalid participant ID."
         });
 
     }
@@ -529,20 +530,12 @@ app.post("/api/quiz-results", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
-            message:
-                "Invalid quiz result values."
-
+            message: "Invalid quiz result values."
         });
 
     }
 
-
-    // -------------------------------------------------
-    // VERIFY PARTICIPANT
-    // -------------------------------------------------
 
     const participantSQL = `
         SELECT
@@ -556,48 +549,38 @@ app.post("/api/quiz-results", (req, res) => {
     db.query(
         participantSQL,
         [numericParticipantId],
-        (participantError, participantRows) => {
+        (participantError, rows) => {
 
             if (participantError) {
 
                 console.error(
-                    "❌ Participant verification error:",
+                    "Participant verification error:",
                     participantError.message
                 );
 
                 return res.status(500).json({
-
                     success: false,
-
                     message:
                         "Could not verify participant."
-
                 });
 
             }
 
 
-            if (participantRows.length === 0) {
+            if (rows.length === 0) {
 
                 return res.status(404).json({
-
                     success: false,
-
                     message:
                         "Participant not found."
-
                 });
 
             }
 
 
             const participantName =
-                participantRows[0].name;
+                rows[0].name;
 
-
-            // -------------------------------------------------
-            // AGE
-            // -------------------------------------------------
 
             let participantAge = null;
 
@@ -612,18 +595,11 @@ app.post("/api/quiz-results", (req, res) => {
                     Number(age);
 
                 if (Number.isFinite(numericAge)) {
-
-                    participantAge =
-                        numericAge;
-
+                    participantAge = numericAge;
                 }
 
             }
 
-
-            // -------------------------------------------------
-            // INSERT QUIZ RESULT
-            // -------------------------------------------------
 
             const sql = `
                 INSERT INTO quiz_results
@@ -669,25 +645,17 @@ app.post("/api/quiz-results", (req, res) => {
                     if (err) {
 
                         console.error(
-                            "❌ Error saving quiz result:",
+                            "Error saving quiz result:",
                             err.message
                         );
 
                         return res.status(500).json({
-
                             success: false,
-
                             message:
                                 "Could not save quiz result."
-
                         });
 
                     }
-
-
-                    console.log(
-                        `✅ Quiz result saved for participant ${numericParticipantId}`
-                    );
 
 
                     res.status(201).json({
@@ -712,7 +680,7 @@ app.post("/api/quiz-results", (req, res) => {
 
 
 // =====================================================
-// SAVE USER INTERACTIONS
+// USER INTERACTIONS
 // =====================================================
 
 app.post("/api/interactions", (req, res) => {
@@ -728,10 +696,6 @@ app.post("/api/interactions", (req, res) => {
     } = req.body;
 
 
-    // -------------------------------------------------
-    // VALIDATION
-    // -------------------------------------------------
-
     if (
         participantId === undefined ||
         participantId === null ||
@@ -741,12 +705,9 @@ app.post("/api/interactions", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
             message:
                 "participantId, module and activity are required."
-
         });
 
     }
@@ -762,20 +723,13 @@ app.post("/api/interactions", (req, res) => {
     ) {
 
         return res.status(400).json({
-
             success: false,
-
             message:
                 "Invalid participant ID."
-
         });
 
     }
 
-
-    // -------------------------------------------------
-    // VERIFY PARTICIPANT
-    // -------------------------------------------------
 
     const participantSQL = `
         SELECT
@@ -789,48 +743,38 @@ app.post("/api/interactions", (req, res) => {
     db.query(
         participantSQL,
         [numericParticipantId],
-        (participantError, participantRows) => {
+        (participantError, rows) => {
 
             if (participantError) {
 
                 console.error(
-                    "❌ Participant verification error:",
+                    "Participant verification error:",
                     participantError.message
                 );
 
                 return res.status(500).json({
-
                     success: false,
-
                     message:
                         "Could not verify participant."
-
                 });
 
             }
 
 
-            if (participantRows.length === 0) {
+            if (rows.length === 0) {
 
                 return res.status(404).json({
-
                     success: false,
-
                     message:
                         "Participant not found."
-
                 });
 
             }
 
 
             const participantName =
-                participantRows[0].name;
+                rows[0].name;
 
-
-            // -------------------------------------------------
-            // SESSION ID
-            // -------------------------------------------------
 
             const cleanSessionId =
                 sessionId
@@ -839,10 +783,6 @@ app.post("/api/interactions", (req, res) => {
                         .substring(0, 100)
                     : `participant-${numericParticipantId}`;
 
-
-            // -------------------------------------------------
-            // AGE
-            // -------------------------------------------------
 
             let participantAge = null;
 
@@ -857,23 +797,17 @@ app.post("/api/interactions", (req, res) => {
                     Number(age);
 
                 if (Number.isFinite(numericAge)) {
-
-                    participantAge =
-                        numericAge;
-
+                    participantAge = numericAge;
                 }
 
             }
 
 
-            // -------------------------------------------------
-            // MODULE / ACTIVITY
-            // -------------------------------------------------
-
             const cleanModule =
                 String(module)
                     .trim()
                     .substring(0, 100);
+
 
             const cleanActivity =
                 String(activity)
@@ -881,25 +815,15 @@ app.post("/api/interactions", (req, res) => {
                     .substring(0, 150);
 
 
-            // -------------------------------------------------
-            // ACTION
-            // -------------------------------------------------
-
             const cleanAction =
                 action !== undefined &&
                 action !== null &&
                 action !== ""
-
                     ? String(action)
                         .trim()
                         .substring(0, 100)
-
                     : null;
 
-
-            // -------------------------------------------------
-            // RESULT
-            // -------------------------------------------------
 
             let cleanResult = null;
 
@@ -922,7 +846,7 @@ app.post("/api/interactions", (req, res) => {
                             JSON.stringify(result)
                                 .substring(0, 5000);
 
-                    } catch (error) {
+                    } catch {
 
                         cleanResult = null;
 
@@ -932,10 +856,6 @@ app.post("/api/interactions", (req, res) => {
 
             }
 
-
-            // -------------------------------------------------
-            // INSERT INTERACTION
-            // -------------------------------------------------
 
             const sql = `
                 INSERT INTO interactions
@@ -984,25 +904,17 @@ app.post("/api/interactions", (req, res) => {
                     if (err) {
 
                         console.error(
-                            "❌ Error saving interaction:",
+                            "Error saving interaction:",
                             err.message
                         );
 
                         return res.status(500).json({
-
                             success: false,
-
                             message:
                                 "Could not save interaction."
-
                         });
 
                     }
-
-
-                    console.log(
-                        `✅ Interaction saved for participant ${numericParticipantId}`
-                    );
 
 
                     res.status(201).json({
@@ -1024,6 +936,565 @@ app.post("/api/interactions", (req, res) => {
     );
 
 });
+
+
+// =====================================================
+// ADMIN LOGIN
+// =====================================================
+
+app.post("/api/admin/login", (req, res) => {
+
+    const {
+        username,
+        password
+    } = req.body;
+
+
+    if (
+        !ADMIN_USERNAME ||
+        !ADMIN_PASSWORD ||
+        !ADMIN_SECRET
+    ) {
+
+        console.error(
+            "Admin environment variables are missing."
+        );
+
+        return res.status(500).json({
+            success: false,
+            message:
+                "Admin login is not configured on the server."
+        });
+
+    }
+
+
+    if (
+        typeof username !== "string" ||
+        typeof password !== "string"
+    ) {
+
+        return res.status(400).json({
+            success: false,
+            message:
+                "Username and password are required."
+        });
+
+    }
+
+
+    const usernameMatch =
+        username.trim() === ADMIN_USERNAME;
+
+
+    const enteredPassword =
+        Buffer.from(password);
+
+    const savedPassword =
+        Buffer.from(ADMIN_PASSWORD);
+
+
+    let passwordMatch = false;
+
+
+    if (
+        enteredPassword.length ===
+        savedPassword.length
+    ) {
+
+        passwordMatch =
+            crypto.timingSafeEqual(
+                enteredPassword,
+                savedPassword
+            );
+
+    }
+
+
+    if (
+        !usernameMatch ||
+        !passwordMatch
+    ) {
+
+        return res.status(401).json({
+            success: false,
+            message:
+                "Invalid admin username or password."
+        });
+
+    }
+
+
+    const token =
+        createAdminToken();
+
+
+    adminSessions.set(
+        token,
+        {
+            createdAt: Date.now()
+        }
+    );
+
+
+    return res.status(200).json({
+
+        success: true,
+
+        message:
+            "Admin login successful.",
+
+        token
+
+    });
+
+});
+
+
+// =====================================================
+// ADMIN LOGOUT
+// =====================================================
+
+app.post(
+    "/api/admin/logout",
+    requireAdmin,
+    (req, res) => {
+
+        const token =
+            req.headers.authorization
+                .substring(7)
+                .trim();
+
+
+        adminSessions.delete(token);
+
+
+        res.json({
+
+            success: true,
+
+            message:
+                "Admin logged out successfully."
+
+        });
+
+    }
+);
+
+
+// =====================================================
+// ADMIN DASHBOARD
+// =====================================================
+
+app.get(
+    "/api/admin/dashboard",
+    requireAdmin,
+    async (req, res) => {
+
+        try {
+
+            const queries = {
+
+                participants: `
+                    SELECT COUNT(*) AS total
+                    FROM participants
+                `,
+
+                interactions: `
+                    SELECT COUNT(*) AS total
+                    FROM interactions
+                `,
+
+                quizResults: `
+                    SELECT COUNT(*) AS total
+                    FROM quiz_results
+                `,
+
+                modules: `
+                    SELECT
+                        module,
+                        COUNT(*) AS total
+                    FROM interactions
+                    GROUP BY module
+                    ORDER BY total DESC
+                `,
+
+                categories: `
+                    SELECT
+                        category,
+                        COUNT(*) AS total
+                    FROM participants
+                    GROUP BY category
+                    ORDER BY total DESC
+                `,
+
+                recentQuizResults: `
+                    SELECT
+                        id,
+                        participant_id,
+                        name,
+                        score,
+                        total_questions,
+                        correct_answers,
+                        time_taken,
+                        created_at
+                    FROM quiz_results
+                    ORDER BY id DESC
+                    LIMIT 10
+                `
+
+            };
+
+
+            const [
+                participantRows,
+                interactionRows,
+                quizRows,
+                moduleRows,
+                categoryRows,
+                recentQuizRows
+            ] = await Promise.all([
+
+                queryDatabase(
+                    queries.participants
+                ),
+
+                queryDatabase(
+                    queries.interactions
+                ),
+
+                queryDatabase(
+                    queries.quizResults
+                ),
+
+                queryDatabase(
+                    queries.modules
+                ),
+
+                queryDatabase(
+                    queries.categories
+                ),
+
+                queryDatabase(
+                    queries.recentQuizResults
+                )
+
+            ]);
+
+
+            res.json({
+
+                success: true,
+
+                dashboard: {
+
+                    totalParticipants:
+                        participantRows[0].total,
+
+                    totalInteractions:
+                        interactionRows[0].total,
+
+                    totalQuizResults:
+                        quizRows[0].total,
+
+                    modules:
+                        moduleRows,
+
+                    categories:
+                        categoryRows,
+
+                    recentQuizResults:
+                        recentQuizRows
+
+                }
+
+            });
+
+        } catch (error) {
+
+            console.error(
+                "Admin dashboard error:",
+                error.message
+            );
+
+            res.status(500).json({
+
+                success: false,
+
+                message:
+                    "Could not load dashboard data."
+
+            });
+
+        }
+
+    }
+);
+
+
+// =====================================================
+// ADMIN - PARTICIPANTS
+// =====================================================
+
+app.get(
+    "/api/admin/participants",
+    requireAdmin,
+    (req, res) => {
+
+        const sql = `
+            SELECT
+                participant_id,
+                name,
+                age_group,
+                category,
+                institution,
+                created_at
+            FROM participants
+            ORDER BY participant_id DESC
+        `;
+
+
+        db.query(
+            sql,
+            (err, rows) => {
+
+                if (err) {
+
+                    console.error(
+                        "Admin participants error:",
+                        err.message
+                    );
+
+                    return res.status(500).json({
+                        success: false,
+                        message:
+                            "Could not load participants."
+                    });
+
+                }
+
+
+                res.json({
+
+                    success: true,
+
+                    participants:
+                        rows
+
+                });
+
+            }
+        );
+
+    }
+);
+
+
+// =====================================================
+// ADMIN - INTERACTIONS
+// =====================================================
+
+app.get(
+    "/api/admin/interactions",
+    requireAdmin,
+    (req, res) => {
+
+        let limit =
+            Number(req.query.limit) || 100;
+
+        let offset =
+            Number(req.query.offset) || 0;
+
+
+        limit =
+            Math.min(
+                Math.max(
+                    Math.floor(limit),
+                    1
+                ),
+                500
+            );
+
+
+        offset =
+            Math.max(
+                Math.floor(offset),
+                0
+            );
+
+
+        const sql = `
+            SELECT
+                id,
+                participant_id,
+                session_id,
+                name,
+                age,
+                module,
+                activity,
+                action,
+                result,
+                created_at
+            FROM interactions
+            ORDER BY id DESC
+            LIMIT ? OFFSET ?
+        `;
+
+
+        db.query(
+            sql,
+            [limit, offset],
+            (err, rows) => {
+
+                if (err) {
+
+                    console.error(
+                        "Admin interactions error:",
+                        err.message
+                    );
+
+                    return res.status(500).json({
+                        success: false,
+                        message:
+                            "Could not load interactions."
+                    });
+
+                }
+
+
+                res.json({
+
+                    success: true,
+
+                    limit,
+
+                    offset,
+
+                    interactions:
+                        rows
+
+                });
+
+            }
+        );
+
+    }
+);
+
+
+// =====================================================
+// ADMIN - QUIZ RESULTS
+// =====================================================
+
+app.get(
+    "/api/admin/quiz-results",
+    requireAdmin,
+    (req, res) => {
+
+        const sql = `
+            SELECT
+                id,
+                participant_id,
+                name,
+                age,
+                score,
+                total_questions,
+                correct_answers,
+                time_taken,
+                created_at
+            FROM quiz_results
+            ORDER BY id DESC
+        `;
+
+
+        db.query(
+            sql,
+            (err, rows) => {
+
+                if (err) {
+
+                    console.error(
+                        "Admin quiz results error:",
+                        err.message
+                    );
+
+                    return res.status(500).json({
+                        success: false,
+                        message:
+                            "Could not load quiz results."
+                    });
+
+                }
+
+
+                res.json({
+
+                    success: true,
+
+                    quizResults:
+                        rows
+
+                });
+
+            }
+        );
+
+    }
+);
+
+
+// =====================================================
+// DATABASE QUERY HELPER
+// =====================================================
+
+function queryDatabase(sql, values = []) {
+
+    return new Promise(
+        (resolve, reject) => {
+
+            db.query(
+                sql,
+                values,
+                (error, results) => {
+
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(results);
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// ERROR HANDLER
+// =====================================================
+
+app.use(
+    (err, req, res, next) => {
+
+        console.error(
+            "Server error:",
+            err
+        );
+
+        res.status(500).json({
+
+            success: false,
+
+            message:
+                "Internal server error."
+
+        });
+
+    }
+);
 
 
 // =====================================================
