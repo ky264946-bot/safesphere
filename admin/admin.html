@@ -1014,25 +1014,25 @@
                     </h2>
 
                     <p>
-                        Review the activities completed by
-                        SafeSphere participants.
+                        Select a module to see which participants
+                        interacted with it and exactly what they did.
                     </p>
 
                 </div>
 
 
-                <div class="panel">
+                <div class="panel interaction-panel">
 
                     <div class="panel-header">
 
                         <div>
 
                             <h3>
-                                Interaction records
+                                Module-wise interactions
                             </h3>
 
                             <p>
-                                Showing the latest records.
+                                Module → participant → activity → action and result.
                             </p>
 
                         </div>
@@ -1048,58 +1048,14 @@
                     </div>
 
 
-                    <div class="table-wrapper">
+                    <div
+                        id="interactionsExplorer"
+                        class="interactions-explorer-container"
+                    >
 
-                        <table>
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>
-                                        ID
-                                    </th>
-
-                                    <th>
-                                        Participant
-                                    </th>
-
-                                    <th>
-                                        Module
-                                    </th>
-
-                                    <th>
-                                        Activity
-                                    </th>
-
-                                    <th>
-                                        Action
-                                    </th>
-
-                                    <th>
-                                        Date
-                                    </th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="interactionsTable">
-
-                                <tr>
-
-                                    <td
-                                        colspan="6"
-                                        class="table-message"
-                                    >
-                                        Loading interactions...
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
+                        <div class="table-message">
+                            Loading interactions...
+                        </div>
 
                     </div>
 

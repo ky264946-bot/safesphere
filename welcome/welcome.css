@@ -1,26 +1,42 @@
 /* =========================================================
    SAFESPHERE
    WELCOME / PARTICIPANT REGISTRATION
+   REFINED VISUAL VERSION
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+
+/* =========================================================
+   VARIABLES
 ========================================================= */
 
 :root {
-    --primary: #6657d9;
-    --primary-dark: #5144bd;
-    --primary-soft: #f1efff;
 
-    --navy: #292638;
-    --text: #353142;
-    --muted: #777183;
+    --primary: #5b55c8;
+    --primary-dark: #4842a9;
+    --primary-soft: #efeeff;
 
-    --cream: #faf8f3;
+    --navy: #25243a;
+    --text: #393746;
+    --muted: #777486;
+
+    --cream: #f7f5f0;
     --white: #ffffff;
 
-    --border: #e4dfeb;
-    --error: #d95454;
-    --success: #35835c;
+    --border: #e3e0e8;
+    --border-dark: #d3cfdb;
+
+    --error: #d45555;
+    --success: #3d865f;
+
+    --green-soft: #eef8f2;
 
     --shadow:
-        0 24px 70px rgba(49, 40, 91, 0.13);
+        0 18px 55px rgba(45, 39, 82, 0.10);
+
+    --shadow-small:
+        0 7px 20px rgba(45, 39, 82, 0.07);
 
     --heading: "Manrope", sans-serif;
     --body: "DM Sans", sans-serif;
@@ -50,28 +66,30 @@ body {
 
     background:
         radial-gradient(
-            circle at 10% 10%,
-            rgba(102, 87, 217, 0.08),
-            transparent 28%
+            circle at 8% 12%,
+            rgba(91, 85, 200, 0.08),
+            transparent 25%
         ),
         radial-gradient(
-            circle at 90% 90%,
-            rgba(230, 116, 100, 0.07),
-            transparent 30%
+            circle at 92% 88%,
+            rgba(224, 119, 102, 0.07),
+            transparent 25%
         ),
         var(--cream);
 
     color: var(--text);
 
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 
 /* =========================================================
-   MAIN
+   MAIN PAGE
 ========================================================= */
 
 .welcome-page {
+
     min-height: 100vh;
 
     display: flex;
@@ -87,17 +105,21 @@ body {
 ========================================================= */
 
 .welcome-shell {
+
     width: 100%;
     max-width: 1080px;
 
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
+
+    grid-template-columns:
+        minmax(0, 0.94fr)
+        minmax(0, 1.06fr);
 
     background: var(--white);
 
-    border: 1px solid rgba(228, 223, 235, 0.9);
+    border: 1px solid rgba(227, 224, 232, 0.95);
 
-    border-radius: 30px;
+    border-radius: 24px;
 
     overflow: hidden;
 
@@ -106,40 +128,49 @@ body {
 
 
 /* =========================================================
-   LEFT INTRO
+   LEFT INTRODUCTION
 ========================================================= */
 
 .welcome-intro {
+
     position: relative;
 
     display: flex;
     flex-direction: column;
 
-    padding: 48px;
+    padding: 46px 46px 38px;
 
     background:
         linear-gradient(
             145deg,
-            #f4f1ff 0%,
-            #faf8ff 52%,
+            #f2f0ff 0%,
+            #faf9ff 54%,
             #fff8f4 100%
         );
 
-    border-right: 1px solid #ebe7f1;
+    border-right: 1px solid #e8e4ed;
 }
 
 
+/* =========================================================
+   BRAND
+========================================================= */
+
 .brand {
+
     display: flex;
     align-items: center;
 
-    gap: 13px;
+    gap: 12px;
 }
 
 
 .brand-icon {
-    width: 52px;
-    height: 52px;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
@@ -147,38 +178,46 @@ body {
 
     background: var(--primary);
 
-    color: white;
+    color: #ffffff;
 
-    border-radius: 16px;
+    border-radius: 13px;
 
     box-shadow:
-        0 10px 25px rgba(102, 87, 217, 0.22);
+        0 8px 20px rgba(91, 85, 200, 0.20);
 }
 
 
 .brand-icon span {
-    font-size: 24px;
+
+    font-size: 22px;
+
+    line-height: 1;
 }
 
 
 .brand h1 {
+
     font-family: var(--heading);
 
-    font-size: 25px;
+    font-size: 24px;
+
     line-height: 1;
 
     color: var(--navy);
 
     font-weight: 800;
+
+    letter-spacing: -0.03em;
 }
 
 
 .brand p {
+
     margin-top: 5px;
 
-    font-size: 12px;
-
     color: var(--muted);
+
+    font-size: 11.5px;
 
     font-weight: 500;
 
@@ -191,41 +230,51 @@ body {
 ========================================================= */
 
 .intro-content {
-    margin-top: 78px;
+
+    margin-top: 72px;
 }
 
 
 .eyebrow {
+
     display: inline-flex;
+    align-items: center;
 
-    padding: 7px 11px;
+    padding: 7px 10px;
 
-    border-radius: 999px;
+    border-left: 3px solid var(--primary);
 
-    background: rgba(102, 87, 217, 0.09);
+    background: rgba(91, 85, 200, 0.07);
 
     color: var(--primary);
 
-    font-size: 11px;
+    font-size: 10px;
 
     font-weight: 700;
 
-    letter-spacing: 0.09em;
+    letter-spacing: 0.10em;
+
+    line-height: 1.2;
 }
 
 
 .intro-content h2 {
+
     max-width: 470px;
 
     margin-top: 18px;
 
     font-family: var(--heading);
 
-    font-size: clamp(2.25rem, 4vw, 3.15rem);
+    font-size: clamp(
+        2.35rem,
+        4vw,
+        3.15rem
+    );
 
-    line-height: 1.08;
+    line-height: 1.06;
 
-    letter-spacing: -0.045em;
+    letter-spacing: -0.055em;
 
     color: var(--navy);
 
@@ -234,6 +283,7 @@ body {
 
 
 .intro-content h2 span {
+
     display: block;
 
     color: var(--primary);
@@ -241,13 +291,14 @@ body {
 
 
 .intro-text {
-    max-width: 475px;
+
+    max-width: 465px;
 
     margin-top: 20px;
 
     color: var(--muted);
 
-    font-size: 15px;
+    font-size: 14.5px;
 
     line-height: 1.75;
 }
@@ -258,16 +309,18 @@ body {
 ========================================================= */
 
 .feature-list {
-    margin-top: 30px;
+
+    margin-top: 29px;
 
     display: flex;
     flex-direction: column;
 
-    gap: 15px;
+    gap: 14px;
 }
 
 
 .feature-item {
+
     display: flex;
     align-items: center;
 
@@ -276,46 +329,56 @@ body {
 
 
 .feature-icon {
-    flex-shrink: 0;
 
-    width: 27px;
-    height: 27px;
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
+    border: 1px solid rgba(91, 85, 200, 0.12);
 
-    background: white;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.82);
 
     color: var(--primary);
 
-    font-size: 13px;
+    font-size: 12px;
+
     font-weight: 800;
 
     box-shadow:
-        0 4px 12px rgba(50, 40, 90, 0.08);
+        0 3px 10px rgba(50, 45, 85, 0.05);
 }
 
 
 .feature-item strong {
+
     display: block;
 
-    font-size: 14px;
-
     color: var(--navy);
+
+    font-size: 13.5px;
+
+    font-weight: 700;
 }
 
 
 .feature-item span {
+
     display: block;
 
     margin-top: 2px;
 
     color: var(--muted);
 
-    font-size: 12.5px;
+    font-size: 12px;
+
+    line-height: 1.4;
 }
 
 
@@ -324,64 +387,78 @@ body {
 ========================================================= */
 
 .intro-footer {
+
     margin-top: auto;
 
-    padding-top: 40px;
+    padding-top: 38px;
 
     display: flex;
     align-items: center;
 
     gap: 8px;
 
-    color: #8a8494;
+    color: #8b8793;
 
-    font-size: 11.5px;
+    font-size: 11px;
 }
 
 
 .status-dot {
+
     width: 7px;
     height: 7px;
 
+    flex-shrink: 0;
+
     border-radius: 50%;
 
-    background: #59a978;
+    background: #5ba879;
 
     box-shadow:
-        0 0 0 4px rgba(89, 169, 120, 0.12);
+        0 0 0 4px rgba(91, 168, 121, 0.12);
 }
 
 
 /* =========================================================
-   FORM AREA
+   RIGHT FORM AREA
 ========================================================= */
 
 .welcome-form-area {
-    padding: 48px 52px 40px;
+
+    padding: 46px 52px 38px;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
+
+    background: #ffffff;
 }
 
 
+/* =========================================================
+   FORM HEADING
+========================================================= */
+
 .form-heading {
-    margin-bottom: 28px;
+
+    margin-bottom: 27px;
 }
 
 
 .welcome-badge {
+
     display: inline-flex;
+    align-items: center;
 
-    padding: 6px 11px;
+    padding: 6px 10px;
 
-    background: #f1efff;
+    background: var(--primary-soft);
 
     color: var(--primary);
 
-    border-radius: 999px;
+    border-left: 3px solid var(--primary);
 
-    font-size: 11px;
+    font-size: 10.5px;
 
     font-weight: 700;
 
@@ -390,30 +467,34 @@ body {
 
 
 .form-heading h2 {
+
     margin-top: 13px;
 
     font-family: var(--heading);
 
     color: var(--navy);
 
-    font-size: 30px;
+    font-size: 29px;
 
     line-height: 1.15;
 
     font-weight: 800;
 
-    letter-spacing: -0.035em;
+    letter-spacing: -0.04em;
 }
 
 
 .form-heading p {
+
+    max-width: 440px;
+
     margin-top: 8px;
 
     color: var(--muted);
 
-    font-size: 14px;
+    font-size: 13.5px;
 
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 
@@ -422,60 +503,72 @@ body {
 ========================================================= */
 
 .form-group {
-    margin-bottom: 18px;
+
+    margin-bottom: 17px;
 }
 
 
 .form-group label {
+
     display: flex;
     align-items: center;
+
     gap: 5px;
 
     margin-bottom: 7px;
 
     color: var(--navy);
 
-    font-size: 13px;
+    font-size: 12.5px;
 
     font-weight: 700;
 }
 
 
 .required {
+
     color: var(--error);
+
+    font-weight: 700;
 }
 
 
 .optional {
+
     margin-left: 3px;
 
-    color: #9993a0;
+    color: #9994a1;
 
-    font-size: 11px;
+    font-size: 10.5px;
 
     font-weight: 400;
 }
 
 
+/* =========================================================
+   INPUTS / SELECTS
+========================================================= */
+
 input,
 select {
+
     width: 100%;
 
-    min-height: 48px;
+    min-height: 47px;
 
-    padding: 12px 14px;
+    padding: 11px 13px;
 
     border: 1px solid var(--border);
 
-    border-radius: 11px;
+    border-radius: 9px;
 
-    background: #fcfbfd;
+    background: #fbfafc;
 
     color: var(--text);
 
     font-family: var(--body);
 
-    font-size: 14px;
+    font-size: 13.5px;
 
     outline: none;
 
@@ -487,39 +580,50 @@ select {
 
 
 input::placeholder {
-    color: #aaa5b1;
+
+    color: #aaa6b0;
 }
 
 
 input:hover,
 select:hover {
-    border-color: #cfc9dc;
+
+    border-color: var(--border-dark);
+
+    background: #ffffff;
 }
 
 
 input:focus,
 select:focus {
+
     border-color: var(--primary);
 
-    background: white;
+    background: #ffffff;
 
     box-shadow:
-        0 0 0 3px rgba(102, 87, 217, 0.10);
+        0 0 0 3px rgba(91, 85, 200, 0.10);
 }
 
 
 input.invalid,
 select.invalid {
+
     border-color: var(--error);
 
     background: #fffafa;
 
     box-shadow:
-        0 0 0 3px rgba(217, 84, 84, 0.08);
+        0 0 0 3px rgba(212, 85, 85, 0.07);
 }
 
 
+/* =========================================================
+   FIELD ERROR
+========================================================= */
+
 .field-error {
+
     display: block;
 
     min-height: 0;
@@ -528,79 +632,91 @@ select.invalid {
 
     color: var(--error);
 
-    font-size: 11.5px;
+    font-size: 11px;
 
     line-height: 1.4;
 }
 
 
 /* =========================================================
-   PRIVACY
+   PRIVACY NOTE
 ========================================================= */
 
 .privacy-note {
+
     display: flex;
 
-    gap: 12px;
+    gap: 11px;
 
-    margin: 22px 0;
+    margin: 21px 0;
 
-    padding: 14px;
+    padding: 13px;
 
-    border: 1px solid #e5e0fa;
+    border: 1px solid #e2def5;
 
-    border-radius: 13px;
+    border-left: 3px solid var(--primary);
 
-    background: #f7f5ff;
+    border-radius: 10px;
+
+    background: #f8f7ff;
 }
 
 
 .privacy-icon {
-    flex-shrink: 0;
 
-    width: 30px;
-    height: 30px;
+    width: 29px;
+    height: 29px;
+
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 9px;
+    border-radius: 7px;
 
-    background: white;
+    background: #ffffff;
 
-    font-size: 15px;
+    font-size: 14px;
+
+    box-shadow:
+        0 2px 7px rgba(50, 45, 85, 0.05);
 }
 
 
 .privacy-note strong {
+
     display: block;
 
     color: var(--navy);
 
-    font-size: 12.5px;
+    font-size: 12px;
+
+    font-weight: 700;
 }
 
 
 .privacy-note p {
+
     margin-top: 4px;
 
-    color: #777183;
+    color: #777383;
 
-    font-size: 11.5px;
+    font-size: 11px;
 
     line-height: 1.55;
 }
 
 
 /* =========================================================
-   BUTTON
+   START BUTTON
 ========================================================= */
 
 .start-button {
+
     width: 100%;
 
-    min-height: 51px;
+    min-height: 50px;
 
     display: flex;
     align-items: center;
@@ -610,22 +726,22 @@ select.invalid {
 
     border: none;
 
-    border-radius: 12px;
+    border-radius: 9px;
 
     background: var(--primary);
 
-    color: white;
+    color: #ffffff;
 
     font-family: var(--body);
 
-    font-size: 14px;
+    font-size: 13.5px;
 
     font-weight: 700;
 
     cursor: pointer;
 
     box-shadow:
-        0 9px 22px rgba(102, 87, 217, 0.19);
+        0 8px 18px rgba(91, 85, 200, 0.18);
 
     transition:
         transform 0.2s ease,
@@ -635,28 +751,35 @@ select.invalid {
 
 
 .start-button:hover:not(:disabled) {
+
     background: var(--primary-dark);
 
     transform: translateY(-1px);
 
     box-shadow:
-        0 12px 26px rgba(102, 87, 217, 0.25);
+        0 11px 23px rgba(91, 85, 200, 0.23);
 }
 
 
 .start-button:active:not(:disabled) {
+
     transform: translateY(0);
+
+    box-shadow:
+        0 6px 14px rgba(91, 85, 200, 0.17);
 }
 
 
 .start-button:focus-visible {
-    outline: 3px solid rgba(102, 87, 217, 0.25);
+
+    outline: 3px solid rgba(91, 85, 200, 0.22);
 
     outline-offset: 3px;
 }
 
 
 .start-button:disabled {
+
     cursor: not-allowed;
 
     opacity: 0.7;
@@ -665,18 +788,35 @@ select.invalid {
 }
 
 
-.button-arrow {
-    font-size: 18px;
+.button-text {
 
     line-height: 1;
 }
 
 
+.button-arrow {
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.start-button:hover:not(:disabled) .button-arrow {
+
+    transform: translateX(3px);
+}
+
+
 /* =========================================================
-   STATUS
+   FORM STATUS
 ========================================================= */
 
 .form-status {
+
     min-height: 18px;
 
     margin-top: 9px;
@@ -690,11 +830,13 @@ select.invalid {
 
 
 .form-status.error {
+
     color: var(--error);
 }
 
 
 .form-status.success {
+
     color: var(--success);
 }
 
@@ -704,55 +846,92 @@ select.invalid {
 ========================================================= */
 
 .form-note {
+
     display: flex;
     align-items: center;
     justify-content: center;
 
     gap: 5px;
 
-    margin-top: 18px;
+    margin-top: 17px;
 
-    color: #918b99;
+    color: #918c98;
 
     font-size: 10.5px;
+
+    line-height: 1.4;
 
     text-align: center;
 }
 
 
 .form-note span {
+
     color: var(--primary);
+
+    font-size: 12px;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   ACCESSIBILITY
+========================================================= */
+
+input:focus-visible,
+select:focus-visible {
+
+    outline: none;
+}
+
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+    scroll-margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   TABLET
 ========================================================= */
 
 @media (max-width: 900px) {
 
+    .welcome-page {
+
+        padding: 28px 18px;
+    }
+
+
     .welcome-shell {
+
         grid-template-columns: 1fr;
 
         max-width: 650px;
+
+        border-radius: 22px;
     }
 
 
     .welcome-intro {
+
         padding: 35px 38px 32px;
 
         border-right: none;
 
-        border-bottom: 1px solid #ebe7f1;
+        border-bottom: 1px solid #e8e4ed;
     }
 
 
     .intro-content {
-        margin-top: 45px;
+
+        margin-top: 43px;
     }
 
 
     .intro-content h2 {
+
         max-width: 600px;
 
         font-size: 2.35rem;
@@ -760,11 +939,13 @@ select.invalid {
 
 
     .intro-text {
+
         max-width: 600px;
     }
 
 
     .feature-list {
+
         display: grid;
 
         grid-template-columns:
@@ -774,7 +955,14 @@ select.invalid {
     }
 
 
+    .feature-item {
+
+        align-items: flex-start;
+    }
+
+
     .intro-footer {
+
         margin-top: 30px;
 
         padding-top: 0;
@@ -782,115 +970,263 @@ select.invalid {
 
 
     .welcome-form-area {
+
         padding: 38px;
     }
 }
 
 
+/* =========================================================
+   MOBILE
+========================================================= */
+
 @media (max-width: 620px) {
 
     .welcome-page {
-        padding: 14px 10px;
-    }
 
+        padding: 12px 9px;
 
-    .welcome-shell {
-        border-radius: 22px;
-    }
-
-
-    .welcome-intro {
-        padding: 28px 23px 25px;
-    }
-
-
-    .brand-icon {
-        width: 46px;
-        height: 46px;
-
-        border-radius: 14px;
-    }
-
-
-    .brand h1 {
-        font-size: 22px;
-    }
-
-
-    .brand p {
-        font-size: 10.5px;
-    }
-
-
-    .intro-content {
-        margin-top: 34px;
-    }
-
-
-    .intro-content h2 {
-        font-size: 2rem;
-
-        letter-spacing: -0.035em;
-    }
-
-
-    .intro-text {
-        font-size: 13.5px;
-
-        line-height: 1.65;
-    }
-
-
-    .feature-list {
-        display: flex;
-
-        gap: 12px;
-    }
-
-
-    .feature-item {
         align-items: flex-start;
     }
 
 
+    .welcome-shell {
+
+        border-radius: 18px;
+    }
+
+
+    .welcome-intro {
+
+        padding: 27px 22px 24px;
+    }
+
+
+    .brand {
+
+        gap: 10px;
+    }
+
+
+    .brand-icon {
+
+        width: 44px;
+        height: 44px;
+
+        border-radius: 11px;
+    }
+
+
+    .brand-icon span {
+
+        font-size: 20px;
+    }
+
+
+    .brand h1 {
+
+        font-size: 21px;
+    }
+
+
+    .brand p {
+
+        font-size: 10px;
+    }
+
+
+    .intro-content {
+
+        margin-top: 33px;
+    }
+
+
+    .eyebrow {
+
+        font-size: 9px;
+
+        padding: 7px 9px;
+    }
+
+
+    .intro-content h2 {
+
+        font-size: 2rem;
+
+        line-height: 1.08;
+
+        letter-spacing: -0.045em;
+    }
+
+
+    .intro-text {
+
+        font-size: 13.5px;
+
+        line-height: 1.68;
+    }
+
+
+    .feature-list {
+
+        display: flex;
+
+        gap: 12px;
+
+        margin-top: 25px;
+    }
+
+
+    .feature-item {
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+
+    .feature-icon {
+
+        width: 27px;
+        height: 27px;
+    }
+
+
+    .feature-item strong {
+
+        font-size: 13px;
+    }
+
+
+    .feature-item span {
+
+        font-size: 11.5px;
+    }
+
+
+    .intro-footer {
+
+        margin-top: 27px;
+
+        font-size: 10.5px;
+    }
+
+
     .welcome-form-area {
-        padding: 30px 22px 28px;
+
+        padding: 29px 21px 27px;
+    }
+
+
+    .form-heading {
+
+        margin-bottom: 25px;
     }
 
 
     .form-heading h2 {
-        font-size: 26px;
+
+        font-size: 25px;
+    }
+
+
+    .form-heading p {
+
+        font-size: 13px;
+    }
+
+
+    .form-group {
+
+        margin-bottom: 16px;
     }
 
 
     input,
     select {
+
         min-height: 50px;
 
         font-size: 16px;
+
+        border-radius: 9px;
+    }
+
+
+    .privacy-note {
+
+        margin: 20px 0;
+
+        padding: 12px;
+    }
+
+
+    .privacy-note p {
+
+        font-size: 10.5px;
+    }
+
+
+    .start-button {
+
+        min-height: 50px;
+
+        font-size: 13.5px;
+    }
+
+
+    .form-note {
+
+        font-size: 10px;
     }
 }
 
 
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
 @media (max-width: 380px) {
 
     .welcome-page {
-        padding: 8px;
+
+        padding: 7px;
+    }
+
+
+    .welcome-shell {
+
+        border-radius: 16px;
     }
 
 
     .welcome-intro {
-        padding: 24px 18px;
+
+        padding: 23px 17px;
     }
 
 
     .welcome-form-area {
-        padding: 26px 18px;
+
+        padding: 25px 17px;
     }
 
 
     .intro-content h2 {
+
         font-size: 1.8rem;
+    }
+
+
+    .intro-text {
+
+        font-size: 13px;
+    }
+
+
+    .form-heading h2 {
+
+        font-size: 23px;
     }
 }
 
@@ -904,6 +1240,7 @@ select.invalid {
     *,
     *::before,
     *::after {
+
         scroll-behavior: auto !important;
 
         transition: none !important;

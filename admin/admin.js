@@ -893,14 +893,11 @@ function showParticipantDetails(participantId) {
 
 
     if (!participant) {
-
         console.error(
             "Participant not found:",
             numericId
         );
-
         return;
-
     }
 
 
@@ -1115,15 +1112,11 @@ function renderParticipantQuizResults(results) {
             <tr>
 
                 <td>
-
                     <span class="score-badge">
-
                         ${Number(result.score) || 0}/${
                             Number(result.total_questions) || 0
                         }
-
                     </span>
-
                 </td>
 
                 <td>
@@ -1329,18 +1322,11 @@ async function loadInteractions() {
         );
 
 
-        $("interactionsTable").innerHTML = `
+        $("interactionsExplorer").innerHTML = `
 
-            <tr>
-
-                <td
-                    colspan="6"
-                    class="table-message"
-                >
-                    Unable to load interactions.
-                </td>
-
-            </tr>
+            <div class="table-message">
+                Unable to load interactions.
+            </div>
 
         `;
 
@@ -1348,98 +1334,282 @@ async function loadInteractions() {
 
 }
 
+
+function getModuleDisplay(moduleName) {
+
+    const value =
+        String(moduleName || "")
+            .trim()
+            .toLowerCase();
+
+    const modules = {
+        "home": { name: "Home", icon: "🏠", theme: "home" },
+        "homepage": { name: "Home", icon: "🏠", theme: "home" },
+        "social-media-safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
+        "social media safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
+        "safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
+        "digital-footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
+        "digital footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
+        "footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
+        "scams": { name: "Scams", icon: "🚨", theme: "scams" },
+        "scam": { name: "Scams", icon: "🚨", theme: "scams" },
+        "quiz": { name: "Safety Quiz", icon: "🧠", theme: "quiz" },
+        "safety quiz": { name: "Safety Quiz", icon: "🧠", theme: "quiz" },
+        "resources": { name: "Resources", icon: "📚", theme: "resources" },
+        "help & resources": { name: "Resources", icon: "📚", theme: "resources" },
+        "help and resources": { name: "Resources", icon: "📚", theme: "resources" }
+    };
+
+    if (modules[value]) return modules[value];
+
+    return {
+        name: String(moduleName || "Other Module"),
+        icon: "📌",
+        theme: "other"
+    };
+}
+
+function getAvatarTheme(index) {
+    return [
+        "avatar-mint",
+        "avatar-lavender",
+        "avatar-blue",
+        "avatar-peach",
+        "avatar-yellow",
+        "avatar-pink"
+    ][index % 6];
+}
 
 function renderInteractions(interactions) {
 
-    const tbody =
-        $("interactionsTable");
-
+    const container = $("interactionsExplorer");
 
     if (!interactions.length) {
-
-        tbody.innerHTML = `
-
-            <tr>
-
-                <td
-                    colspan="6"
-                    class="table-message"
-                >
-                    No interactions recorded yet.
-                </td>
-
-            </tr>
-
+        container.innerHTML = `
+            <div class="table-message">
+                No interactions recorded yet.
+            </div>
         `;
-
         return;
-
     }
 
+    const moduleGroups = new Map();
 
-    tbody.innerHTML =
-        interactions.map(interaction => `
+    interactions.forEach(interaction => {
 
-            <tr>
+        const moduleInfo = getModuleDisplay(interaction.module);
+        const moduleKey = moduleInfo.name;
 
-                <td>
-                    ${Number(interaction.id) || "—"}
-                </td>
+        if (!moduleGroups.has(moduleKey)) {
+            moduleGroups.set(moduleKey, {
+                ...moduleInfo,
+                users: new Map(),
+                activities: new Map(),
+                total: 0
+            });
+        }
 
-                <td>
+        const moduleGroup = moduleGroups.get(moduleKey);
+        const participantId = Number(interaction.participant_id);
 
-                    <strong>
-                        ${escapeHTML(
-                            interaction.name ||
-                            "Unknown"
-                        )}
-                    </strong>
+        const userKey =
+            Number.isInteger(participantId) && participantId > 0
+                ? `id-${participantId}`
+                : `name-${String(interaction.name || "Unknown")
+                    .trim()
+                    .toLowerCase()}`;
 
-                    <br>
+        if (!moduleGroup.users.has(userKey)) {
+            moduleGroup.users.set(userKey, {
+                participantId,
+                name: interaction.name || "Unknown participant",
+                activities: new Map(),
+                interactions: []
+            });
+        }
 
-                    <small>
-                        Participant #${Number(
-                            interaction.participant_id
-                        ) || "—"}
-                    </small>
+        const user = moduleGroup.users.get(userKey);
+        const activityName = String(interaction.activity || "Activity").trim();
+        const activityKey = activityName.toLowerCase();
 
-                </td>
+        if (!user.activities.has(activityKey)) {
+            user.activities.set(activityKey, activityName);
+        }
 
-                <td>
-                    ${escapeHTML(
-                        interaction.module
-                    )}
-                </td>
+        user.interactions.push(interaction);
 
-                <td>
-                    ${escapeHTML(
-                        interaction.activity
-                    )}
-                </td>
+        if (!moduleGroup.activities.has(activityKey)) {
+            moduleGroup.activities.set(activityKey, {
+                name: activityName,
+                participants: new Set(),
+                total: 0
+            });
+        }
 
-                <td>
-                    ${escapeHTML(
-                        interaction.action ||
-                        "—"
-                    )}
-                </td>
+        const activity = moduleGroup.activities.get(activityKey);
+        activity.participants.add(userKey);
+        activity.total += 1;
+        moduleGroup.total += 1;
+    });
 
-                <td class="date-cell">
-                    ${formatDate(
-                        interaction.created_at
-                    )}
-                </td>
+    const preferredOrder = [
+        "Home",
+        "Social Media Safety",
+        "Digital Footprint",
+        "Scams",
+        "Safety Quiz",
+        "Resources"
+    ];
 
-            </tr>
+    const groups = Array.from(moduleGroups.values()).sort((a, b) => {
+        const ai = preferredOrder.indexOf(a.name);
+        const bi = preferredOrder.indexOf(b.name);
 
-        `).join("");
+        if (ai !== -1 || bi !== -1) {
+            return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        }
 
+        return b.total - a.total;
+    });
+
+    container.innerHTML = `
+        <div class="interaction-explorer-intro">
+            <div>
+                <span class="interaction-explorer-eyebrow">LEARNING ACTIVITY</span>
+                <h4>Explore participant engagement</h4>
+                <p>
+                    Open a module to see who interacted with it and which activity reached the most participants.
+                </p>
+            </div>
+            <span class="interaction-explorer-total">${interactions.length} total</span>
+        </div>
+
+        <div class="module-interaction-list">
+            ${groups.map((module, moduleIndex) => {
+
+                const moduleId = `interaction-module-${moduleIndex}`;
+                const users = Array.from(module.users.values()).sort((a, b) => {
+                    if (a.name && b.name) return a.name.localeCompare(b.name);
+                    return b.interactions.length - a.interactions.length;
+                });
+
+                const activityList = Array.from(module.activities.values()).sort((a, b) => {
+                    const participantDifference = b.participants.size - a.participants.size;
+                    if (participantDifference !== 0) return participantDifference;
+                    return b.total - a.total;
+                });
+
+                const mostEngaging = activityList[0] || null;
+
+                return `
+                    <article class="module-interaction-card theme-${module.theme}">
+                        <button
+                            type="button"
+                            class="module-interaction-header"
+                            data-module-target="${moduleId}"
+                            aria-expanded="false"
+                            aria-controls="${moduleId}"
+                        >
+                            <span class="module-interaction-title-wrap">
+                                <span class="module-interaction-icon">${module.icon}</span>
+                                <span>
+                                    <strong class="module-interaction-title">${escapeHTML(module.name)}</strong>
+                                    <small>${users.length} ${users.length === 1 ? "participant" : "participants"} · ${module.total} ${module.total === 1 ? "activity" : "activities"}</small>
+                                </span>
+                            </span>
+                            <span class="module-interaction-summary">
+                                <span class="module-total-badge">${module.total}</span>
+                                <span class="module-chevron" aria-hidden="true">›</span>
+                            </span>
+                        </button>
+
+                        <div id="${moduleId}" class="module-users-list hidden">
+
+                            ${mostEngaging ? `
+                                <div class="most-engaging-card">
+                                    <div class="most-engaging-icon">✦</div>
+                                    <div class="most-engaging-copy">
+                                        <span>MOST ENGAGING ACTIVITY</span>
+                                        <strong>${escapeHTML(mostEngaging.name)}</strong>
+                                        <small>${mostEngaging.participants.size} ${mostEngaging.participants.size === 1 ? "participant" : "participants"}</small>
+                                    </div>
+                                </div>
+                            ` : ""}
+
+                            <div class="module-users-heading">
+                                <span>Participants</span>
+                                <small>${users.length} total</small>
+                            </div>
+
+                            ${users.map((user, userIndex) => {
+                                const userId = `${moduleId}-user-${userIndex}`;
+                                const activityNames = Array.from(user.activities.values()).sort((a, b) => a.localeCompare(b));
+                                const avatar = String(user.name || "U").trim().charAt(0).toUpperCase();
+
+                                return `
+                                    <div class="module-user-card">
+                                        <button
+                                            type="button"
+                                            class="module-user-toggle"
+                                            data-user-target="${userId}"
+                                            aria-expanded="false"
+                                            aria-controls="${userId}"
+                                        >
+                                            <span class="module-user-left">
+                                                <span class="module-user-avatar ${getAvatarTheme(userIndex)}">${escapeHTML(avatar)}</span>
+                                                <span>
+                                                    <strong class="module-user-name">${escapeHTML(user.name)}</strong>
+                                                    <small>${user.activities.size} ${user.activities.size === 1 ? "activity" : "activities"}</small>
+                                                </span>
+                                            </span>
+                                            <span class="module-user-right">
+                                                <span class="module-user-count">${user.activities.size}</span>
+                                                <span class="module-user-chevron" aria-hidden="true">›</span>
+                                            </span>
+                                        </button>
+
+                                        <div id="${userId}" class="module-user-activities hidden">
+                                            ${activityNames.map(activityName => `
+                                                <div class="module-activity-row">
+                                                    <div class="module-activity-icon">✓</div>
+                                                    <strong class="module-activity-name">${escapeHTML(activityName)}</strong>
+                                                </div>
+                                            `).join("")}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+    `;
+
+    container.querySelectorAll("[data-module-target]").forEach(button => {
+        button.addEventListener("click", () => {
+            const target = $(button.dataset.moduleTarget);
+            const expanded = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", String(!expanded));
+            target.classList.toggle("hidden", expanded);
+            button.closest(".module-interaction-card").classList.toggle("is-open", !expanded);
+        });
+    });
+
+    container.querySelectorAll("[data-user-target]").forEach(button => {
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+
+            const target = $(button.dataset.userTarget);
+            const expanded = button.getAttribute("aria-expanded") === "true";
+
+            button.setAttribute("aria-expanded", String(!expanded));
+            target.classList.toggle("hidden", expanded);
+            button.closest(".module-user-card").classList.toggle("is-open", !expanded);
+        });
+    });
 }
-
-
-/* =====================================================
-   ANALYTICS BARS
-===================================================== */
 
 function renderAnalyticsBars(
     containerId,

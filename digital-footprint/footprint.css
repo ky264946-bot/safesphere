@@ -1,48 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap');
+/* =========================================================
+   SAFESPHERE — DIGITAL FOOTPRINT
+   Clean,  educational visual system
+   HTML 
+========================================================= */
 
 
 /* =========================================================
-   SAFE SPHERE DIGITAL FOOTPRINT
-   Visual direction:
-   Indigo + Coral + Mint + Warm Cream
-   ========================================================= */
+   ROOT VARIABLES
+========================================================= */
 
 :root {
-
     --ink: #25243a;
-    --ink-soft: #5f6075;
-    --muted: #85869a;
+    --ink-soft: #606176;
+    --muted: #878899;
 
-    --indigo: #5650a6;
-    --indigo-dark: #403b82;
-    --indigo-soft: #eeedfb;
+    --indigo: #5953a8;
+    --indigo-dark: #433e82;
+    --indigo-soft: #efeffb;
 
-    --coral: #e77a67;
-    --coral-dark: #c95f4e;
+    --coral: #df7563;
+    --coral-dark: #c45d4d;
     --coral-soft: #fff0ec;
 
-    --mint: #4f9b82;
-    --mint-dark: #377861;
-    --mint-soft: #eaf7f2;
+    --mint: #4c987f;
+    --mint-dark: #36745f;
+    --mint-soft: #eaf6f1;
 
-    --cream: #fff9ef;
-    --lavender: #f5f3ff;
+    --cream: #fffaf1;
+    --lavender: #f6f4ff;
 
     --white: #ffffff;
     --background: #faf9f7;
 
-    --border: #e7e4df;
-    --border-dark: #d8d4cd;
+    --border: #e6e3de;
+    --border-dark: #d5d1ca;
 
     --shadow-small:
-        0 4px 18px rgba(44, 40, 70, 0.06);
+        0 4px 16px rgba(44, 40, 70, 0.055);
 
     --shadow-medium:
-        0 12px 34px rgba(44, 40, 70, 0.09);
+        0 10px 28px rgba(44, 40, 70, 0.08);
+
+    --shadow-large:
+        0 18px 42px rgba(44, 40, 70, 0.10);
 
     --radius-small: 10px;
-    --radius-medium: 16px;
-    --radius-large: 24px;
+    --radius-medium: 15px;
+    --radius-large: 21px;
 
     --max-width: 1180px;
 }
@@ -50,7 +54,7 @@
 
 /* =========================================================
    RESET
-   ========================================================= */
+========================================================= */
 
 * {
     margin: 0;
@@ -76,6 +80,7 @@ body {
     line-height: 1.65;
 
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 button,
@@ -99,27 +104,31 @@ a {
 
 
 /* =========================================================
-   HEADER
-   ========================================================= */
+   HEADER / NAVBAR
+========================================================= */
 
 .site-header {
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid var(--border);
-
     position: sticky;
     top: 0;
     z-index: 100;
+
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(10px);
 }
 
 .navbar {
     width: min(100% - 48px, var(--max-width));
-    min-height: 74px;
+    min-height: 72px;
+
     margin: auto;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+
+    gap: 24px;
 }
 
 .brand {
@@ -127,14 +136,15 @@ a {
     align-items: center;
     gap: 10px;
 
+    color: var(--indigo-dark);
+
     font-size: 19px;
     font-weight: 900;
-    color: var(--indigo-dark);
 }
 
 .brand-mark {
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
 
     display: grid;
     place-items: center;
@@ -151,18 +161,18 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 24px;
 }
 
 .nav-links a {
+    position: relative;
+
     color: var(--ink-soft);
+
     font-size: 14px;
     font-weight: 700;
 
-    position: relative;
-
-    transition:
-        color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
@@ -176,7 +186,7 @@ a {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -8px;
+    bottom: -9px;
 
     height: 2px;
 
@@ -206,11 +216,11 @@ a {
 
 
 /* =========================================================
-   GENERAL
-   ========================================================= */
+   GENERAL SECTIONS
+========================================================= */
 
 .section {
-    padding: 90px 24px;
+    padding: 84px 24px;
 }
 
 .section > *,
@@ -223,26 +233,27 @@ a {
 }
 
 .section-heading {
-    margin-bottom: 42px;
+    margin-bottom: 40px;
 }
 
 .section-heading.narrow {
     max-width: 780px;
+
     margin-left: auto;
     margin-right: auto;
+
     text-align: center;
 }
 
 .section-heading h2 {
     max-width: 850px;
 
-    margin-top: 9px;
+    margin-top: 8px;
 
-    font-size: clamp(30px, 4vw, 43px);
-    line-height: 1.12;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.14;
 
-    letter-spacing: -1.3px;
-
+    letter-spacing: -1.2px;
     font-weight: 900;
 }
 
@@ -253,16 +264,16 @@ a {
 
     color: var(--ink-soft);
 
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.section-heading.light h2,
-.section-heading.light p {
+.section-heading.light h2 {
     color: white;
 }
 
 .section-heading.light p {
-    color: #d8d7e9;
+    color: #d9d7e9;
 }
 
 .eyebrow {
@@ -298,19 +309,20 @@ a {
 
 /* =========================================================
    HERO
-   ========================================================= */
+========================================================= */
 
 .hero-section {
-    min-height: 650px;
+    min-height: 625px;
 
-    padding-top: 85px;
-    padding-bottom: 90px;
+    padding-top: 78px;
+    padding-bottom: 86px;
 
     display: grid;
     grid-template-columns: 1.02fr 0.98fr;
+
     align-items: center;
 
-    gap: 70px;
+    gap: 62px;
 }
 
 .hero-content {
@@ -318,12 +330,13 @@ a {
 }
 
 .hero-content h1 {
-    margin-top: 14px;
+    margin-top: 13px;
 
-    font-size: clamp(43px, 5.2vw, 68px);
-    line-height: 1.03;
+    font-size: clamp(43px, 5.1vw, 66px);
 
-    letter-spacing: -2.5px;
+    line-height: 1.04;
+
+    letter-spacing: -2.3px;
 
     font-weight: 900;
 }
@@ -333,26 +346,27 @@ a {
 }
 
 .hero-description {
-    max-width: 620px;
+    max-width: 610px;
 
-    margin-top: 23px;
+    margin-top: 22px;
 
     color: var(--ink-soft);
 
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.75;
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
 
-    margin-top: 30px;
+    gap: 11px;
+
+    margin-top: 28px;
 }
 
 .hero-note {
-    margin-top: 17px;
+    margin-top: 15px;
 
     color: var(--muted);
 
@@ -366,37 +380,36 @@ a {
 .hero-image-wrap {
     overflow: hidden;
 
-    border: 1px solid var(--border);
-
-    border-radius: var(--radius-large);
-
     background: white;
 
-    box-shadow: var(--shadow-medium);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-large);
 }
 
 .hero-image-wrap img {
-    height: 440px;
+    height: 425px;
+
     object-fit: cover;
 }
 
 .hero-note-card {
     position: absolute;
 
-    left: -28px;
-    bottom: -28px;
+    left: -25px;
+    bottom: -25px;
 
     width: 275px;
 
-    padding: 18px 20px;
+    padding: 17px 19px;
 
     background: white;
 
     border: 1px solid var(--border);
-
     border-left: 4px solid var(--coral);
 
-    border-radius: 13px;
+    border-radius: 12px;
 
     box-shadow: var(--shadow-medium);
 }
@@ -405,7 +418,7 @@ a {
     display: block;
 
     font-size: 14px;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 .hero-note-card span {
@@ -416,28 +429,28 @@ a {
     color: var(--ink-soft);
 
     font-size: 12px;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
    BUTTONS
-   ========================================================= */
+========================================================= */
 
 .btn {
-    border: none;
+    min-height: 45px;
 
-    min-height: 46px;
-
-    padding: 12px 20px;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-    font-weight: 800;
+    padding: 11px 19px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
 
     transition:
         transform 0.2s ease,
@@ -466,8 +479,8 @@ a {
 }
 
 .btn-secondary:hover {
-    border-color: var(--indigo);
     background: var(--indigo-soft);
+    border-color: var(--indigo);
 }
 
 .text-button {
@@ -482,8 +495,8 @@ a {
 
 
 /* =========================================================
-   INTRO TRAIL
-   ========================================================= */
+   INTRO — DIGITAL TRAIL
+========================================================= */
 
 .intro-section {
     background: white;
@@ -492,39 +505,46 @@ a {
 .trail-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+
+    gap: 14px;
 }
 
 .trail-card {
     position: relative;
 
-    padding: 25px;
+    min-height: 145px;
 
-    background: #fff;
+    padding: 22px 23px;
+
+    background: white;
 
     border: 1px solid var(--border);
-
     border-radius: var(--radius-medium);
 
     transition:
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .trail-card:hover {
     transform: translateY(-3px);
-    border-color: #c8c3e9;
+
+    border-color: #c8c3e5;
+
+    box-shadow: var(--shadow-small);
 }
 
 .trail-number {
     display: inline-block;
 
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 
     color: var(--coral-dark);
 
     font-size: 11px;
     font-weight: 900;
+
     letter-spacing: 1px;
 }
 
@@ -534,22 +554,28 @@ a {
 }
 
 .trail-card p {
+    max-width: 260px;
+
     margin-top: 5px;
 
     color: var(--ink-soft);
 
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.55;
 }
 
 
 /* =========================================================
    SELF AUDIT
-   ========================================================= */
+========================================================= */
 
 .audit-layout {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 22px;
+
+    grid-template-columns: 1.18fr 0.82fr;
+
+    gap: 20px;
+
     align-items: stretch;
 }
 
@@ -559,7 +585,7 @@ a {
 }
 
 .audit-card {
-    padding: 35px;
+    padding: 32px;
 
     background: white;
 
@@ -579,7 +605,7 @@ a {
 .audit-top h3 {
     margin-top: 5px;
 
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
 }
 
@@ -593,11 +619,11 @@ a {
     width: 100%;
     height: 7px;
 
-    margin-top: 19px;
+    margin-top: 18px;
 
     overflow: hidden;
 
-    background: #e9e8ed;
+    background: #e8e7eb;
 
     border-radius: 20px;
 }
@@ -613,9 +639,9 @@ a {
 }
 
 .question-area {
-    min-height: 145px;
+    min-height: 142px;
 
-    padding-top: 38px;
+    padding-top: 35px;
 }
 
 .question-kicker {
@@ -623,6 +649,7 @@ a {
 
     font-size: 10px;
     font-weight: 900;
+
     letter-spacing: 1.2px;
 }
 
@@ -631,27 +658,31 @@ a {
 
     margin-top: 8px;
 
-    font-size: 24px;
-    line-height: 1.3;
+    font-size: 23px;
+    line-height: 1.32;
+
     font-weight: 800;
 }
 
 .check-options {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+
+    gap: 9px;
 }
 
 .check-option {
+    min-height: 96px;
+
+    padding: 15px;
+
     text-align: left;
 
-    padding: 17px;
-
-    background: #fbfaf8;
+    background: #fcfbf9;
 
     border: 1px solid var(--border);
-
-    border-radius: 12px;
+    border-radius: 11px;
 
     transition:
         border-color 0.2s ease,
@@ -683,6 +714,7 @@ a {
     color: var(--ink-soft);
 
     font-size: 12px;
+    line-height: 1.45;
 }
 
 .audit-bottom {
@@ -690,7 +722,9 @@ a {
     justify-content: space-between;
     align-items: center;
 
-    margin-top: 18px;
+    gap: 15px;
+
+    margin-top: 17px;
 
     color: var(--muted);
 
@@ -698,7 +732,7 @@ a {
 }
 
 .audit-result {
-    padding: 32px;
+    padding: 30px;
 
     background: var(--indigo);
 
@@ -708,7 +742,7 @@ a {
 }
 
 .result-label {
-    color: #c8c4ef;
+    color: #cbc8ee;
 
     font-size: 10px;
     font-weight: 900;
@@ -717,19 +751,21 @@ a {
 }
 
 .audit-result h3 {
-    margin-top: 17px;
+    margin-top: 16px;
 
-    font-size: 27px;
-    line-height: 1.2;
+    font-size: 26px;
+    line-height: 1.22;
+
     font-weight: 900;
 }
 
 .audit-result > p {
-    margin-top: 13px;
+    margin-top: 12px;
 
     color: #dedcf0;
 
     font-size: 14px;
+    line-height: 1.6;
 }
 
 .result-stat {
@@ -737,13 +773,13 @@ a {
     justify-content: space-between;
     align-items: center;
 
-    padding: 15px 0;
+    padding: 14px 0;
 
-    border-bottom: 1px solid rgba(255,255,255,0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .result-stat:first-of-type {
-    margin-top: 24px;
+    margin-top: 23px;
 }
 
 .result-stat span {
@@ -757,13 +793,13 @@ a {
 }
 
 .result-next-step {
-    margin-top: 22px;
+    margin-top: 21px;
 
-    padding: 16px;
+    padding: 15px;
 
-    background: rgba(255,255,255,0.09);
+    background: rgba(255, 255, 255, 0.09);
 
-    border-radius: 11px;
+    border-radius: 10px;
 }
 
 .result-next-step strong {
@@ -776,22 +812,23 @@ a {
     color: #e0deef;
 
     font-size: 12px;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
-   EXPOSURE LAB
-   ========================================================= */
+   EXPOSURE LAB — INTRO
+========================================================= */
 
 .lab-intro {
     display: grid;
-    grid-template-columns: 0.75fr 1.25fr;
 
-    gap: 30px;
+    grid-template-columns: 0.72fr 1.28fr;
 
-    margin-bottom: 25px;
+    gap: 28px;
 
-    padding: 22px;
+    margin-bottom: 22px;
+    padding: 20px;
 
     background: var(--cream);
 
@@ -801,11 +838,11 @@ a {
 }
 
 .lab-image {
-    min-height: 230px;
+    min-height: 225px;
 
     overflow: hidden;
 
-    border-radius: 15px;
+    border-radius: 14px;
 }
 
 .lab-image img {
@@ -816,29 +853,33 @@ a {
 }
 
 .lab-intro-text {
-    padding: 12px 12px 12px 5px;
+    padding: 10px 10px 10px 4px;
 }
 
 .lab-intro-text h3 {
     margin-top: 7px;
 
-    font-size: 27px;
-    line-height: 1.2;
+    font-size: 26px;
+    line-height: 1.22;
+
     font-weight: 900;
 }
 
 .lab-intro-text > p {
-    margin-top: 12px;
+    max-width: 700px;
+
+    margin-top: 11px;
 
     color: var(--ink-soft);
 
     font-size: 15px;
+    line-height: 1.65;
 }
 
 .privacy-note {
-    margin-top: 17px;
+    margin-top: 16px;
 
-    padding: 12px 14px;
+    padding: 11px 13px;
 
     background: var(--mint-soft);
 
@@ -849,24 +890,31 @@ a {
     color: var(--mint-dark);
 
     font-size: 12px;
+    line-height: 1.5;
 }
+
+
+/* =========================================================
+   EXPOSURE TOOL
+========================================================= */
 
 .exposure-tool {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
 
-    gap: 20px;
+    grid-template-columns: 1.04fr 0.96fr;
+
+    gap: 18px;
 }
 
 .detail-selection,
 .exposure-result {
-    padding: 30px;
+    padding: 28px;
+
+    background: white;
 
     border: 1px solid var(--border);
 
     border-radius: var(--radius-large);
-
-    background: white;
 }
 
 .tool-heading-row {
@@ -880,12 +928,12 @@ a {
 .tool-heading-row h3 {
     margin-top: 4px;
 
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 900;
 }
 
 .selection-count {
-    padding: 7px 11px;
+    padding: 6px 10px;
 
     background: var(--indigo-soft);
 
@@ -895,23 +943,26 @@ a {
 
     font-size: 11px;
     font-weight: 900;
+
+    white-space: nowrap;
 }
 
 .detail-grid {
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
 
-    gap: 10px;
+    gap: 9px;
 
-    margin-top: 23px;
+    margin-top: 21px;
 }
 
 .detail-card {
     position: relative;
 
-    min-height: 112px;
+    min-height: 108px;
 
-    padding: 18px;
+    padding: 16px;
 
     text-align: left;
 
@@ -919,7 +970,7 @@ a {
 
     border: 1px solid var(--border);
 
-    border-radius: 12px;
+    border-radius: 11px;
 
     transition:
         background 0.2s ease,
@@ -929,6 +980,7 @@ a {
 
 .detail-card:hover {
     transform: translateY(-2px);
+
     border-color: #bcb7df;
 }
 
@@ -955,7 +1007,7 @@ a {
 .detail-card strong {
     display: block;
 
-    margin-top: 8px;
+    margin-top: 7px;
 
     font-size: 14px;
     font-weight: 900;
@@ -973,7 +1025,7 @@ a {
 }
 
 .selection-progress {
-    margin-top: 23px;
+    margin-top: 21px;
 }
 
 .selection-progress-head {
@@ -989,7 +1041,7 @@ a {
 .visibility-badge {
     display: inline-block;
 
-    margin-top: 10px;
+    margin-top: 9px;
 
     padding: 5px 9px;
 
@@ -997,6 +1049,7 @@ a {
 
     font-size: 10px;
     font-weight: 900;
+
     letter-spacing: 0.7px;
 }
 
@@ -1015,17 +1068,21 @@ a {
     color: var(--coral-dark);
 }
 
-.exposure-result {
-    background: #fff;
 
+/* =========================================================
+   EXPOSURE RESULT
+========================================================= */
+
+.exposure-result {
     border-top: 4px solid var(--coral);
 }
 
 .exposure-result h3 {
-    margin-top: 15px;
+    margin-top: 14px;
 
-    font-size: 25px;
-    line-height: 1.25;
+    font-size: 24px;
+    line-height: 1.27;
+
     font-weight: 900;
 }
 
@@ -1035,18 +1092,19 @@ a {
     color: var(--ink-soft);
 
     font-size: 14px;
+    line-height: 1.6;
 }
 
 .exposure-analysis {
     display: grid;
 
-    gap: 10px;
+    gap: 9px;
 
-    margin-top: 22px;
+    margin-top: 21px;
 }
 
 .analysis-block {
-    padding: 15px;
+    padding: 14px;
 
     background: #faf9f7;
 
@@ -1092,9 +1150,9 @@ a {
 }
 
 .demo-disclaimer {
-    margin-top: 18px;
+    margin-top: 17px;
 
-    padding-top: 15px;
+    padding-top: 14px;
 
     border-top: 1px solid var(--border);
 
@@ -1107,43 +1165,47 @@ a {
 
 /* =========================================================
    ACTION PLANNER
-   ========================================================= */
+========================================================= */
 
 .planner-layout {
     display: grid;
+
     grid-template-columns: 1.15fr 0.85fr;
 
-    gap: 20px;
+    gap: 18px;
 }
 
 .planner-list {
     display: grid;
 
-    gap: 10px;
+    gap: 9px;
 }
 
 .planner-item {
     display: flex;
     align-items: flex-start;
 
-    gap: 15px;
+    gap: 14px;
 
-    padding: 18px;
+    padding: 17px;
 
     background: white;
 
     border: 1px solid var(--border);
 
-    border-radius: 12px;
+    border-radius: 11px;
 
     cursor: pointer;
 
     transition:
         border-color 0.2s ease,
-        background 0.2s ease;
+        background 0.2s ease,
+        transform 0.2s ease;
 }
 
 .planner-item:hover {
+    transform: translateX(2px);
+
     border-color: #bbb6dc;
 }
 
@@ -1172,17 +1234,17 @@ a {
     color: var(--ink-soft);
 
     font-size: 12px;
+    line-height: 1.5;
 }
 
 .planner-result {
     align-self: start;
 
-    padding: 30px;
+    padding: 28px;
 
     background: white;
 
     border: 1px solid var(--border);
-
     border-top: 4px solid var(--mint);
 
     border-radius: var(--radius-large);
@@ -1191,16 +1253,16 @@ a {
 }
 
 .planner-result h3 {
-    margin-top: 10px;
+    margin-top: 9px;
 
-    font-size: 25px;
+    font-size: 24px;
     line-height: 1.2;
 }
 
 .planner-progress {
     height: 8px;
 
-    margin-top: 20px;
+    margin-top: 19px;
 
     overflow: hidden;
 
@@ -1225,12 +1287,13 @@ a {
     color: var(--ink-soft);
 
     font-size: 13px;
+    line-height: 1.55;
 }
 
 .next-action-box {
-    margin-top: 22px;
+    margin-top: 21px;
 
-    padding: 15px;
+    padding: 14px;
 
     background: var(--mint-soft);
 
@@ -1255,19 +1318,20 @@ a {
     margin-top: 5px;
 
     font-size: 13px;
+    line-height: 1.5;
 }
 
 
 /* =========================================================
    DECISION LAB
-   ========================================================= */
+========================================================= */
 
 .decision-section {
     background: white;
 }
 
 .decision-card {
-    padding: 34px;
+    padding: 32px;
 
     background: var(--cream);
 
@@ -1281,6 +1345,7 @@ a {
 
     font-size: 10px;
     font-weight: 900;
+
     letter-spacing: 1.2px;
 }
 
@@ -1289,8 +1354,9 @@ a {
 
     margin-top: 8px;
 
-    font-size: 25px;
-    line-height: 1.3;
+    font-size: 24px;
+    line-height: 1.32;
+
     font-weight: 900;
 }
 
@@ -1302,17 +1368,18 @@ a {
 
 .decision-options {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
 
-    gap: 10px;
+    gap: 9px;
 
-    margin-top: 25px;
+    margin-top: 23px;
 }
 
 .decision-option {
-    min-height: 145px;
+    min-height: 140px;
 
-    padding: 19px;
+    padding: 18px;
 
     text-align: left;
 
@@ -1320,15 +1387,17 @@ a {
 
     border: 1px solid var(--border);
 
-    border-radius: 12px;
+    border-radius: 11px;
 
     transition:
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        background 0.2s ease;
 }
 
 .decision-option:hover {
     transform: translateY(-2px);
+
     border-color: var(--indigo);
 }
 
@@ -1361,7 +1430,7 @@ a {
 .decision-option span {
     display: block;
 
-    margin-top: 8px;
+    margin-top: 7px;
 
     color: var(--ink-soft);
 
@@ -1370,9 +1439,9 @@ a {
 }
 
 .challenge-feedback {
-    margin-top: 18px;
+    margin-top: 17px;
 
-    padding: 15px;
+    padding: 14px;
 
     background: white;
 
@@ -1383,12 +1452,13 @@ a {
     color: var(--ink-soft);
 
     font-size: 13px;
+    line-height: 1.55;
 }
 
 
 /* =========================================================
    SNAPSHOT
-   ========================================================= */
+========================================================= */
 
 .snapshot-section {
     background: var(--indigo-dark);
@@ -1398,19 +1468,22 @@ a {
 
 .snapshot-grid {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
 
-    gap: 10px;
+    gap: 9px;
 }
 
 .snapshot-card {
-    padding: 21px;
+    min-height: 125px;
 
-    background: rgba(255,255,255,0.08);
+    padding: 19px;
 
-    border: 1px solid rgba(255,255,255,0.13);
+    background: rgba(255, 255, 255, 0.075);
 
-    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    border-radius: 12px;
 }
 
 .snapshot-card span {
@@ -1422,16 +1495,17 @@ a {
     font-weight: 900;
 
     letter-spacing: 1px;
+
     text-transform: uppercase;
 }
 
 .snapshot-card strong {
     display: block;
 
-    margin-top: 7px;
+    margin-top: 8px;
 
-    font-size: 27px;
-    line-height: 1;
+    font-size: 26px;
+    line-height: 1.1;
 }
 
 .snapshot-card small {
@@ -1446,13 +1520,14 @@ a {
 
 .snapshot-summary {
     display: grid;
+
     grid-template-columns: 1.1fr 0.9fr;
 
-    gap: 20px;
+    gap: 18px;
 
-    margin-top: 20px;
+    margin-top: 18px;
 
-    padding: 27px;
+    padding: 25px;
 
     background: white;
 
@@ -1462,10 +1537,10 @@ a {
 }
 
 .snapshot-summary h3 {
-    margin-top: 9px;
+    margin-top: 8px;
 
-    font-size: 25px;
-    line-height: 1.2;
+    font-size: 24px;
+    line-height: 1.22;
 }
 
 .snapshot-summary p {
@@ -1474,14 +1549,15 @@ a {
     color: var(--ink-soft);
 
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .snapshot-note {
-    padding: 19px;
+    padding: 18px;
 
     background: var(--mint-soft);
 
-    border-radius: 12px;
+    border-radius: 11px;
 }
 
 .snapshot-note strong {
@@ -1498,21 +1574,23 @@ a {
 
 
 /* =========================================================
-   SHARE
-   ========================================================= */
+   SHARE SECTION
+========================================================= */
 
 .share-section {
     background: white;
 }
 
 .share-card {
-    padding: 40px;
+    position: relative;
+
+    padding: 36px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    gap: 30px;
+    gap: 28px;
 
     background: var(--coral-soft);
 
@@ -1524,8 +1602,9 @@ a {
 .share-card h2 {
     margin-top: 6px;
 
-    font-size: 31px;
-    line-height: 1.15;
+    font-size: 30px;
+    line-height: 1.18;
+
     font-weight: 900;
 }
 
@@ -1537,6 +1616,7 @@ a {
     color: var(--ink-soft);
 
     font-size: 14px;
+    line-height: 1.6;
 }
 
 .share-actions {
@@ -1545,26 +1625,22 @@ a {
 
     min-width: 190px;
 
-    gap: 9px;
+    gap: 8px;
 }
 
 .share-feedback {
     position: absolute;
 
-    margin-top: 85px;
-}
-
-.share-card {
-    position: relative;
+    margin-top: 82px;
 }
 
 
 /* =========================================================
    FINAL TAKEAWAY
-   ========================================================= */
+========================================================= */
 
 .takeaway-section {
-    padding: 100px 24px;
+    padding: 96px 24px;
 
     background:
         linear-gradient(
@@ -1583,11 +1659,11 @@ a {
 
     margin: 10px auto 0;
 
-    font-size: clamp(31px, 4vw, 45px);
+    font-size: clamp(31px, 4vw, 44px);
 
-    line-height: 1.15;
+    line-height: 1.16;
 
-    letter-spacing: -1.2px;
+    letter-spacing: -1.1px;
 
     font-weight: 900;
 }
@@ -1595,35 +1671,37 @@ a {
 .takeaway-inner p {
     max-width: 720px;
 
-    margin: 18px auto 25px;
+    margin: 17px auto 24px;
 
     color: var(--ink-soft);
 
     font-size: 16px;
+    line-height: 1.7;
 }
 
 
 /* =========================================================
    FOOTER
-   ========================================================= */
+========================================================= */
 
 .site-footer {
     background: #242238;
 
     color: white;
 
-    padding: 34px 24px;
+    padding: 32px 24px;
 }
 
 .footer-inner {
     width: min(100%, var(--max-width));
+
     margin: auto;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    gap: 25px;
+    gap: 24px;
 }
 
 .footer-inner strong {
@@ -1642,13 +1720,15 @@ a {
     display: flex;
     flex-wrap: wrap;
 
-    gap: 20px;
+    gap: 19px;
 }
 
 .footer-links a {
     color: #c5c2d4;
 
     font-size: 12px;
+
+    transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
@@ -1657,30 +1737,32 @@ a {
 
 
 /* =========================================================
-   FOCUS
-   ========================================================= */
+   ACCESSIBILITY / FOCUS
+========================================================= */
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
     outline: 3px solid rgba(231, 122, 103, 0.45);
+
     outline-offset: 3px;
 }
 
 
 /* =========================================================
-   RESPONSIVE
-   ========================================================= */
+   RESPONSIVE — TABLET
+========================================================= */
 
 @media (max-width: 1000px) {
 
     .nav-links {
-        gap: 15px;
+        gap: 14px;
     }
 
     .hero-section {
         grid-template-columns: 1fr;
-        gap: 45px;
+
+        gap: 44px;
     }
 
     .hero-content {
@@ -1706,7 +1788,7 @@ input:focus-visible {
     }
 
     .lab-image {
-        min-height: 260px;
+        min-height: 250px;
     }
 
     .share-card {
@@ -1715,32 +1797,34 @@ input:focus-visible {
 }
 
 
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
 @media (max-width: 760px) {
 
     .navbar {
         width: min(100% - 28px, var(--max-width));
     }
 
-    .nav-links {
-        display: none;
-    }
-
+    .nav-links,
     .nav-cta {
         display: none;
     }
 
     .section {
-        padding: 68px 18px;
+        padding: 66px 18px;
     }
 
     .hero-section {
         padding:
-            55px 18px
-            75px;
+            52px 18px
+            72px;
     }
 
     .hero-content h1 {
         font-size: 43px;
+
         letter-spacing: -1.6px;
     }
 
@@ -1767,6 +1851,10 @@ input:focus-visible {
     .check-options,
     .decision-options {
         grid-template-columns: 1fr;
+    }
+
+    .question-area {
+        min-height: 130px;
     }
 
     .question-area h3 {
@@ -1797,12 +1885,21 @@ input:focus-visible {
 
     .footer-inner {
         flex-direction: column;
+
         align-items: flex-start;
     }
 }
 
 
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
+
 @media (max-width: 480px) {
+
+    .navbar {
+        min-height: 68px;
+    }
 
     .trail-grid {
         grid-template-columns: 1fr;
@@ -1810,6 +1907,10 @@ input:focus-visible {
 
     .snapshot-grid {
         grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
     }
 
     .hero-actions {
@@ -1831,14 +1932,31 @@ input:focus-visible {
 
     .audit-bottom {
         align-items: flex-start;
-        gap: 12px;
+
+        gap: 10px;
+    }
+
+    .tool-heading-row {
+        flex-direction: column;
+    }
+
+    .selection-count {
+        align-self: flex-start;
+    }
+
+    .share-card h2 {
+        font-size: 26px;
+    }
+
+    .takeaway-section {
+        padding: 76px 18px;
     }
 }
 
 
 /* =========================================================
    REDUCED MOTION
-   ========================================================= */
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
