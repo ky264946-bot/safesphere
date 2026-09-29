@@ -36,12 +36,22 @@ function getParticipantData() {
     } catch (error) {
 
         return {};
+
     }
 }
 
 
 const participant =
     getParticipantData();
+
+
+/*
+ * Participant ID is the main link between
+ * Welcome registration and database records.
+ */
+
+const participantId =
+    Number(participant.participantId) || null;
 
 
 function getSessionId() {
@@ -51,8 +61,8 @@ function getSessionId() {
 
 
     /*
-     * Use the participant ID whenever
-     * the participant has registered.
+     * Use participant ID whenever the
+     * participant has registered.
      */
 
     if (participantData.participantId) {
@@ -114,34 +124,102 @@ async function saveInteraction(
         getParticipantData();
 
 
+    /*
+     * A registered participant must have
+     * a valid participant ID.
+     */
+
+    const numericParticipantId =
+        Number(participantData.participantId);
+
+
+    if (
+        !Number.isFinite(
+            numericParticipantId
+        ) ||
+        numericParticipantId <= 0
+    ) {
+
+        console.warn(
+            "SafeSphere Resources: participant ID is missing."
+        );
+
+        return false;
+    }
+
+
     const interaction = {
 
         /*
-         * IMPORTANT:
+         * Backend expects participantId,
+         * not participant_id.
+         */
+
+        participantId:
+            numericParticipantId,
+
+
+        /*
          * Backend expects sessionId,
-         * NOT session_id.
+         * not session_id.
          */
 
         sessionId:
             sessionId,
 
+
         name:
             participantData.name || null,
 
+
+        /*
+         * Welcome collects ageGroup,
+         * not exact age.
+         */
+
         age:
-            participantData.age || null,
+            null,
+
 
         module:
             MODULE_NAME,
 
+
         activity:
             activity,
+
 
         action:
             action,
 
+
         result:
-            JSON.stringify(result)
+            JSON.stringify({
+
+                version:
+                    "1.0",
+
+
+                participant: {
+
+                    participantId:
+                        numericParticipantId,
+
+                    ageGroup:
+                        participantData.ageGroup || null,
+
+                    category:
+                        participantData.category || null,
+
+                    institution:
+                        participantData.institution || null
+
+                },
+
+
+                ...result
+
+            })
 
     };
 
@@ -153,7 +231,9 @@ async function saveInteraction(
                 API_URL,
                 {
 
-                    method: "POST",
+                    method:
+                        "POST",
+
 
                     headers: {
 
@@ -161,6 +241,7 @@ async function saveInteraction(
                             "application/json"
 
                     },
+
 
                     body:
                         JSON.stringify(
@@ -171,42 +252,49 @@ async function saveInteraction(
             );
 
 
-        if (!response.ok) {
+        const data =
+            await response
+                .json()
+                .catch(() => ({}));
+
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
 
             console.warn(
                 "SafeSphere Resources interaction was not saved:",
-                response.status
+                data.message ||
+                `HTTP ${response.status}`
             );
 
-            return;
+            return false;
         }
 
 
-        const data =
-            await response.json();
+        console.log(
+            "Resources interaction saved:",
+            data
+        );
 
 
-        if (!data.success) {
+        return true;
 
-            console.warn(
-                "Resources interaction response:",
-                data
-            );
-
-        }
 
     } catch (error) {
 
         /*
-         * Resources must continue working
-         * even if the backend is temporarily
-         * unavailable.
+         * Resources continues working even
+         * if the backend is temporarily unavailable.
          */
 
         console.warn(
             "Resources backend unavailable:",
             error.message
         );
+
+        return false;
     }
 }
 
@@ -577,6 +665,9 @@ let selectedSituation =
 let completedGuide =
     false;
 
+let completedGuideSituation =
+    null;
+
 let currentGuideSteps =
     0;
 
@@ -585,6 +676,18 @@ let planCompleted =
 
 let checklistCompleted =
     0;
+
+
+/*
+ * Prevent duplicate toolkit completion
+ * records after refresh or repeated updates.
+ */
+
+let toolkitCompletionSent =
+    false;
+
+let toolkitCompletionSending =
+    false;
 
 
 /* =========================================
@@ -597,7 +700,7 @@ function loadResourceState() {
 
         return JSON.parse(
             localStorage.getItem(
-                "safesphereResourcesState"
+                STATE_KEY
             )
         ) || {};
 
@@ -618,11 +721,17 @@ function saveResourceState() {
         guideCompleted:
             completedGuide,
 
+        completedGuideSituation:
+            completedGuideSituation,
+
         planCompleted:
             planCompleted,
 
         checklistCompleted:
             checklistCompleted,
+
+        toolkitCompletionSent:
+            toolkitCompletionSent,
 
         updatedAt:
             new Date().toISOString()
@@ -631,7 +740,7 @@ function saveResourceState() {
 
 
     localStorage.setItem(
-        "safesphereResourcesState",
+        STATE_KEY,
         JSON.stringify(state)
     );
 }
@@ -659,11 +768,12 @@ function selectSituation(
     selectedSituation =
         type;
 
-    completedGuide =
-        false;
-
     currentGuideSteps =
         0;
+
+
+    completedGuide =
+        completedGuideSituation === type;
 
 
     document
@@ -820,12 +930,26 @@ function selectSituation(
 
     if (completeButton) {
 
-        completeButton.textContent =
-            "Mark this guide complete";
+        if (completedGuide) {
 
-        completeButton.classList.remove(
-            "done"
-        );
+            completeButton.textContent =
+                "✓ Guide completed";
+
+            completeButton.classList.add(
+                "done"
+            );
+
+        } else {
+
+            completeButton.textContent =
+                "Mark this guide complete";
+
+            completeButton.classList.remove(
+                "done"
+            );
+
+        }
+
     }
 
 
@@ -852,19 +976,6 @@ function selectSituation(
 
         });
     }
-
-
-    saveInteraction(
-        "Resource Match",
-        "situation_selected",
-        {
-            situation:
-                type,
-
-            title:
-                data.title
-        }
-    );
 
 
     saveResourceState();
@@ -935,20 +1046,16 @@ function updateGuideProgress() {
     }
 
 
-    saveInteraction(
-        "Immediate Action Guide",
-        "step_progress",
-        {
-            situation:
-                selectedSituation,
+    /*
+     * Progress is kept locally only.
+     *
+     * Individual step clicks are NOT
+     * sent to the database.
+     */
 
-            completedSteps:
-                completed,
+    saveResourceState();
 
-            totalSteps:
-                steps.length
-        }
-    );
+    updateFinalTracker();
 }
 
 
@@ -985,8 +1092,26 @@ function completeGuide() {
     }
 
 
+    /*
+     * Prevent the same guide completion
+     * from being sent repeatedly.
+     */
+
+    if (
+        completedGuide &&
+        completedGuideSituation ===
+            selectedSituation
+    ) {
+
+        return;
+    }
+
+
     completedGuide =
         true;
+
+    completedGuideSituation =
+        selectedSituation;
 
 
     const button =
@@ -1006,12 +1131,23 @@ function completeGuide() {
     }
 
 
+    /*
+     * Only the meaningful completion
+     * is stored in the database.
+     */
+
     saveInteraction(
-        "Resource Match",
+        "Immediate Action Guide",
         "guide_completed",
         {
             situation:
-                selectedSituation
+                selectedSituation,
+
+            completedSteps:
+                currentGuideSteps,
+
+            totalSteps:
+                steps.length
         }
     );
 
@@ -1121,17 +1257,32 @@ function updatePlan() {
         }
 
 
-        saveInteraction(
-            "Response Plan",
-            "plan_completed",
-            {
-                completed:
-                    planCompleted,
+        /*
+         * Only record completion once for
+         * the current saved state.
+         */
 
-                total:
-                    total
-            }
-        );
+        const state =
+            loadResourceState();
+
+
+        if (
+            !state.planCompleted ||
+            state.planCompleted < total
+        ) {
+
+            saveInteraction(
+                "Response Plan",
+                "plan_completed",
+                {
+                    completed:
+                        planCompleted,
+
+                    total:
+                        total
+                }
+            );
+        }
     }
 
 
@@ -1250,17 +1401,32 @@ function updateChecklist() {
         }
 
 
-        saveInteraction(
-            "Safety Checklist",
-            "checklist_completed",
-            {
-                completed:
-                    checklistCompleted,
+        /*
+         * Only save checklist completion
+         * the first time it reaches the total.
+         */
 
-                total:
-                    total
-            }
-        );
+        const state =
+            loadResourceState();
+
+
+        if (
+            !state.checklistCompleted ||
+            state.checklistCompleted < total
+        ) {
+
+            saveInteraction(
+                "Safety Checklist",
+                "checklist_completed",
+                {
+                    completed:
+                        checklistCompleted,
+
+                    total:
+                        total
+                }
+            );
+        }
     }
 
 
@@ -1271,20 +1437,25 @@ function updateChecklist() {
 
 
 /* =========================================
-   OFFICIAL RESOURCE TRACKING
+   OFFICIAL RESOURCE
 ========================================= */
+
+/*
+ * Kept for compatibility in case the HTML
+ * calls this function.
+ *
+ * Opening an official resource is normal
+ * browsing and is intentionally NOT saved
+ * as an interaction.
+ */
 
 function trackOfficialResource(
     name
 ) {
 
-    saveInteraction(
-        "Official Resources",
-        "resource_opened",
-        {
-            resource:
-                name
-        }
+    console.log(
+        "Official resource opened:",
+        name
     );
 }
 
@@ -1293,7 +1464,7 @@ function trackOfficialResource(
    FINAL TRACKER
 ========================================= */
 
-function updateFinalTracker() {
+async function updateFinalTracker() {
 
     let completed =
         0;
@@ -1588,34 +1759,53 @@ function updateFinalTracker() {
 
 
     /*
-     * Save final completion only when
-     * all four activities are complete.
+     * Save final completion only once.
      */
 
     if (
-        completed === 4
+        completed === 4 &&
+        !toolkitCompletionSent &&
+        !toolkitCompletionSending
     ) {
 
-        saveInteraction(
-            "Resources",
-            "toolkit_completed",
-            {
-                situation:
-                    selectedSituation,
+        toolkitCompletionSending =
+            true;
 
-                guideCompleted:
-                    completedGuide,
 
-                responsePlan:
-                    planCompleted,
+        const saved =
+            await saveInteraction(
+                "Resources",
+                "toolkit_completed",
+                {
+                    situation:
+                        selectedSituation,
 
-                safetyChecklist:
-                    checklistCompleted,
+                    guideCompleted:
+                        completedGuide,
 
-                completionPercentage:
-                    percentage
-            }
-        );
+                    responsePlan:
+                        planCompleted,
+
+                    safetyChecklist:
+                        checklistCompleted,
+
+                    completionPercentage:
+                        percentage
+                }
+            );
+
+
+        if (saved) {
+
+            toolkitCompletionSent =
+                true;
+
+            saveResourceState();
+        }
+
+
+        toolkitCompletionSending =
+            false;
     }
 }
 
@@ -1683,6 +1873,15 @@ function loadSavedProgress() {
         state.guideCompleted || false;
 
 
+    completedGuideSituation =
+        state.completedGuideSituation ||
+        null;
+
+
+    toolkitCompletionSent =
+        state.toolkitCompletionSent === true;
+
+
     /*
      * The tracker remembers progress.
      *
@@ -1707,20 +1906,6 @@ document.addEventListener(
 
 
         updateFinalTracker();
-
-
-        /*
-         * Record module entry.
-         */
-
-        saveInteraction(
-            "Resources",
-            "page_opened",
-            {
-                page:
-                    "resources_toolkit"
-            }
-        );
 
     }
 );

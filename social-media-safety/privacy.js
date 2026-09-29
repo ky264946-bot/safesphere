@@ -48,14 +48,28 @@ document.addEventListener("DOMContentLoaded", () => {
     let sessionId =
         localStorage.getItem("safesphereSessionId");
 
-    if (!sessionId) {
+    /*
+       Keep the session connected to the current participant.
+       This prevents a new participant from accidentally using
+       the previous participant's session.
+    */
+    const expectedSessionId =
+        participantId !== "guest"
+            ? `participant-${participantId}`
+            : null;
 
+    if (
+        !sessionId ||
+        (
+            expectedSessionId &&
+            sessionId !== expectedSessionId
+        )
+    ) {
         sessionId =
-            participantId !== "guest"
-                ? `participant-${participantId}`
-                : `guest-${Date.now()}-${Math.random()
-                    .toString(36)
-                    .slice(2, 8)}`;
+            expectedSessionId ||
+            `guest-${Date.now()}-${Math.random()
+                .toString(36)
+                .slice(2, 8)}`;
 
         localStorage.setItem(
             "safesphereSessionId",
@@ -72,37 +86,89 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://safesphere-backend-c0tp.onrender.com";
 
 
+    /*
+       Save only meaningful educational interactions.
+
+       IMPORTANT:
+       - participantId is sent separately.
+       - Password values are NEVER stored.
+       - Module opening is NOT tracked.
+       - Individual audit answers are NOT tracked.
+       - Completion-level results are tracked where appropriate.
+    */
+
     async function saveInteraction(data) {
 
         try {
 
+            const numericParticipantId =
+                Number(participantId);
+
+            if (
+                !Number.isInteger(numericParticipantId) ||
+                numericParticipantId <= 0
+            ) {
+                console.warn(
+                    "SafeSphere interaction not saved: invalid participant ID."
+                );
+
+                return;
+            }
+
             const payload = {
+                participantId:
+                    numericParticipantId,
+
                 sessionId,
-                name: participantName,
-                age: null,
-                module: "Social Media Safety",
-                activity: data.activity || "",
-                action: data.action || "",
-                result: JSON.stringify({
-                    ...data.result,
-                    ageGroup,
-                    category,
-                    institution
-                })
+
+                name:
+                    participantName || null,
+
+                age:
+                    null,
+
+                module:
+                    "Social Media Safety",
+
+                activity:
+                    data.activity || "",
+
+                action:
+                    data.action || "",
+
+                result:
+                    JSON.stringify({
+                        ...(data.result || {}),
+                        ageGroup,
+                        category,
+                        institution
+                    })
             };
 
-            await fetch(
-                `${API_BASE_URL}/api/interactions`,
-                {
-                    method: "POST",
+            const response =
+                await fetch(
+                    `${API_BASE_URL}/api/interactions`,
+                    {
+                        method: "POST",
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
 
-                    body: JSON.stringify(payload)
-                }
-            );
+                        body:
+                            JSON.stringify(payload)
+                    }
+                );
+
+            if (!response.ok) {
+
+                console.warn(
+                    "SafeSphere interaction could not be saved:",
+                    response.status
+                );
+
+            }
 
         } catch (error) {
 
@@ -129,9 +195,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     img.parentElement;
 
                 if (parent) {
+
                     parent.classList.add(
                         "image-fallback"
                     );
+
                 }
 
             });
@@ -225,6 +293,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let passwordStrength = 0;
 
+    let postPrivacyCompletionSaved = false;
+
+    let securityAuditCompletionSaved = false;
+
 
     /* =====================================================
        PASSWORD CHECKER
@@ -259,15 +331,22 @@ document.addEventListener("DOMContentLoaded", () => {
     function evaluatePassword(password) {
 
         const rules = {
-            length: password.length >= 12,
 
-            upper: /[A-Z]/.test(password),
+            length:
+                password.length >= 12,
 
-            lower: /[a-z]/.test(password),
+            upper:
+                /[A-Z]/.test(password),
 
-            number: /[0-9]/.test(password),
+            lower:
+                /[a-z]/.test(password),
 
-            special: /[^A-Za-z0-9]/.test(password)
+            number:
+                /[0-9]/.test(password),
+
+            special:
+                /[^A-Za-z0-9]/.test(password)
+
         };
 
 
@@ -281,7 +360,9 @@ document.addEventListener("DOMContentLoaded", () => {
             /(.)\1\1\1/.test(password) ||
             /1234|abcd|qwerty/i.test(password)
         ) {
+
             score -= 1;
+
         }
 
 
@@ -296,6 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
             rules,
             score
         };
+
     }
 
 
@@ -305,27 +387,39 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+
         const password =
             passwordInput.value;
+
 
         if (!password) {
 
             passwordStrength = 0;
 
+
             if (passwordStrengthText) {
+
                 passwordStrengthText.textContent =
                     "Not checked";
+
             }
+
 
             if (passwordStrengthBar) {
+
                 passwordStrengthBar.style.width =
                     "0%";
+
             }
 
+
             if (passwordStrengthMessage) {
+
                 passwordStrengthMessage.textContent =
                     "Add a password to check its basic security characteristics.";
+
             }
+
 
             document
                 .querySelectorAll(
@@ -336,24 +430,32 @@ document.addEventListener("DOMContentLoaded", () => {
                     ruleElement.classList
                         .remove("pass");
 
+
                     const icon =
                         ruleElement
                             .querySelector(
                                 "span:first-child"
                             );
 
+
                     if (icon) {
-                        icon.textContent = "○";
+
+                        icon.textContent =
+                            "○";
+
                     }
 
                 });
 
+
             return;
+
         }
 
 
         const result =
             evaluatePassword(password);
+
 
         passwordStrength =
             result.score;
@@ -371,56 +473,74 @@ document.addEventListener("DOMContentLoaded", () => {
                 const passed =
                     result.rules[rule];
 
+
                 ruleElement.classList.toggle(
                     "pass",
                     passed
                 );
+
 
                 const icon =
                     ruleElement.querySelector(
                         "span:first-child"
                     );
 
+
                 if (icon) {
+
                     icon.textContent =
                         passed ? "✓" : "○";
+
                 }
 
             });
 
 
         const labels = [
+
             "Very weak",
             "Weak",
             "Fair",
             "Good",
             "Strong",
             "Very strong"
+
         ];
 
+
         const messages = [
+
             "Try adding more variety and length.",
             "This password needs several improvements.",
             "You have some useful elements, but it can be stronger.",
             "Good start. A little more complexity can help.",
             "Strong password characteristics detected.",
             "Excellent. This sample meets all the basic checks."
+
         ];
 
 
         if (passwordStrengthText) {
+
             passwordStrengthText.textContent =
                 labels[passwordStrength];
+
         }
+
 
         if (passwordStrengthBar) {
+
             passwordStrengthBar.style.width =
                 `${(passwordStrength / 5) * 100}%`;
+
         }
 
+
         if (passwordStrengthMessage) {
+
             passwordStrengthMessage.textContent =
                 messages[passwordStrength];
+
         }
 
     }
@@ -434,6 +554,10 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        /*
+           Save only the password characteristics.
+           The actual password is NEVER sent.
+        */
         passwordInput.addEventListener(
             "blur",
             () => {
@@ -445,25 +569,38 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
+
                 const result =
                     evaluatePassword(password);
 
+
                 saveInteraction({
-                    activity: "Password Checker",
-                    action: "checked",
+
+                    activity:
+                        "Password Checker",
+
+                    action:
+                        "checked",
+
                     result: {
-                        strength: result.score,
+
+                        strength:
+                            result.score,
+
                         checksPassed:
                             Object.values(
                                 result.rules
                             ).filter(Boolean).length,
+
                         lengthCategory:
                             password.length >= 12
                                 ? "12+"
                                 : password.length >= 8
                                     ? "8-11"
                                     : "under-8"
+
                     }
+
                 });
 
             }
@@ -472,7 +609,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    if (togglePassword && passwordInput) {
+    if (
+        togglePassword &&
+        passwordInput
+    ) {
 
         togglePassword.addEventListener(
             "click",
@@ -481,11 +621,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 const showing =
                     passwordInput.type === "text";
 
+
                 passwordInput.type =
-                    showing ? "password" : "text";
+                    showing
+                        ? "password"
+                        : "text";
+
 
                 togglePassword.textContent =
-                    showing ? "Show" : "Hide";
+                    showing
+                        ? "Show"
+                        : "Hide";
+
 
                 togglePassword.setAttribute(
                     "aria-pressed",
@@ -536,6 +683,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     Math.random() * (i + 1)
                 );
 
+
             [
                 array[i],
                 array[j]
@@ -546,7 +694,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+
         return array;
+
     }
 
 
@@ -573,38 +723,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         const characters = [
+
             upper[
                 Math.floor(
-                    Math.random() * upper.length
+                    Math.random() *
+                    upper.length
                 )
             ],
 
             lower[
                 Math.floor(
-                    Math.random() * lower.length
+                    Math.random() *
+                    lower.length
                 )
             ],
 
             numbers[
                 Math.floor(
-                    Math.random() * numbers.length
+                    Math.random() *
+                    numbers.length
                 )
             ],
 
             special[
                 Math.floor(
-                    Math.random() * special.length
+                    Math.random() *
+                    special.length
                 )
             ]
+
         ];
 
 
-        while (characters.length < 16) {
+        while (
+            characters.length < 16
+        ) {
 
             characters.push(
                 all[
                     Math.floor(
-                        Math.random() * all.length
+                        Math.random() *
+                        all.length
                     )
                 ]
             );
@@ -615,6 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return shuffleArray(
             characters
         ).join("");
+
     }
 
 
@@ -627,23 +787,41 @@ document.addEventListener("DOMContentLoaded", () => {
                 const password =
                     createPassword();
 
+
                 if (generatedPassword) {
+
                     generatedPassword.textContent =
                         password;
+
                 }
+
 
                 if (generatorStatus) {
+
                     generatorStatus.textContent =
                         "Generated locally in your browser.";
+
                 }
 
+
                 saveInteraction({
-                    activity: "Password Generator",
-                    action: "generated",
+
+                    activity:
+                        "Password Generator",
+
+                    action:
+                        "generated",
+
                     result: {
-                        length: 16,
-                        generated_locally: true
+
+                        length:
+                            16,
+
+                        generated_locally:
+                            true
+
                     }
+
                 });
 
             }
@@ -651,6 +829,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+
+    /*
+       Copying a password is NOT recorded.
+       The generated password itself is sensitive
+       and is never sent to the backend.
+    */
 
     if (copyPasswordButton) {
 
@@ -663,17 +847,21 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? generatedPassword.textContent.trim()
                         : "";
 
+
                 if (
                     !password ||
                     password === "Click generate"
                 ) {
 
                     if (generatorStatus) {
+
                         generatorStatus.textContent =
                             "Generate a password first.";
+
                     }
 
                     return;
+
                 }
 
 
@@ -695,24 +883,31 @@ document.addEventListener("DOMContentLoaded", () => {
                                 "textarea"
                             );
 
+
                         temporary.value =
                             password;
+
 
                         temporary.style.position =
                             "fixed";
 
+
                         temporary.style.opacity =
                             "0";
+
 
                         document.body.appendChild(
                             temporary
                         );
 
+
                         temporary.select();
+
 
                         document.execCommand(
                             "copy"
                         );
+
 
                         temporary.remove();
 
@@ -720,8 +915,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     if (generatorStatus) {
+
                         generatorStatus.textContent =
                             "Password copied.";
+
                     }
 
                 } catch (error) {
@@ -731,9 +928,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         error
                     );
 
+
                     if (generatorStatus) {
+
                         generatorStatus.textContent =
                             "Copy was blocked. You can select the password manually.";
+
                     }
 
                 }
@@ -799,6 +999,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ) * 100
                     : 0;
 
+
             privacyScoreBar.style.width =
                 `${percentage}%`;
 
@@ -848,8 +1049,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     )?.textContent
                     .trim();
 
+
                 const shouldBePrivate =
                     item.dataset.private === "true";
+
 
                 const alreadyAnswered =
                     privacyAnswered.has(label);
@@ -869,7 +1072,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         "selected-safe"
                     );
 
+
                     return;
+
                 }
 
 
@@ -879,14 +1084,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         "selected-private"
                     );
 
+
                     if (privacyFeedbackTitle) {
+
                         privacyFeedbackTitle.textContent =
                             "Good privacy choice";
+
                     }
 
+
                     if (privacyFeedbackText) {
+
                         privacyFeedbackText.textContent =
                             "This type of information is better kept private or shared only with trusted people.";
+
                     }
 
                 } else {
@@ -895,14 +1106,20 @@ document.addEventListener("DOMContentLoaded", () => {
                         "selected-safe"
                     );
 
+
                     if (privacyFeedbackTitle) {
+
                         privacyFeedbackTitle.textContent =
                             "Lower-risk information";
+
                     }
 
+
                     if (privacyFeedbackText) {
+
                         privacyFeedbackText.textContent =
                             "This is generally less sensitive, although context and how much you share still matter.";
+
                     }
 
                 }
@@ -916,18 +1133,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     updatePrivacyScore();
 
+
                     saveInteraction({
-                        activity: "Privacy Check",
-                        action: "selected",
+
+                        activity:
+                            "Privacy Check",
+
+                        action:
+                            "selected",
+
                         result: {
-                            item: label,
+
+                            item:
+                                label,
+
                             category:
                                 item.dataset.category,
+
                             should_be_private:
                                 shouldBePrivate,
+
                             completed_items:
                                 privacyCorrect
+
                         }
+
                     });
 
                 }
@@ -970,8 +1200,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         if (revealCount) {
+
             revealCount.textContent =
                 count;
+
         }
 
 
@@ -1006,6 +1238,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+
+        /*
+           Save only when the complete activity
+           has been discovered.
+        */
+        if (
+            count === 4 &&
+            !postPrivacyCompletionSaved
+        ) {
+
+            postPrivacyCompletionSaved =
+                true;
+
+            saveInteraction({
+
+                activity:
+                    "Post Privacy Check",
+
+                action:
+                    "completed",
+
+                result: {
+
+                    detailsFound:
+                        count,
+
+                    totalDetails:
+                        4
+
+                }
+
+            });
+
+        }
+
     }
 
 
@@ -1017,6 +1284,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const detail =
                     button.dataset.reveal;
+
 
                 const wasActive =
                     discoveredDetails.has(
@@ -1030,6 +1298,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         detail
                     );
 
+
                     button.classList.remove(
                         "active"
                     );
@@ -1040,6 +1309,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         detail
                     );
 
+
                     button.classList.add(
                         "active"
                     );
@@ -1048,19 +1318,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                 updateRevealResult();
-
-
-                saveInteraction({
-                    activity: "Post Privacy Check",
-                    action: wasActive
-                        ? "removed_detail"
-                        : "found_detail",
-                    result: {
-                        detail,
-                        completed:
-                            discoveredDetails.size
-                    }
-                });
 
             }
         );
@@ -1110,20 +1367,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Someone you do not know sends you a follow request.",
 
             options: [
+
                 {
-                    text: "Check the profile before deciding",
-                    value: "check"
+                    text:
+                        "Check the profile before deciding",
+
+                    value:
+                        "check"
                 },
 
                 {
-                    text: "Ignore the request",
-                    value: "ignore"
+                    text:
+                        "Ignore the request",
+
+                    value:
+                        "ignore"
                 },
 
                 {
-                    text: "Accept immediately",
-                    value: "accept"
+                    text:
+                        "Accept immediately",
+
+                    value:
+                        "accept"
                 }
+
             ],
 
             correct: [
@@ -1132,6 +1400,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
 
             feedback: {
+
                 check:
                     "Checking who is behind a request before accepting can help you avoid unwanted connections.",
 
@@ -1140,7 +1409,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 accept:
                     "Accepting an unknown request immediately can expose more of your profile to someone you do not know."
+
             }
+
         },
 
 
@@ -1149,20 +1420,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Someone tags you in a public post showing your school or workplace.",
 
             options: [
+
                 {
-                    text: "Review the tag before it appears on your profile",
-                    value: "review"
+                    text:
+                        "Review the tag before it appears on your profile",
+
+                    value:
+                        "review"
                 },
 
                 {
-                    text: "Leave it without checking",
-                    value: "leave"
+                    text:
+                        "Leave it without checking",
+
+                    value:
+                        "leave"
                 },
 
                 {
-                    text: "Share it again",
-                    value: "share"
+                    text:
+                        "Share it again",
+
+                    value:
+                        "share"
                 }
+
             ],
 
             correct: [
@@ -1170,6 +1452,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
 
             feedback: {
+
                 review:
                     "Reviewing tags gives you more control over what becomes associated with your profile.",
 
@@ -1178,7 +1461,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 share:
                     "Sharing the post yourself increases its visibility rather than reducing the exposure."
+
             }
+
         },
 
 
@@ -1187,20 +1472,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 "An app asks for your location even though the feature does not need it.",
 
             options: [
+
                 {
-                    text: "Review the permission before allowing it",
-                    value: "review"
+                    text:
+                        "Review the permission before allowing it",
+
+                    value:
+                        "review"
                 },
 
                 {
-                    text: "Allow it automatically",
-                    value: "allow"
+                    text:
+                        "Allow it automatically",
+
+                    value:
+                        "allow"
                 },
 
                 {
-                    text: "Give the app every permission",
-                    value: "all"
+                    text:
+                        "Give the app every permission",
+
+                    value:
+                        "all"
                 }
+
             ],
 
             correct: [
@@ -1208,6 +1504,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
 
             feedback: {
+
                 review:
                     "Checking permissions before allowing access helps you decide whether the app actually needs the information.",
 
@@ -1216,7 +1513,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 all:
                     "Apps generally should not receive permissions they do not need."
+
             }
+
         },
 
 
@@ -1225,20 +1524,31 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A photo you want to post contains another person's private information.",
 
             options: [
+
                 {
-                    text: "Check the photo and remove the private information first",
-                    value: "check"
+                    text:
+                        "Check the photo and remove the private information first",
+
+                    value:
+                        "check"
                 },
 
                 {
-                    text: "Post it because it is only a small detail",
-                    value: "post"
+                    text:
+                        "Post it because it is only a small detail",
+
+                    value:
+                        "post"
                 },
 
                 {
-                    text: "Tag the person so they can see it",
-                    value: "tag"
+                    text:
+                        "Tag the person so they can see it",
+
+                    value:
+                        "tag"
                 }
+
             ],
 
             correct: [
@@ -1246,6 +1556,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
 
             feedback: {
+
                 check:
                     "Checking the photo before posting helps protect someone else's privacy too.",
 
@@ -1254,7 +1565,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 tag:
                     "Tagging the person does not make sharing their private information automatically appropriate."
+
             }
+
         }
 
     ];
@@ -1270,18 +1583,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         if (decisionQuestion) {
+
             decisionQuestion.textContent =
                 decision.question;
+
         }
 
 
         if (decisionNumber) {
+
             decisionNumber.textContent =
                 `Decision ${
                     currentDecision + 1
                 } of ${
                     decisions.length
                 }`;
+
         }
 
 
@@ -1302,6 +1619,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             decisionOptions.innerHTML = "";
 
+
             decision.options.forEach(
                 (option) => {
 
@@ -1310,13 +1628,18 @@ document.addEventListener("DOMContentLoaded", () => {
                             "button"
                         );
 
-                    button.type = "button";
+
+                    button.type =
+                        "button";
+
 
                     button.textContent =
                         option.text;
 
+
                     button.dataset.value =
                         option.value;
+
 
                     decisionOptions.appendChild(
                         button
@@ -1363,6 +1686,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const selected =
                         button.dataset.value;
 
+
                     const correct =
                         decision.correct
                             .includes(selected);
@@ -1373,6 +1697,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             optionButton.disabled =
                                 true;
+
 
                             if (
                                 decision.correct
@@ -1393,9 +1718,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     if (!correct) {
+
                         button.classList.add(
                             "incorrect"
                         );
+
                     }
 
 
@@ -1418,16 +1745,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     saveInteraction({
+
                         activity:
                             "Privacy Decision",
+
                         action:
                             "answered",
+
                         result: {
+
                             scenario:
                                 currentDecision + 1,
+
                             selected,
+
                             correct
+
                         }
+
                     });
 
 
@@ -1468,6 +1803,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     nextDecision.classList
                         .remove("show");
+
 
                     if (decisionFeedback) {
 
@@ -1518,6 +1854,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateExposure() {
 
         let totalRisk = 0;
+
 
         settingToggles.forEach(
             (toggle) => {
@@ -1630,18 +1967,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     saveInteraction({
+
                         activity:
                             "Privacy Settings",
+
                         action:
                             "changed",
+
                         result: {
+
                             setting:
                                 toggle.dataset.setting,
+
                             enabled:
                                 nowActive,
+
                             exposureScore:
                                 score
+
                         }
+
                     });
 
                 }
@@ -1690,20 +2035,27 @@ document.addEventListener("DOMContentLoaded", () => {
                             "active"
                         );
 
+
                         securityTipOpened.add(
                             index
                         );
 
 
                         saveInteraction({
+
                             activity:
                                 "Account Security Tips",
+
                             action:
                                 "opened",
+
                             result: {
+
                                 tip:
                                     index + 1
+
                             }
+
                         });
 
                     }
@@ -1883,8 +2235,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         if (auditQuestion) {
+
             auditQuestion.textContent =
                 question.question;
+
         }
 
 
@@ -1966,6 +2320,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const answer =
                         button.dataset.answer;
 
+
                     const question =
                         auditQuestions[
                             currentAuditQuestion
@@ -2011,17 +2366,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     updateAuditProgress();
 
 
-                    saveInteraction({
-                        activity:
-                            "Security Audit",
-                        action:
-                            "answered",
-                        result: {
-                            question:
-                                currentAuditQuestion + 1,
-                            answer
-                        }
-                    });
+                    /*
+                       Individual audit answers are
+                       intentionally NOT saved.
+
+                       Only the final audit result
+                       is saved when all questions
+                       are completed.
+                    */
 
 
                     if (
@@ -2030,8 +2382,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     ) {
 
                         if (auditNext) {
+
                             auditNext.classList
                                 .add("show");
+
                         }
 
                     } else {
@@ -2076,11 +2430,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let yesCount = 0;
 
+
         auditCompleted.forEach(
             (answer) => {
 
                 if (answer === "yes") {
+
                     yesCount++;
+
                 }
 
             }
@@ -2134,17 +2491,32 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        saveInteraction({
-            activity:
-                "Security Audit",
-            action:
-                "completed",
-            result: {
-                yesCount,
-                total:
-                    auditQuestions.length
-            }
-        });
+        if (!securityAuditCompletionSaved) {
+
+            securityAuditCompletionSaved =
+                true;
+
+
+            saveInteraction({
+
+                activity:
+                    "Security Audit",
+
+                action:
+                    "completed",
+
+                result: {
+
+                    yesCount,
+
+                    total:
+                        auditQuestions.length
+
+                }
+
+            });
+
+        }
 
 
         updateAllSnapshots();
@@ -2229,13 +2601,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
                     saveInteraction({
+
                         activity:
                             "Final Safety Challenge",
+
                         action:
                             "answered",
+
                         result: {
+
                             choice
+
                         }
+
                     });
 
                 }
@@ -2314,6 +2692,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let totalRisk = 0;
 
+
             settingToggles.forEach(
                 (toggle) => {
 
@@ -2350,18 +2729,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================================
        MODULE OPENED
+       NOT SAVED
     ====================================================== */
 
-    saveInteraction({
-        activity:
-            "Social Media Safety Module",
-        action:
-            "opened",
-        result: {
-            module:
-                "Social Media Safety"
-        }
-    });
+    /*
+       The module opening itself is intentionally
+       not recorded. Only meaningful activities
+       are sent to the database.
+    */
 
 
     /* =====================================================

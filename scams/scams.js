@@ -14,9 +14,11 @@
 const API_URL =
     "https://safesphere-backend-c0tp.onrender.com/api/interactions";
 
-const MODULE_NAME = "Online Scams";
+const MODULE_NAME =
+    "Online Scams";
 
-const STATE_KEY = "safesphereScamsState";
+const STATE_KEY =
+    "safesphereScamsState";
 
 
 /* =========================================================
@@ -85,73 +87,92 @@ function getSessionId() {
 
 const defaultState = {
 
-    startedAt: Date.now(),
+    startedAt:
+        Date.now(),
 
     investigation: {
 
         selectedFlags: [],
 
-        completed: false
+        completed:
+            false
 
     },
 
     decision: {
 
-        answered: false,
+        answered:
+            false,
 
-        choice: null,
+        choice:
+            null,
 
-        correct: false
+        correct:
+            false
 
     },
 
     job: {
 
-        investigated: false
+        investigated:
+            false
 
     },
 
     checklist: {
 
-        sender: false,
+        sender:
+            false,
 
-        urgency: false,
+        urgency:
+            false,
 
-        link: false,
+        link:
+            false,
 
-        money: false,
+        money:
+            false,
 
-        verify: false
+        verify:
+            false
 
     },
 
     scenarios: {
 
-        friend: false,
+        friend:
+            false,
 
-        delivery: false,
+        delivery:
+            false,
 
-        otp: false
+        otp:
+            false
 
     },
 
     experience: {
 
-        shared: false
+        shared:
+            false
 
     },
 
     finalChallenge: {
 
-        answered: false,
+        answered:
+            false,
 
-        choice: null,
+        choice:
+            null,
 
-        correct: false
+        correct:
+            false
 
     },
 
-    completionSent: false
+    completionSent:
+        false
 
 };
 
@@ -174,6 +195,7 @@ function getState() {
         if (!saved) {
 
             return {
+
                 ...defaultState,
 
                 investigation: {
@@ -365,30 +387,72 @@ async function saveInteraction(
     const participant =
         getParticipantData();
 
+
+    /*
+     * The backend requires participantId
+     * as a top-level field.
+     */
+
+    const numericParticipantId =
+        Number(participant.participantId);
+
+
+    if (
+        !Number.isFinite(
+            numericParticipantId
+        ) ||
+        numericParticipantId <= 0
+    ) {
+
+        console.warn(
+            "SafeSphere Online Scams: participant ID is missing."
+        );
+
+        return false;
+
+    }
+
+
     const body = {
 
         /*
          * IMPORTANT:
+         * Backend expects participantId.
+         */
+
+        participantId:
+            numericParticipantId,
+
+
+        /*
          * Backend expects sessionId.
          */
 
         sessionId:
             getSessionId(),
 
+
         name:
             participant.name || null,
 
+
         age:
-            participant.age || null,
+            participant.age
+                ? Number(participant.age)
+                : null,
+
 
         module:
             MODULE_NAME,
 
+
         activity:
             activity,
 
+
         action:
             action,
+
 
         result:
             JSON.stringify({
@@ -396,10 +460,11 @@ async function saveInteraction(
                 version:
                     "3.0",
 
+
                 participant: {
 
                     participantId:
-                        participant.participantId || null,
+                        numericParticipantId,
 
                     ageGroup:
                         participant.ageGroup || null,
@@ -412,11 +477,13 @@ async function saveInteraction(
 
                 },
 
+
                 ...payload
 
             })
 
     };
+
 
     try {
 
@@ -444,6 +511,7 @@ async function saveInteraction(
 
             );
 
+
         if (!response.ok) {
 
             console.warn(
@@ -451,17 +519,35 @@ async function saveInteraction(
                 response.status
             );
 
-            return;
+            return false;
 
         }
 
+
         const data =
             await response.json();
+
+
+        if (!data.success) {
+
+            console.warn(
+                "Scam interaction response:",
+                data
+            );
+
+            return false;
+
+        }
+
 
         console.log(
             "✅ Scam interaction saved:",
             data
         );
+
+
+        return true;
+
 
     } catch (error) {
 
@@ -469,6 +555,8 @@ async function saveInteraction(
             "⚠️ Scam interaction tracking unavailable:",
             error.message
         );
+
+        return false;
 
     }
 
@@ -494,6 +582,7 @@ const flagDetails = {
 
     },
 
+
     urgency: {
 
         title:
@@ -507,6 +596,7 @@ const flagDetails = {
 
     },
 
+
     link: {
 
         title:
@@ -519,6 +609,7 @@ const flagDetails = {
             "Do not use the message link. Open the official service yourself."
 
     },
+
 
     information: {
 
@@ -578,6 +669,7 @@ function updateInvestigation() {
             "investigation-action"
         );
 
+
     if (
         !countElement ||
         !messageElement ||
@@ -589,8 +681,10 @@ function updateInvestigation() {
 
     }
 
+
     countElement.textContent =
         count;
+
 
     if (count === 0) {
 
@@ -605,10 +699,12 @@ function updateInvestigation() {
 
     }
 
+
     else if (count === 1) {
 
         const detail =
             flagDetails[selected[0]];
+
 
         if (detail) {
 
@@ -625,6 +721,7 @@ function updateInvestigation() {
 
     }
 
+
     else if (count < 4) {
 
         const latest =
@@ -632,8 +729,10 @@ function updateInvestigation() {
                 selected[selected.length - 1]
             ];
 
+
         messageElement.textContent =
             `${count} warning signs identified.`;
+
 
         if (latest) {
 
@@ -642,10 +741,12 @@ function updateInvestigation() {
 
         }
 
+
         actionElement.textContent =
             "Keep checking the message. Multiple pressure tactics appearing together deserve extra caution.";
 
     }
+
 
     else {
 
@@ -658,12 +759,19 @@ function updateInvestigation() {
         actionElement.textContent =
             "Do not use the message link. Verify the offer independently through a trusted official route.";
 
+
+        /*
+         * Save investigation only once,
+         * when all warning signs are identified.
+         */
+
         if (
             !state.investigation.completed
         ) {
 
             state.investigation.completed =
                 true;
+
 
             saveInteraction(
 
@@ -690,6 +798,7 @@ function updateInvestigation() {
 
     }
 
+
     saveState();
 
     updateTracker();
@@ -702,14 +811,18 @@ function updateInvestigation() {
    ========================================================= */
 
 flagButtons.forEach(
+
     button => {
 
         button.addEventListener(
+
             "click",
+
             () => {
 
                 const flag =
                     button.dataset.flag;
+
 
                 if (!flag) {
 
@@ -717,8 +830,10 @@ flagButtons.forEach(
 
                 }
 
+
                 const selected =
                     state.investigation.selectedFlags;
+
 
                 if (
                     selected.includes(flag)
@@ -726,21 +841,30 @@ flagButtons.forEach(
 
                     state.investigation.selectedFlags =
                         selected.filter(
+
                             item =>
                                 item !== flag
+
                         );
+
 
                     button.classList.remove(
                         "selected"
                     );
 
-                } else {
+                }
+
+                else {
 
                     state.investigation.selectedFlags =
                         [
+
                             ...selected,
+
                             flag
+
                         ];
+
 
                     button.classList.add(
                         "selected"
@@ -748,34 +872,23 @@ flagButtons.forEach(
 
                 }
 
-                saveInteraction(
 
-                    "scam-investigation",
-
-                    "warning_sign_selected",
-
-                    {
-
-                        warning_sign:
-                            flag,
-
-                        selected_warning_signs:
-                            [
-                                ...state
-                                    .investigation
-                                    .selectedFlags
-                            ]
-
-                    }
-
-                );
+                /*
+                 * No backend record is created
+                 * for every individual click.
+                 *
+                 * The completed investigation is
+                 * saved by updateInvestigation().
+                 */
 
                 updateInvestigation();
 
             }
+
         );
 
     }
+
 );
 
 
@@ -784,12 +897,14 @@ flagButtons.forEach(
    ========================================================= */
 
 state.investigation.selectedFlags.forEach(
+
     flag => {
 
         const button =
             document.querySelector(
                 `[data-flag="${flag}"]`
             );
+
 
         if (button) {
 
@@ -800,6 +915,7 @@ state.investigation.selectedFlags.forEach(
         }
 
     }
+
 );
 
 
@@ -816,14 +932,18 @@ const decisionFeedback =
 document.querySelectorAll(
     "[data-decision]"
 ).forEach(
+
     button => {
 
         button.addEventListener(
+
             "click",
+
             () => {
 
                 const choice =
                     button.dataset.decision;
+
 
                 if (!choice) {
 
@@ -831,20 +951,35 @@ document.querySelectorAll(
 
                 }
 
+
+                /*
+                 * Prevent duplicate database
+                 * records when the participant
+                 * clicks the same decision again.
+                 */
+
+                const firstAnswer =
+                    !state.decision.answered;
+
+
                 state.decision.answered =
                     true;
+
 
                 state.decision.choice =
                     choice;
 
+
                 state.decision.correct =
                     choice === "app";
+
 
                 document
                     .querySelectorAll(
                         "[data-decision]"
                     )
                     .forEach(
+
                         item => {
 
                             item.classList.remove(
@@ -852,11 +987,14 @@ document.querySelectorAll(
                             );
 
                         }
+
                     );
+
 
                 button.classList.add(
                     "selected"
                 );
+
 
                 if (decisionFeedback) {
 
@@ -885,38 +1023,52 @@ document.querySelectorAll(
 
                     }
 
+
                     decisionFeedback.classList.add(
                         "show"
                     );
 
                 }
 
-                saveInteraction(
 
-                    "verify-before-act",
+                /*
+                 * Save only the first completed
+                 * decision.
+                 */
 
-                    "decision",
+                if (firstAnswer) {
 
-                    {
+                    saveInteraction(
 
-                        choice:
-                            choice,
+                        "verify-before-act",
 
-                        correct:
-                            state.decision.correct
+                        "decision",
 
-                    }
+                        {
 
-                );
+                            choice:
+                                choice,
+
+                            correct:
+                                state.decision.correct
+
+                        }
+
+                    );
+
+                }
+
 
                 saveState();
 
                 updateTracker();
 
             }
+
         );
 
     }
+
 );
 
 
@@ -928,6 +1080,7 @@ const jobButton =
     document.getElementById(
         "job-investigate"
     );
+
 
 const jobResult =
     document.getElementById(
@@ -941,11 +1094,24 @@ if (
 ) {
 
     jobButton.addEventListener(
+
         "click",
+
         () => {
+
+            /*
+             * Prevent repeated database
+             * records if the button is clicked
+             * multiple times.
+             */
+
+            const firstInvestigation =
+                !state.job.investigated;
+
 
             state.job.investigated =
                 true;
+
 
             jobResult.innerHTML = `
 
@@ -972,41 +1138,49 @@ if (
 
             `;
 
+
             jobResult.classList.add(
                 "show"
             );
 
-            saveInteraction(
 
-                "job-scam",
+            if (firstInvestigation) {
 
-                "investigated",
+                saveInteraction(
 
-                {
+                    "job-scam",
 
-                    warning_signs: [
+                    "investigated",
 
-                        "unusually attractive offer",
+                    {
 
-                        "upfront registration fee",
+                        warning_signs: [
 
-                        "immediate selection",
+                            "unusually attractive offer",
 
-                        "limited contact method",
+                            "upfront registration fee",
 
-                        "no official company website"
+                            "immediate selection",
 
-                    ]
+                            "limited contact method",
 
-                }
+                            "no official company website"
 
-            );
+                        ]
+
+                    }
+
+                );
+
+            }
+
 
             saveState();
 
             updateTracker();
 
         }
+
     );
 
 }
@@ -1024,13 +1198,17 @@ const checklistInputs =
 
 function updateChecklist() {
 
-    let completed = 0;
+    let completed =
+        0;
+
 
     checklistInputs.forEach(
+
         input => {
 
             const key =
                 input.dataset.check;
+
 
             if (!key) {
 
@@ -1038,8 +1216,10 @@ function updateChecklist() {
 
             }
 
+
             state.checklist[key] =
                 input.checked;
+
 
             if (
                 input.checked
@@ -1050,25 +1230,31 @@ function updateChecklist() {
             }
 
         }
+
     );
+
 
     const total =
         checklistInputs.length || 5;
+
 
     const percentage =
         Math.round(
             (completed / total) * 100
         );
 
+
     const scoreElement =
         document.getElementById(
             "scam-check-score"
         );
 
+
     const message =
         document.getElementById(
             "scam-check-message"
         );
+
 
     if (scoreElement) {
 
@@ -1076,6 +1262,7 @@ function updateChecklist() {
             `${percentage}%`;
 
     }
+
 
     if (message) {
 
@@ -1109,28 +1296,53 @@ function updateChecklist() {
 
     }
 
-    saveInteraction(
 
-        "five-second-check",
+    /*
+     * Save only when all checklist checks
+     * have been completed.
+     */
 
-        "updated",
+    if (
+        completed === total &&
+        !state.checklist.completed
+    ) {
 
-        {
+        /*
+         * The existing checklist state is
+         * preserved. A completion marker is
+         * kept separately so that the same
+         * completion is not sent repeatedly.
+         */
 
-            checks:
-                {
-                    ...state.checklist
-                },
+        state.checklist.completed =
+            true;
 
-            completed_checks:
-                completed,
 
-            completion_percent:
-                percentage
+        saveInteraction(
 
-        }
+            "five-second-check",
 
-    );
+            "completed",
+
+            {
+
+                checks:
+                    {
+                        ...state.checklist
+                    },
+
+                completed_checks:
+                    completed,
+
+                completion_percent:
+                    percentage
+
+            }
+
+        );
+
+    }
+
 
     saveState();
 
@@ -1144,14 +1356,19 @@ function updateChecklist() {
    ========================================================= */
 
 checklistInputs.forEach(
+
     input => {
 
         input.addEventListener(
+
             "change",
+
             updateChecklist
+
         );
 
     }
+
 );
 
 
@@ -1160,10 +1377,12 @@ checklistInputs.forEach(
    ========================================================= */
 
 checklistInputs.forEach(
+
     input => {
 
         const key =
             input.dataset.check;
+
 
         if (!key) {
 
@@ -1171,12 +1390,14 @@ checklistInputs.forEach(
 
         }
 
+
         input.checked =
             Boolean(
                 state.checklist[key]
             );
 
     }
+
 );
 
 
@@ -1187,14 +1408,18 @@ checklistInputs.forEach(
 document.querySelectorAll(
     "[data-scenario]"
 ).forEach(
+
     button => {
 
         button.addEventListener(
+
             "click",
+
             () => {
 
                 const scenario =
                     button.dataset.scenario;
+
 
                 if (!scenario) {
 
@@ -1202,10 +1427,12 @@ document.querySelectorAll(
 
                 }
 
+
                 const card =
                     button.closest(
                         ".scenario-card"
                     );
+
 
                 if (!card) {
 
@@ -1213,10 +1440,12 @@ document.querySelectorAll(
 
                 }
 
+
                 const answer =
                     card.querySelector(
                         ".scenario-answer"
                     );
+
 
                 if (answer) {
 
@@ -1226,33 +1455,51 @@ document.querySelectorAll(
 
                 }
 
+
+                /*
+                 * Save the scenario only the
+                 * first time it is opened.
+                 */
+
+                const firstOpen =
+                    !state.scenarios[scenario];
+
+
                 state.scenarios[
                     scenario
                 ] = true;
 
-                saveInteraction(
 
-                    "everyday-scenario",
+                if (firstOpen) {
 
-                    "opened",
+                    saveInteraction(
 
-                    {
+                        "everyday-scenario",
 
-                        scenario:
-                            scenario
+                        "opened",
 
-                    }
+                        {
 
-                );
+                            scenario:
+                                scenario
+
+                        }
+
+                    );
+
+                }
+
 
                 saveState();
 
                 updateTracker();
 
             }
+
         );
 
     }
+
 );
 
 
@@ -1269,30 +1516,37 @@ const experienceForm =
 if (experienceForm) {
 
     experienceForm.addEventListener(
+
         "submit",
+
         event => {
 
             event.preventDefault();
+
 
             const typeElement =
                 document.getElementById(
                     "experience-type"
                 );
 
+
             const warningElement =
                 document.getElementById(
                     "experience-warning"
                 );
+
 
             const textElement =
                 document.getElementById(
                     "experience-text"
                 );
 
+
             const feedback =
                 document.getElementById(
                     "experience-feedback"
                 );
+
 
             if (
                 !typeElement ||
@@ -1305,14 +1559,18 @@ if (experienceForm) {
 
             }
 
+
             const type =
                 typeElement.value;
+
 
             const warning =
                 warningElement.value;
 
+
             const text =
                 textElement.value.trim();
+
 
             if (
                 !type ||
@@ -1327,6 +1585,7 @@ if (experienceForm) {
 
             }
 
+
             if (
                 text.length < 15
             ) {
@@ -1338,8 +1597,10 @@ if (experienceForm) {
 
             }
 
+
             const sensitivePattern =
                 /\b(?:otp|one[- ]time password|password|cvv|pin|upi id|account number|card number)\b/i;
+
 
             if (
                 sensitivePattern.test(text)
@@ -1351,6 +1612,25 @@ if (experienceForm) {
                 return;
 
             }
+
+
+            /*
+             * Prevent duplicate experience
+             * submissions during the same
+             * saved participant session.
+             */
+
+            if (
+                state.experience.shared
+            ) {
+
+                feedback.textContent =
+                    "Your experience has already been shared for this SafeSphere session.";
+
+                return;
+
+            }
+
 
             saveInteraction(
 
@@ -1373,19 +1653,25 @@ if (experienceForm) {
 
             );
 
+
             state.experience.shared =
                 true;
 
+
             saveState();
 
+
             experienceForm.reset();
+
 
             feedback.textContent =
                 "Thank you. Your experience has been shared for SafeSphere's educational project.";
 
+
             updateTracker();
 
         }
+
     );
 
 }
@@ -1404,14 +1690,18 @@ const finalFeedback =
 document.querySelectorAll(
     "[data-final]"
 ).forEach(
+
     button => {
 
         button.addEventListener(
+
             "click",
+
             () => {
 
                 const choice =
                     button.dataset.final;
+
 
                 if (!choice) {
 
@@ -1419,20 +1709,34 @@ document.querySelectorAll(
 
                 }
 
+
+                /*
+                 * Save only the first final
+                 * challenge answer.
+                 */
+
+                const firstAnswer =
+                    !state.finalChallenge.answered;
+
+
                 state.finalChallenge.answered =
                     true;
+
 
                 state.finalChallenge.choice =
                     choice;
 
+
                 state.finalChallenge.correct =
                     choice === "verify";
+
 
                 document
                     .querySelectorAll(
                         "[data-final]"
                     )
                     .forEach(
+
                         item => {
 
                             item.classList.remove(
@@ -1440,11 +1744,14 @@ document.querySelectorAll(
                             );
 
                         }
+
                     );
+
 
                 button.classList.add(
                     "selected"
                 );
+
 
                 if (finalFeedback) {
 
@@ -1473,38 +1780,47 @@ document.querySelectorAll(
 
                     }
 
+
                     finalFeedback.classList.add(
                         "show"
                     );
 
                 }
 
-                saveInteraction(
 
-                    "final-challenge",
+                if (firstAnswer) {
 
-                    "answered",
+                    saveInteraction(
 
-                    {
+                        "final-challenge",
 
-                        choice:
-                            choice,
+                        "answered",
 
-                        correct:
-                            state.finalChallenge.correct
+                        {
 
-                    }
+                            choice:
+                                choice,
 
-                );
+                            correct:
+                                state.finalChallenge.correct
+
+                        }
+
+                    );
+
+                }
+
 
                 saveState();
 
                 updateTracker();
 
             }
+
         );
 
     }
+
 );
 
 
@@ -1572,19 +1888,23 @@ function setTrackerItem(
 
     }
 
+
     element.classList.toggle(
         "completed",
         completed
     );
 
+
     const status =
         element.querySelector("b");
+
 
     if (!status) {
 
         return;
 
     }
+
 
     if (completed) {
 
@@ -1619,24 +1939,40 @@ function updateTracker() {
     const investigationDone =
         state.investigation.completed;
 
+
     const decisionDone =
         state.decision.answered;
+
 
     const jobDone =
         state.job.investigated;
 
+
     const checklistDone =
-        Object.values(
+        Object.keys(
             state.checklist
-        ).every(Boolean);
+        )
+        .filter(
+            key =>
+                key !== "completed"
+        )
+        .every(
+            key =>
+                Boolean(
+                    state.checklist[key]
+                )
+        );
+
 
     const scenarioDone =
         Object.values(
             state.scenarios
         ).some(Boolean);
 
+
     const experienceDone =
         state.experience.shared;
+
 
     const challengeDone =
         state.finalChallenge.answered;
@@ -1647,39 +1983,67 @@ function updateTracker() {
        ----------------------------------------------------- */
 
     setTrackerItem(
+
         trackerItems.investigation,
+
         investigationDone
+
     );
 
+
     setTrackerItem(
+
         trackerItems.decision,
+
         decisionDone
+
     );
 
+
     setTrackerItem(
+
         trackerItems.job,
+
         jobDone
+
     );
 
+
     setTrackerItem(
+
         trackerItems.checklist,
+
         checklistDone
+
     );
 
+
     setTrackerItem(
+
         trackerItems.scenarios,
+
         scenarioDone
+
     );
 
+
     setTrackerItem(
+
         trackerItems.experience,
+
         experienceDone,
+
         true
+
     );
 
+
     setTrackerItem(
+
         trackerItems.challenge,
+
         challengeDone
+
     );
 
 
@@ -1703,15 +2067,19 @@ function updateTracker() {
 
     ];
 
+
     const completedCore =
         coreActivities.filter(Boolean).length;
 
+
     const percentage =
         Math.round(
+
             (
                 completedCore /
                 coreActivities.length
             ) * 100
+
         );
 
 
@@ -1724,10 +2092,12 @@ function updateTracker() {
             "tracker-percent"
         );
 
+
     const trackerProgressBar =
         document.getElementById(
             "tracker-progress-bar"
         );
+
 
     if (trackerPercent) {
 
@@ -1735,6 +2105,7 @@ function updateTracker() {
             `${percentage}%`;
 
     }
+
 
     if (trackerProgressBar) {
 
@@ -1753,15 +2124,18 @@ function updateTracker() {
             "tracker-status"
         );
 
+
     const nextTitle =
         document.getElementById(
             "tracker-next-title"
         );
 
+
     const nextText =
         document.getElementById(
             "tracker-next-text"
         );
+
 
     if (
         !status ||
@@ -1787,6 +2161,7 @@ function updateTracker() {
 
     }
 
+
     else if (!investigationDone) {
 
         status.textContent =
@@ -1799,6 +2174,7 @@ function updateTracker() {
             "Go to Investigation 01 and identify the warning signs in the sample message.";
 
     }
+
 
     else if (!decisionDone) {
 
@@ -1813,6 +2189,7 @@ function updateTracker() {
 
     }
 
+
     else if (!jobDone) {
 
         status.textContent =
@@ -1825,6 +2202,7 @@ function updateTracker() {
             "Investigate the internship example and look for the pressure points.";
 
     }
+
 
     else if (!checklistDone) {
 
@@ -1839,6 +2217,7 @@ function updateTracker() {
 
     }
 
+
     else if (!scenarioDone) {
 
         status.textContent =
@@ -1851,6 +2230,7 @@ function updateTracker() {
             "Open one of the three scenarios and compare your response with the safer approach.";
 
     }
+
 
     else if (!challengeDone) {
 
@@ -1871,12 +2251,22 @@ function updateTracker() {
        ----------------------------------------------------- */
 
     if (
+
         percentage === 100 &&
+
         !state.completionSent
+
     ) {
+
+        /*
+         * Set this immediately so repeated
+         * tracker updates cannot create
+         * duplicate completion records.
+         */
 
         state.completionSent =
             true;
+
 
         saveInteraction(
 
@@ -1895,6 +2285,7 @@ function updateTracker() {
             }
 
         );
+
 
         saveState();
 

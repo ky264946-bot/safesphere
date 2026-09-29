@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SafeSphere Admin</title>
+
+    <meta
+        name="description"
+        content="SafeSphere administration dashboard"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =================================================
+         LOGIN SCREEN
+    ================================================== -->
+
+    <section
+        id="loginScreen"
+        class="login-screen"
+    >
+
+        <div class="login-wrapper">
+
+            <div class="login-brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <span>SafeSphere</span>
+
+            </div>
+
+
+            <div class="login-card">
+
+                <div class="login-heading">
+
+                    <p class="eyebrow">
+                        ADMINISTRATION
+                    </p>
+
+                    <h1>
+                        Welcome back
+                    </h1>
+
+                    <p>
+                        Sign in to manage SafeSphere
+                        project data and view activity.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="adminUsername">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="adminUsername"
+                            name="username"
+                            placeholder="Enter admin username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="adminPassword">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                name="password"
+                                placeholder="Enter admin password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <p
+                        id="loginError"
+                        class="form-error"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="primary-button login-button"
+                    >
+                        Sign In
+                    </button>
+
+                </form>
+
+
+                <div class="login-note">
+
+                    <strong>Admin access</strong>
+
+                    <span>
+                        This area is intended for
+                        authorised SafeSphere project
+                        administrators.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="login-footer">
+                SafeSphere · Social Media Safety &
+                Digital Footprint Awareness
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         ADMIN APPLICATION
+    ================================================== -->
+
+    <div
+        id="adminApp"
+        class="admin-app hidden"
+    >
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <div>
+
+                    <strong>
+                        SafeSphere
+                    </strong>
+
+                    <span>
+                        Admin Panel
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="admin-nav">
+
+                <button
+                    type="button"
+                    class="nav-item active"
+                    data-section="dashboardSection"
+                >
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-section="participantsSection"
+                >
+                    <span class="nav-icon">P</span>
+                    Participants
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-section="quizSection"
+                >
+                    <span class="nav-icon">Q</span>
+                    Quiz Results
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-section="interactionsSection"
+                >
+                    <span class="nav-icon">I</span>
+                    Interactions
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-section="analyticsSection"
+                >
+                    <span class="nav-icon">A</span>
+                    Analytics
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Log out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+
+        <main class="main-content">
+
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SAFESPHERE ADMIN
+                    </p>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <span
+                        id="connectionStatus"
+                        class="status-badge checking"
+                    >
+                        Checking connection...
+                    </span>
+
+
+                    <button
+                        type="button"
+                        id="refreshButton"
+                        class="refresh-button"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 DASHBOARD
+            ================================================== -->
+
+            <section
+                id="dashboardSection"
+                class="admin-section active-section"
+            >
+
+                <div class="section-intro">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            OVERVIEW
+                        </p>
+
+                        <h2>
+                            SafeSphere activity
+                        </h2>
+
+                        <p>
+                            A quick view of participant
+                            engagement, interactions and
+                            quiz activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+                    <article class="stat-card participants-stat">
+
+                        <div class="stat-label">
+                            Participants
+                        </div>
+
+                        <div
+                            id="totalParticipants"
+                            class="stat-value"
+                        >
+                            —
+                        </div>
+
+                        <div class="stat-description">
+                            Registered SafeSphere users
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card interactions-stat">
+
+                        <div class="stat-label">
+                            Interactions
+                        </div>
+
+                        <div
+                            id="totalInteractions"
+                            class="stat-value"
+                        >
+                            —
+                        </div>
+
+                        <div class="stat-description">
+                            Recorded learning activities
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card quiz-stat">
+
+                        <div class="stat-label">
+                            Quiz Attempts
+                        </div>
+
+                        <div
+                            id="totalQuizResults"
+                            class="stat-value"
+                        >
+                            —
+                        </div>
+
+                        <div class="stat-description">
+                            Completed quiz results
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- DASHBOARD GRID -->
+
+                <div class="dashboard-grid">
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Activity by module
+                                </h3>
+
+                                <p>
+                                    Recorded interactions
+                                    across SafeSphere modules.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="moduleActivity"
+                            class="module-list"
+                        >
+
+                            <div class="empty-state">
+                                Loading module activity...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Participant categories
+                                </h3>
+
+                                <p>
+                                    Registered participant
+                                    categories.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="categoryActivity"
+                            class="module-list"
+                        >
+
+                            <div class="empty-state">
+                                Loading categories...
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT QUIZ -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Recent quiz results
+                            </h3>
+
+                            <p>
+                                Latest completed quiz attempts.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="text-button"
+                            data-section="quizSection"
+                        >
+                            View all
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Participant
+                                    </th>
+
+                                    <th>
+                                        Score
+                                    </th>
+
+                                    <th>
+                                        Correct
+                                    </th>
+
+                                    <th>
+                                        Time
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentQuizTable">
+
+                                <tr>
+
+                                    <td
+                                        colspan="5"
+                                        class="table-message"
+                                    >
+                                        Loading...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PARTICIPANTS
+            ================================================== -->
+
+            <section
+                id="participantsSection"
+                class="admin-section"
+            >
+
+                <div class="section-intro">
+
+                    <p class="eyebrow">
+                        PARTICIPANTS
+                    </p>
+
+                    <h2>
+                        Registered participants
+                    </h2>
+
+                    <p>
+                        View the non-sensitive participant
+                        information collected by SafeSphere.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Participant list
+                            </h3>
+
+                        </div>
+
+
+                        <span
+                            id="participantCount"
+                            class="count-badge"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        ID
+                                    </th>
+
+                                    <th>
+                                        Name
+                                    </th>
+
+                                    <th>
+                                        Age Group
+                                    </th>
+
+                                    <th>
+                                        Category
+                                    </th>
+
+                                    <th>
+                                        Institution
+                                    </th>
+
+                                    <th>
+                                        Registered
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="participantsTable">
+
+                                <tr>
+
+                                    <td
+                                        colspan="6"
+                                        class="table-message"
+                                    >
+                                        Loading participants...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="participantDetails"
+                    class="participant-details hidden"
+                >
+
+                    <div class="participant-details-header">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                PARTICIPANT ACTIVITY
+                            </p>
+
+                            <h3 id="participantDetailsTitle">
+                                Participant details
+                            </h3>
+
+                            <p id="participantDetailsMeta">
+                                Select a participant to view their activity.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="closeParticipantDetails"
+                            class="secondary-button"
+                        >
+                            ← Back to participants
+                        </button>
+
+                    </div>
+
+
+                    <div class="participant-summary-grid">
+
+                        <div class="participant-summary-card">
+                            <span>Participant ID</span>
+                            <strong id="detailParticipantId">—</strong>
+                        </div>
+
+                        <div class="participant-summary-card">
+                            <span>Interactions</span>
+                            <strong id="detailInteractionCount">0</strong>
+                        </div>
+
+                        <div class="participant-summary-card">
+                            <span>Quiz Attempts</span>
+                            <strong id="detailQuizCount">0</strong>
+                        </div>
+
+                        <div class="participant-summary-card">
+                            <span>Latest Score</span>
+                            <strong id="detailLatestScore">—</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="participant-detail-grid">
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <h3>
+                                        Activity / Interactions
+                                    </h3>
+
+                                    <p>
+                                        Activities recorded for this participant only.
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    id="detailInteractionBadge"
+                                    class="count-badge"
+                                >
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Module</th>
+                                            <th>Activity</th>
+                                            <th>Action</th>
+                                            <th>Date</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="participantInteractionsTable">
+
+                                        <tr>
+
+                                            <td
+                                                colspan="4"
+                                                class="table-message"
+                                            >
+                                                No activity yet.
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="panel">
+
+                            <div class="panel-header">
+
+                                <div>
+
+                                    <h3>
+                                        Quiz Results
+                                    </h3>
+
+                                    <p>
+                                        Completed quiz attempts for this participant.
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    id="detailQuizBadge"
+                                    class="count-badge"
+                                >
+                                    0
+                                </span>
+
+                            </div>
+
+                            <div class="table-wrapper">
+
+                                <table>
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>Score</th>
+                                            <th>Correct</th>
+                                            <th>Time</th>
+                                            <th>Date</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="participantQuizTable">
+
+                                        <tr>
+
+                                            <td
+                                                colspan="4"
+                                                class="table-message"
+                                            >
+                                                No quiz results yet.
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 QUIZ RESULTS
+            ================================================== -->
+
+            <section
+                id="quizSection"
+                class="admin-section"
+            >
+
+                <div class="section-intro">
+
+                    <p class="eyebrow">
+                        QUIZ RESULTS
+                    </p>
+
+                    <h2>
+                        Quiz performance
+                    </h2>
+
+                    <p>
+                        Review completed SafeSphere quiz
+                        attempts and scores.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                All quiz results
+                            </h3>
+
+                        </div>
+
+
+                        <span
+                            id="quizCount"
+                            class="count-badge"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        ID
+                                    </th>
+
+                                    <th>
+                                        Participant
+                                    </th>
+
+                                    <th>
+                                        Score
+                                    </th>
+
+                                    <th>
+                                        Correct
+                                    </th>
+
+                                    <th>
+                                        Questions
+                                    </th>
+
+                                    <th>
+                                        Time
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="quizResultsTable">
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="table-message"
+                                    >
+                                        Loading quiz results...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 INTERACTIONS
+            ================================================== -->
+
+            <section
+                id="interactionsSection"
+                class="admin-section"
+            >
+
+                <div class="section-intro">
+
+                    <p class="eyebrow">
+                        INTERACTIONS
+                    </p>
+
+                    <h2>
+                        Learning activity
+                    </h2>
+
+                    <p>
+                        Review the activities completed by
+                        SafeSphere participants.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h3>
+                                Interaction records
+                            </h3>
+
+                            <p>
+                                Showing the latest records.
+                            </p>
+
+                        </div>
+
+
+                        <span
+                            id="interactionCount"
+                            class="count-badge"
+                        >
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        ID
+                                    </th>
+
+                                    <th>
+                                        Participant
+                                    </th>
+
+                                    <th>
+                                        Module
+                                    </th>
+
+                                    <th>
+                                        Activity
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                    <th>
+                                        Date
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="interactionsTable">
+
+                                <tr>
+
+                                    <td
+                                        colspan="6"
+                                        class="table-message"
+                                    >
+                                        Loading interactions...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ANALYTICS
+            ================================================== -->
+
+            <section
+                id="analyticsSection"
+                class="admin-section"
+            >
+
+                <div class="section-intro">
+
+                    <p class="eyebrow">
+                        ANALYTICS
+                    </p>
+
+                    <h2>
+                        SafeSphere insights
+                    </h2>
+
+                    <p>
+                        A simple summary of participation and
+                        module engagement.
+                    </p>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+
+                        <span>
+                            Participants
+                        </span>
+
+                        <strong id="analyticsParticipants">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <span>
+                            Interactions
+                        </span>
+
+                        <strong id="analyticsInteractions">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analytics-card">
+
+                        <span>
+                            Quiz Attempts
+                        </span>
+
+                        <strong id="analyticsQuiz">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Module engagement
+                                </h3>
+
+                                <p>
+                                    Number of recorded
+                                    interactions per module.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="analyticsModules"
+                            class="analytics-bars"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>
+                                    Participant categories
+                                </h3>
+
+                                <p>
+                                    Distribution of registered
+                                    participants.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="analyticsCategories"
+                            class="analytics-bars"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

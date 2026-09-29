@@ -1,8 +1,8 @@
 /* =========================================================
    SAFE SPHERE
    DIGITAL FOOTPRINT MODULE
-   Version 3.1
-   Backend Integrated Version
+   Version 3.3
+   Backend Integrated + Duplicate Tracking Protected
    ========================================================= */
 
 
@@ -38,7 +38,13 @@ function getParticipantData() {
             return {};
         }
 
-        return JSON.parse(saved);
+        const data =
+            JSON.parse(saved);
+
+        return data &&
+            typeof data === "object"
+            ? data
+            : {};
 
     } catch (error) {
 
@@ -56,30 +62,24 @@ const participant =
 
 
 /* =========================================================
+   PARTICIPANT ID
+   ========================================================= */
+
+const participantId =
+    Number(participant.participantId) || null;
+
+
+/* =========================================================
    STABLE SESSION
-   =========================================================
-
-   All SafeSphere modules should use the same participant
-   session whenever a participant has registered.
-
-   Priority:
-   1. Participant ID
-   2. Existing SafeSphere session
-   3. New guest session
    ========================================================= */
 
 function getSessionId() {
 
-    /*
-     * If participant registration exists,
-     * use participant ID as the stable session.
-     */
-
-    if (participant.participantId) {
+    if (participantId) {
 
         const participantSession =
             "participant-" +
-            participant.participantId;
+            participantId;
 
         localStorage.setItem(
             SESSION_KEY,
@@ -90,23 +90,15 @@ function getSessionId() {
     }
 
 
-    /*
-     * Restore an existing session.
-     */
-
     const existing =
-        localStorage.getItem(SESSION_KEY);
+        localStorage.getItem(
+            SESSION_KEY
+        );
 
     if (existing) {
-
         return existing;
     }
 
-
-    /*
-     * Create guest session if the participant
-     * has not registered.
-     */
 
     const id =
         "guest-" +
@@ -153,7 +145,19 @@ let footprintState = {
 
     started: false,
 
-    completionSent: false
+    completionSent: false,
+
+    /*
+     * Prevent duplicate Self-Audit completion
+     * records after page refresh.
+     */
+    auditCompletionSent: false,
+
+    /*
+     * Prevent identical Action Planner
+     * states from being saved repeatedly.
+     */
+    lastCleanupSignature: null
 };
 
 
@@ -166,7 +170,9 @@ function loadState() {
     try {
 
         const saved =
-            localStorage.getItem(STATE_KEY);
+            localStorage.getItem(
+                STATE_KEY
+            );
 
         if (!saved) {
             return;
@@ -175,6 +181,14 @@ function loadState() {
 
         const parsed =
             JSON.parse(saved);
+
+
+        if (
+            !parsed ||
+            typeof parsed !== "object"
+        ) {
+            return;
+        }
 
 
         footprintState = {
@@ -187,13 +201,31 @@ function loadState() {
                 parsed.auditAnswers || {},
 
             selectedDetails:
-                parsed.selectedDetails || [],
+                Array.isArray(
+                    parsed.selectedDetails
+                )
+                    ? parsed.selectedDetails
+                    : [],
 
             cleanupActions:
-                parsed.cleanupActions || [],
+                Array.isArray(
+                    parsed.cleanupActions
+                )
+                    ? parsed.cleanupActions
+                    : [],
 
             toolsCompleted:
-                parsed.toolsCompleted || []
+                Array.isArray(
+                    parsed.toolsCompleted
+                )
+                    ? parsed.toolsCompleted
+                    : [],
+
+            auditCompletionSent:
+                parsed.auditCompletionSent === true,
+
+            lastCleanupSignature:
+                parsed.lastCleanupSignature || null
         };
 
 
@@ -231,22 +263,7 @@ function saveState() {
 
 
 /* =========================================================
-   DATA COLLECTION
-   =========================================================
-
-   Only educational activity data is sent.
-
-   We DO NOT send:
-
-   - passwords
-   - OTPs
-   - private messages
-   - exact location
-   - financial information
-   - sensitive personal information
-   - actual social-media credentials
-
-   The backend receives activity information only.
+   BACKEND INTERACTION
    ========================================================= */
 
 async function sendInteraction(
@@ -255,31 +272,76 @@ async function sendInteraction(
     result = {}
 ) {
 
+    /*
+     * Registered participant is required.
+     */
+
+    if (
+        !Number.isInteger(participantId) ||
+        participantId <= 0
+    ) {
+
+        console.warn(
+            "⚠️ Digital Footprint: valid participantId is missing."
+        );
+
+        return false;
+    }
+
+
     const interaction = {
 
+        participantId:
+
+            participantId,
+
         sessionId:
+
             sessionId,
 
         name:
+
             participant.name || null,
 
         age:
-            null,
+
+            participant.age
+                ? Number(participant.age)
+                : null,
 
         module:
+
             MODULE_NAME,
 
         activity:
+
             activity,
 
         action:
+
             action,
 
         result:
+
             JSON.stringify({
 
                 version:
-                    "3.1",
+                    "3.3",
+
+                participant: {
+
+                    participantId:
+                        participantId,
+
+                    ageGroup:
+                        participant.ageGroup || null,
+
+                    category:
+                        participant.category || null,
+
+                    institution:
+                        participant.institution || null
+                },
 
                 ...result
             })
@@ -310,12 +372,26 @@ async function sendInteraction(
 
         if (!response.ok) {
 
+            let errorData = null;
+
+            try {
+
+                errorData =
+                    await response.json();
+
+            } catch (error) {
+
+                errorData = null;
+            }
+
+
             console.warn(
-                "SafeSphere interaction was not saved:",
-                response.status
+                "❌ Digital Footprint interaction was not saved:",
+                response.status,
+                errorData
             );
 
-            return;
+            return false;
         }
 
 
@@ -328,28 +404,32 @@ async function sendInteraction(
             console.log(
                 "✅ Digital Footprint interaction saved:",
                 activity,
-                action
+                action,
+                "Participant:",
+                participantId
             );
 
-        } else {
+            return true;
 
-            console.warn(
-                "⚠️ Backend did not confirm interaction:",
-                data
-            );
         }
+
+
+        console.warn(
+            "⚠️ Backend did not confirm interaction:",
+            data
+        );
+
+        return false;
 
 
     } catch (error) {
 
-        /*
-         * The module continues working even if
-         * the backend is temporarily unavailable.
-         */
-
         console.warn(
-            "⚠️ Digital Footprint backend unavailable."
+            "⚠️ Digital Footprint backend unavailable:",
+            error.message
         );
+
+        return false;
     }
 }
 
@@ -417,9 +497,9 @@ function checkModuleCompletion() {
     const allCompleted =
         requiredTools.every(
             tool =>
-                footprintState.toolsCompleted.includes(
-                    tool
-                )
+                footprintState
+                    .toolsCompleted
+                    .includes(tool)
         );
 
 
@@ -428,6 +508,10 @@ function checkModuleCompletion() {
         !footprintState.completionSent
     ) {
 
+        /*
+         * Set immediately so rapid interactions
+         * cannot create multiple completion requests.
+         */
         footprintState.completionSent =
             true;
 
@@ -473,8 +557,7 @@ function checkModuleCompletion() {
 const footprintQuestions = [
 
     {
-        id:
-            "old_posts",
+        id: "old_posts",
 
         question:
             "Do you regularly review old public posts on your social media accounts?",
@@ -491,8 +574,7 @@ const footprintQuestions = [
 
 
     {
-        id:
-            "old_accounts",
+        id: "old_accounts",
 
         question:
             "Do you know which old social media accounts you still have?",
@@ -509,8 +591,7 @@ const footprintQuestions = [
 
 
     {
-        id:
-            "public_information",
+        id: "public_information",
 
         question:
             "Have you checked whether personal information is visible publicly on your profiles?",
@@ -527,8 +608,7 @@ const footprintQuestions = [
 
 
     {
-        id:
-            "username_reuse",
+        id: "username_reuse",
 
         question:
             "Do you know whether you reuse the same username across different platforms?",
@@ -545,8 +625,7 @@ const footprintQuestions = [
 
 
     {
-        id:
-            "tags",
+        id: "tags",
 
         question:
             "Do you regularly check posts and photos where other people have tagged you?",
@@ -563,8 +642,7 @@ const footprintQuestions = [
 
 
     {
-        id:
-            "connected_apps",
+        id: "connected_apps",
 
         question:
             "Do you know which apps and services are still connected to your accounts?",
@@ -586,8 +664,7 @@ const footprintQuestions = [
    AUDIT VARIABLES
    ========================================================= */
 
-let currentCheckQuestion =
-    0;
+let currentCheckQuestion = 0;
 
 
 /* =========================================================
@@ -610,14 +687,6 @@ function startFootprintCheck() {
         saveState();
 
 
-        sendInteraction(
-            "Footprint Self-Audit",
-            "started",
-            {
-                questionCount:
-                    footprintQuestions.length
-            }
-        );
     }
 
 
@@ -788,6 +857,22 @@ function answerFootprintCheck(
     }
 
 
+    /*
+     * Prevent accidental double-clicks.
+     */
+    const optionButtons =
+        document.querySelectorAll(
+            ".check-option"
+        );
+
+
+    optionButtons.forEach(
+        button => {
+            button.disabled = true;
+        }
+    );
+
+
     footprintState.auditAnswers[
         question.id
     ] =
@@ -803,23 +888,19 @@ function answerFootprintCheck(
         );
 
 
-    document
-        .querySelectorAll(
-            ".check-option"
-        )
-        .forEach(
-            button => {
+    optionButtons.forEach(
+        button => {
 
-                button.classList.remove(
-                    "answered"
-                );
+            button.classList.remove(
+                "answered"
+            );
 
-                button.setAttribute(
-                    "aria-pressed",
-                    "false"
-                );
-            }
-        );
+            button.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+        }
+    );
 
 
     if (selectedButton) {
@@ -833,22 +914,6 @@ function answerFootprintCheck(
             "true"
         );
     }
-
-
-    sendInteraction(
-        "Footprint Self-Audit",
-        "question_answered",
-        {
-            questionId:
-                question.id,
-
-            answer:
-                answer,
-
-            questionNumber:
-                currentCheckQuestion + 1
-        }
-    );
 
 
     setTimeout(
@@ -867,7 +932,9 @@ function answerFootprintCheck(
                 );
 
 
-                showFootprintCheckResult();
+                showFootprintCheckResult(
+                    true
+                );
 
             } else {
 
@@ -884,7 +951,9 @@ function answerFootprintCheck(
    AUDIT RESULT
    ========================================================= */
 
-function showFootprintCheckResult() {
+function showFootprintCheckResult(
+    shouldTrack = true
+) {
 
     const answers =
         Object.values(
@@ -949,9 +1018,7 @@ function showFootprintCheckResult() {
 
 
     let title;
-
     let message;
-
     let next;
 
 
@@ -1001,40 +1068,60 @@ function showFootprintCheckResult() {
 
 
     if (resultTitle) {
-
         resultTitle.textContent =
             title;
     }
 
 
     if (resultText) {
-
         resultText.textContent =
             message;
     }
 
 
     if (nextStep) {
-
         nextStep.textContent =
             next;
     }
 
 
-    sendInteraction(
-        "Footprint Self-Audit",
-        "completed",
-        {
-            answeredQuestions:
-                answered,
+    /*
+     * IMPORTANT:
+     * When the page is refreshed, the saved audit result
+     * is displayed again but is NOT sent to the backend.
+     */
+    if (
+        shouldTrack &&
+        !footprintState.auditCompletionSent &&
+        answered === footprintQuestions.length
+    ) {
 
-            areasNeedingReview:
-                needsReview,
+        /*
+         * Mark before sending so a second call caused
+         * by rapid UI activity cannot create another row.
+         */
+        footprintState.auditCompletionSent =
+            true;
 
-            answers:
-                footprintState.auditAnswers
-        }
-    );
+
+        saveState();
+
+
+        sendInteraction(
+            "Footprint Self-Audit",
+            "completed",
+            {
+                answeredQuestions:
+                    answered,
+
+                areasNeedingReview:
+                    needsReview,
+
+                answers:
+                    footprintState.auditAnswers
+            }
+        );
+    }
 
 
     updateSnapshot();
@@ -1058,9 +1145,12 @@ function resetFootprintCheck() {
     footprintState.toolsCompleted =
         footprintState.toolsCompleted.filter(
             tool =>
-                tool !==
-                "self-audit"
+                tool !== "self-audit"
         );
+
+
+    footprintState.auditCompletionSent =
+        false;
 
 
     footprintState.completionSent =
@@ -1367,19 +1457,6 @@ function toggleExposureDetail(
 
 
     saveState();
-
-
-    sendInteraction(
-        "Public Profile Exposure Lab",
-        "detail_changed",
-        {
-            detail:
-                type,
-
-            selectedDetails:
-                footprintState.selectedDetails
-        }
-    );
 
 
     updateExposureLab();
@@ -1704,10 +1781,6 @@ function updateExposureLab(
     }
 
 
-    /*
-     * Build personalized checklist.
-     */
-
     const checkSet =
         new Set();
 
@@ -1717,9 +1790,7 @@ function updateExposureLab(
 
             item.checks.forEach(
                 check =>
-                    checkSet.add(
-                        check
-                    )
+                    checkSet.add(check)
             );
         }
     );
@@ -1777,11 +1848,6 @@ function updateExposureLab(
             actionText;
     }
 
-
-    /*
-     * Only record completion during an actual
-     * user interaction, not while restoring state.
-     */
 
     if (
         shouldTrack &&
@@ -1969,35 +2035,40 @@ function updateCleanup(
 
 
     /*
-     * Track only when the user changes
-     * the planner, not during page restoration.
+     * Track only meaningful completion.
+     *
+     * The Action Planner should not create a database
+     * record for every checkbox change. Once the participant
+     * has selected at least one useful action, the activity
+     * is considered completed. Duplicate completion records
+     * are prevented by markToolCompleted().
      */
+
+    const cleanupSignature =
+        JSON.stringify(
+            selected
+        );
+
 
     if (
         shouldTrack &&
-        count > 0
+        count > 0 &&
+        cleanupSignature !==
+            footprintState.lastCleanupSignature
     ) {
+
+        footprintState.lastCleanupSignature =
+            cleanupSignature;
+
+
+        saveState();
+
 
         markToolCompleted(
             "action-planner"
         );
-
-
-        sendInteraction(
-            "Footprint Action Planner",
-            "plan_updated",
-            {
-                selectedActions:
-                    selected,
-
-                selectedCount:
-                    count,
-
-                completionPercent:
-                    percent
-            }
-        );
     }
+
 
 
     updateSnapshot();
@@ -2113,6 +2184,11 @@ function answerChallenge(
     );
 
 
+    if (!button) {
+        return;
+    }
+
+
     button.classList.add(
         "selected"
     );
@@ -2134,6 +2210,15 @@ function answerChallenge(
         option === "review";
 
 
+    /*
+     * Store the previous answer BEFORE updating it.
+     * This allows us to correctly determine whether
+     * the participant changed their answer.
+     */
+    const previousAnswer =
+        footprintState.challengeAnswer;
+
+
     footprintState.challengeAnswer =
         option;
 
@@ -2143,6 +2228,7 @@ function answerChallenge(
 
 
     saveState();
+
 
 
     if (correct) {
@@ -2187,17 +2273,29 @@ function answerChallenge(
     );
 
 
-    sendInteraction(
-        "Footprint Context Check",
-        "answered",
-        {
-            selectedOption:
-                option,
+    /*
+     * Record a changed Context Check answer only when
+     * the participant actually selected a different
+     * option. The previous answer must be compared
+     * before it is overwritten.
+     */
+    if (
+        previousAnswer !== option
+    ) {
 
-            correct:
-                correct
-        }
-    );
+        sendInteraction(
+            "Footprint Context Check",
+            "answered",
+            {
+                selectedOption:
+                    option,
+
+                correct:
+                    correct
+            }
+        );
+    }
+
 
 
     updateSnapshot();
@@ -2221,8 +2319,7 @@ function updateSnapshot() {
 
 
     const cleanupCount =
-        footprintState.cleanupActions
-            .length;
+        footprintState.cleanupActions.length;
 
 
     const visibility =
@@ -2232,8 +2329,7 @@ function updateSnapshot() {
 
 
     const completedTools =
-        footprintState.toolsCompleted
-            .length;
+        footprintState.toolsCompleted.length;
 
 
     const snapshotCheck =
@@ -2346,10 +2442,6 @@ function updateSnapshot() {
             )}/4`;
     }
 
-
-    /*
-     * Personalized takeaway
-     */
 
     if (detailCount === 0) {
 
@@ -2492,6 +2584,10 @@ async function shareSafeSphere() {
 
     try {
 
+        let method =
+            "copy_link";
+
+
         if (
             navigator.share
         ) {
@@ -2501,13 +2597,20 @@ async function shareSafeSphere() {
             );
 
 
+            method =
+                "native_share";
+
+
             if (feedback) {
 
                 feedback.textContent =
                     "SafeSphere share opened.";
             }
 
-        } else {
+        } else if (
+            navigator.clipboard &&
+            navigator.clipboard.writeText
+        ) {
 
             await navigator.clipboard.writeText(
                 window.location.href
@@ -2519,9 +2622,21 @@ async function shareSafeSphere() {
                 feedback.textContent =
                     "Link copied. Send it to a friend.";
             }
+
+        } else {
+
+            if (feedback) {
+
+                feedback.textContent =
+                    "Copy the page link from your browser to share SafeSphere.";
+            }
         }
 
 
+        /*
+         * Sharing is intentionally local/UI-based.
+         * It is not saved as a backend interaction.
+         */
         footprintState.shareAttempted =
             true;
 
@@ -2529,23 +2644,8 @@ async function shareSafeSphere() {
         saveState();
 
 
-        sendInteraction(
-            "SafeSphere Recommendation",
-            "share_attempted",
-            {
-                method:
-                    navigator.share
-                        ? "native_share"
-                        : "copy_link"
-            }
-        );
-
 
     } catch (error) {
-
-        /*
-         * User may simply close the share dialog.
-         */
 
         if (feedback) {
 
@@ -2595,6 +2695,9 @@ function restoreSavedState() {
     /*
      * Restore exposure selections.
      */
+
+    selectedExposureDetails.clear();
+
 
     footprintState.selectedDetails
         .forEach(
@@ -2680,6 +2783,38 @@ function restoreSavedState() {
                 "aria-pressed",
                 "true"
             );
+
+
+            const feedback =
+                document.getElementById(
+                    "challengeFeedback"
+                );
+
+
+            if (feedback) {
+
+                if (
+                    footprintState.challengeCorrect
+                ) {
+
+                    feedback.innerHTML = `
+                        <strong>Good decision.</strong>
+                        The useful first step is to review the old profile,
+                        tags and reused username. You do not need to delete
+                        everything automatically. The goal is to understand
+                        what is public and decide intentionally what should remain.
+                    `;
+
+                } else {
+
+                    feedback.innerHTML = `
+                        <strong>Think about the review step first.</strong>
+                        Old information can still matter, but deleting everything
+                        immediately is not always necessary. Check what exists,
+                        decide what is still relevant, and then clean it up.
+                    `;
+                }
+            }
         }
     }
 
@@ -2687,20 +2822,14 @@ function restoreSavedState() {
     /*
      * Restore UI only.
      *
-     * false prevents backend activity from
-     * being created merely because the page
-     * was refreshed.
+     * These false values are important because
+     * refreshing the page must NOT create new
+     * interaction records.
      */
 
-    updateExposureLab(
-        false
-    );
+    updateExposureLab(false);
 
-
-    updateCleanup(
-        false
-    );
-
+    updateCleanup(false);
 
     updateSnapshot();
 }
@@ -2715,7 +2844,25 @@ document.addEventListener(
     () => {
 
         /*
-         * Load saved participant/module state.
+         * Participant guard should already redirect
+         * users without participantData.
+         */
+
+        if (
+            !Number.isInteger(participantId) ||
+            participantId <= 0
+        ) {
+
+            console.warn(
+                "⚠️ Digital Footprint opened without a participant ID."
+            );
+
+            return;
+        }
+
+
+        /*
+         * Load saved module state.
          */
 
         loadState();
@@ -2736,8 +2883,9 @@ document.addEventListener(
 
 
         /*
-         * Record module entry only once
-         * for this saved module state.
+         * Keep local module state only.
+         * Opening the module is normal browsing and
+         * is intentionally not saved as an interaction.
          */
 
         if (!footprintState.started) {
@@ -2747,31 +2895,29 @@ document.addEventListener(
 
 
             saveState();
-
-
-            sendInteraction(
-                "Digital Footprint Module",
-                "opened",
-                {
-                    version:
-                        "3.1"
-                }
-            );
         }
+
 
 
         /*
          * If the audit was already completed,
-         * show the stored result again.
+         * display its result only.
+         *
+         * The second parameter is FALSE,
+         * so no duplicate backend completion
+         * record is generated after refresh.
          */
 
         if (
             Object.keys(
                 footprintState.auditAnswers
-            ).length === 6
+            ).length ===
+            footprintQuestions.length
         ) {
 
-            showFootprintCheckResult();
+            showFootprintCheckResult(
+                false
+            );
         }
 
 

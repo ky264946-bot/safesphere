@@ -146,160 +146,6 @@ let userData = {
 
 
 // =====================================================
-// INTERACTION TRACKING
-// =====================================================
-
-async function saveInteraction(
-    activity,
-    action,
-    payload = {}
-) {
-
-    const participant =
-        getParticipantData();
-
-
-    /*
-     * Every interaction is connected
-     * directly to the participant record.
-     */
-
-    const interactionData = {
-
-        participantId:
-            participant.participantId || null,
-
-        sessionId:
-            getSessionId(),
-
-        name:
-            participant.name ||
-            userData.name ||
-            "Guest",
-
-        /*
-         * Welcome collects ageGroup,
-         * not exact age.
-         */
-
-        age:
-            null,
-
-        module:
-            MODULE_NAME,
-
-        activity:
-            activity,
-
-        action:
-            action,
-
-        result:
-            JSON.stringify({
-
-                version:
-                    "4.0",
-
-                participant: {
-
-                    participantId:
-                        participant.participantId ||
-                        null,
-
-                    ageGroup:
-                        participant.ageGroup ||
-                        null,
-
-                    category:
-                        participant.category ||
-                        null,
-
-                    institution:
-                        participant.institution ||
-                        null
-
-                },
-
-                ...payload
-
-            })
-
-    };
-
-
-    try {
-
-        const response =
-            await fetch(
-                `${API_URL}/api/interactions`,
-                {
-
-                    method:
-                        "POST",
-
-                    headers: {
-
-                        "Content-Type":
-                            "application/json"
-
-                    },
-
-                    body:
-                        JSON.stringify(
-                            interactionData
-                        )
-
-                }
-            );
-
-
-        const data =
-            await response
-                .json()
-                .catch(() => ({}));
-
-
-        if (
-            !response.ok ||
-            !data.success
-        ) {
-
-            console.warn(
-                "Quiz interaction was not saved:",
-                data.message ||
-                `HTTP ${response.status}`
-            );
-
-            return;
-
-        }
-
-
-        console.log(
-            "Quiz interaction saved:",
-            data
-        );
-
-    }
-
-    catch (error) {
-
-        /*
-         * Backend failure should never
-         * stop the Quiz.
-         */
-
-        console.warn(
-            "Quiz interaction tracking unavailable:",
-            error.message
-        );
-
-    }
-
-}
-
-
-// =====================================================
 // QUIZ QUESTIONS
 // =====================================================
 
@@ -1264,25 +1110,12 @@ userForm.addEventListener(
         );
 
 
-        saveInteraction(
-            "quiz",
-            "started",
-            {
-
-                totalQuestions:
-                    20,
-
-                sections:
-                    sections.map(
-                        section =>
-                            section.name
-                    ),
-
-                participantId:
-                    participantData.participantId
-
-            }
-        );
+        /*
+         * No interaction is saved here.
+         *
+         * The quiz is saved only once after
+         * all 20 questions are completed.
+         */
 
 
         updateSectionProgress();
@@ -1508,27 +1341,13 @@ function checkAnswer(
     );
 
 
-    saveInteraction(
-        "quiz-question",
-        isCorrect
-            ? "correct"
-            : "incorrect",
-        {
-
-            section:
-                section.name,
-
-            questionNumber:
-                currentQuestion + 1,
-
-            topic:
-                question.topic,
-
-            selectedCorrectly:
-                isCorrect
-
-        }
-    );
+    /*
+     * Individual question answers are NOT
+     * stored in the database.
+     *
+     * The final score is enough for the
+     * quiz_results table.
+     */
 
 
     nextBtn.classList.remove(
@@ -1584,38 +1403,12 @@ nextBtn.addEventListener(
 
 function completeCurrentSection() {
 
-    const section =
-        sections[
-            currentSection
-        ];
-
-
-    const sectionScore =
-        sectionScores[
-            currentSection
-        ];
-
-
-    saveInteraction(
-        "quiz-section",
-        "completed",
-        {
-
-            section:
-                section.name,
-
-            sectionNumber:
-                currentSection + 1,
-
-            correct:
-                sectionScore,
-
-            total:
-                5
-
-        }
-    );
-
+    /*
+     * Section completion is kept only in the
+     * browser for displaying the quiz progress.
+     *
+     * It is NOT saved as an interaction.
+     */
 
     if (
         currentSection >=
@@ -2113,69 +1906,13 @@ function finishQuiz() {
 
 
     // =================================================
-    // SAVE QUIZ RESULT
+    // SAVE ONE QUIZ RESULT
     // =================================================
 
     saveQuizResult(
         timeTaken,
         awareness.level,
         areas
-    );
-
-
-    // =================================================
-    // FINAL INTERACTION
-    // =================================================
-
-    saveInteraction(
-        "quiz",
-        "completed",
-        {
-
-            participantId:
-                userData.participantId,
-
-            score:
-                score,
-
-            totalQuestions:
-                20,
-
-            correctAnswers:
-                correctAnswers,
-
-            percentage:
-                score,
-
-            awarenessLevel:
-                awareness.level,
-
-            strongestArea:
-                areas.strongest,
-
-            focusArea:
-                areas.weakest,
-
-            sectionScores: {
-
-                socialMediaSafety:
-                    sectionScores[0],
-
-                digitalFootprint:
-                    sectionScores[1],
-
-                scams:
-                    sectionScores[2],
-
-                accountSecurity:
-                    sectionScores[3]
-
-            },
-
-            timeTaken:
-                timeTaken
-
-        }
     );
 
 
@@ -2265,9 +2002,11 @@ async function saveQuizResult(
 
 
     /*
-     * The backend uses participantId to
-     * identify the participant and gets
-     * the participant name from MySQL.
+     * The quiz result is stored separately
+     * from the interactions table.
+     *
+     * One completed quiz attempt =
+     * one quiz_results record.
      *
      * Exact age is intentionally NULL
      * because Welcome collects ageGroup,
