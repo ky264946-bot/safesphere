@@ -3,7 +3,7 @@
    WELCOME / PARTICIPANT ACCESS
 ========================================================= */
 
-const API_URL = "https://safesphere-backend.onrender.com";
+const API_URL = "https://safesphere-backend-c0tp.onrender.com";
 
 const PARTICIPANTS_STORAGE_KEY = "safeSphereParticipants";
 
