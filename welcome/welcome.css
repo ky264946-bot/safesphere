@@ -217,7 +217,8 @@ a {
         "Plus Jakarta Sans",
         sans-serif;
 
-    font-size: clamp(44px, 5vw, 67px);
+    font-size:
+        clamp(44px, 5vw, 67px);
 
     line-height: 1.02;
 
@@ -356,8 +357,7 @@ a {
 }
 
 
-.participant-option h3,
-.admin-option h3 {
+.participant-option h3 {
     margin-bottom: 8px;
 
     font-family:
@@ -376,8 +376,7 @@ a {
 }
 
 
-.participant-option p,
-.admin-option p {
+.participant-option p {
     max-width: 390px;
 
     margin-bottom: 20px;
@@ -557,77 +556,72 @@ a {
 
 
 /* =========================================================
-   ADMIN
+   ADMIN ACCESS
 ========================================================= */
 
 .admin-option {
-    padding-top: 26px;
+    margin-top: 26px;
 }
 
 
-.admin-content {
+.admin-access-button {
+    width: 100%;
+
+    min-height: 52px;
+
     display: flex;
-
-    align-items: flex-end;
-
-    justify-content: space-between;
-
-    gap: 25px;
-}
-
-
-.admin-content p {
-    margin-bottom: 0;
-
-    max-width: 250px;
-}
-
-
-.secondary-button {
-    flex-shrink: 0;
-
-    min-width: 135px;
-
-    min-height: 43px;
-
-    display: inline-flex;
 
     align-items: center;
 
     justify-content: space-between;
 
-    gap: 17px;
+    gap: 20px;
 
-    padding: 0 13px;
+    padding: 0 17px 0 18px;
 
-    border: 1px solid #b8b1a8;
+    border: 1px solid #5c50c9;
 
-    border-radius: 4px;
+    border-radius: 5px;
 
-    background: transparent;
+    background: #5c50c9;
 
-    color: #403b43;
+    color: #ffffff;
 
-    font-size: 11px;
+    text-decoration: none;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    font-size: 12px;
 
     font-weight: 700;
 
     transition:
-        background 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease,
-        transform 160ms ease;
+        background 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
 }
 
 
-.secondary-button:hover {
-    background: #ffffff;
+.admin-access-button .button-arrow {
+    font-size: 17px;
 
-    border-color: #5c50c9;
+    line-height: 1;
 
-    color: #5c50c9;
+    font-weight: 400;
+}
 
-    transform: translateY(-1px);
+
+.admin-access-button:hover {
+    background: #4f44ba;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(92, 80, 201, 0.17);
 }
 
 
@@ -1051,9 +1045,11 @@ select:focus {
 ========================================================= */
 
 .primary-button:focus-visible,
-.secondary-button:focus-visible,
+.admin-access-button:focus-visible,
 .continue-button:focus-visible,
-.back-button:focus-visible {
+.back-button:focus-visible,
+.new-profile-button:focus-visible,
+.select-profile-button:focus-visible {
     outline: 3px solid rgba(92, 80, 201, 0.18);
 
     outline-offset: 3px;
@@ -1061,7 +1057,347 @@ select:focus {
 
 
 /* =========================================================
-   RESPONSIVE
+   EXISTING PARTICIPANT PROFILES
+========================================================= */
+
+.profiles-view {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(400px, 1.1fr);
+
+    gap: 80px;
+
+    align-items: start;
+}
+
+
+.profiles-intro {
+    padding-top: 5px;
+}
+
+
+.profiles-intro h1 {
+    max-width: 650px;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    font-size:
+        clamp(44px, 5vw, 67px);
+
+    line-height: 1.02;
+
+    font-weight: 600;
+
+    letter-spacing: -0.055em;
+
+    color: #29262d;
+}
+
+
+.profiles-intro h1 span {
+    display: block;
+
+    color: #5c50c9;
+}
+
+
+/* =========================================================
+   PROFILE PANEL
+========================================================= */
+
+.profiles-panel {
+    width: 100%;
+
+    padding: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8d3c8;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 15px 40px rgba(47, 42, 35, 0.05);
+}
+
+
+/* =========================================================
+   PROFILE LIST
+========================================================= */
+
+.participant-profiles {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   INDIVIDUAL PARTICIPANT
+========================================================= */
+
+.participant-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px;
+
+    border: 1px solid #e0dbd2;
+
+    border-radius: 5px;
+
+    background: #fcfbf8;
+
+    transition:
+        border-color 160ms ease,
+        background 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+
+.participant-profile:hover {
+    background: #ffffff;
+
+    border-color: #bcb5aa;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(47, 42, 35, 0.05);
+}
+
+
+/* =========================================================
+   PARTICIPANT AVATAR
+========================================================= */
+
+.profile-avatar {
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #eeeafc;
+
+    color: #5c50c9;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   PARTICIPANT INFORMATION
+========================================================= */
+
+.profile-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.profile-name {
+    display: block;
+
+    margin-bottom: 3px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #343039;
+}
+
+
+.profile-id {
+    display: block;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    color: #8a847d;
+}
+
+
+/* =========================================================
+   SELECT PROFILE BUTTON
+========================================================= */
+
+.select-profile-button {
+    flex-shrink: 0;
+
+    min-height: 36px;
+
+    padding: 0 13px;
+
+    border: 1px solid #bcb5aa;
+
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    color: #4d4842;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+
+.select-profile-button:hover {
+    background: #f0edfb;
+
+    border-color: #5c50c9;
+
+    color: #5c50c9;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   NO PARTICIPANTS
+========================================================= */
+
+.no-participants-message {
+    padding: 22px 16px;
+
+    border: 1px dashed #d8d3c8;
+
+    border-radius: 5px;
+
+    background: #faf8f3;
+
+    text-align: center;
+}
+
+
+.no-participants-message strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-family:
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #4b4640;
+}
+
+
+.no-participants-message p {
+    font-size: 10px;
+
+    line-height: 1.55;
+
+    color: #817a72;
+}
+
+
+/* =========================================================
+   NEW PARTICIPANT BUTTON
+========================================================= */
+
+.new-profile-button {
+    width: 100%;
+
+    min-height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 15px;
+
+    padding: 0 15px;
+
+    border: 1px dashed #bdb6ad;
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: #5c50c9;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        transform 160ms ease;
+}
+
+
+.new-profile-button:hover {
+    background: #f4f1fd;
+
+    border-color: #5c50c9;
+
+    transform: translateY(-1px);
+}
+
+
+.new-profile-plus {
+    font-size: 16px;
+
+    line-height: 1;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   PROFILE VIEW RESPONSIVE
 ========================================================= */
 
 @media (max-width: 1000px) {
@@ -1072,7 +1408,8 @@ select:focus {
 
 
     .access-view,
-    .form-view {
+    .form-view,
+    .profiles-view {
         grid-template-columns: 1fr;
 
         gap: 50px;
@@ -1088,7 +1425,8 @@ select:focus {
     }
 
 
-    .form-panel {
+    .form-panel,
+    .profiles-panel {
         max-width: 700px;
     }
 
@@ -1117,8 +1455,10 @@ select:focus {
 
 
     .intro-column h1,
-    .form-intro h1 {
-        font-size: clamp(40px, 11vw, 55px);
+    .form-intro h1,
+    .profiles-intro h1 {
+        font-size:
+            clamp(40px, 11vw, 55px);
     }
 
 
@@ -1129,18 +1469,6 @@ select:focus {
     }
 
 
-    .admin-content {
-        align-items: flex-start;
-
-        flex-direction: column;
-    }
-
-
-    .secondary-button {
-        width: 100%;
-    }
-
-
     .form-row {
         grid-template-columns: 1fr;
 
@@ -1148,7 +1476,8 @@ select:focus {
     }
 
 
-    .form-panel {
+    .form-panel,
+    .profiles-panel {
         padding: 21px 18px;
     }
 
@@ -1178,6 +1507,30 @@ select:focus {
         width: 100%;
     }
 
+
+    .admin-access-button {
+        width: 100%;
+    }
+
+
+    .participant-profile {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .profile-info {
+        padding-top: 2px;
+    }
+
+
+    .select-profile-button {
+        width: 100%;
+
+        margin-left: 53px;
+    }
+
 }
 
 
@@ -1190,12 +1543,14 @@ select:focus {
 
     .brand-mark {
         width: 34px;
+
         height: 34px;
     }
 
 
     .intro-column h1,
-    .form-intro h1 {
+    .form-intro h1,
+    .profiles-intro h1 {
         font-size: 39px;
     }
 
@@ -1205,8 +1560,28 @@ select:focus {
     }
 
 
-    .form-panel {
+    .form-panel,
+    .profiles-panel {
         padding: 19px 15px;
+    }
+
+
+    .participant-profile {
+        gap: 10px;
+
+        padding: 11px;
+    }
+
+
+    .profile-avatar {
+        width: 36px;
+
+        height: 36px;
+    }
+
+
+    .select-profile-button {
+        margin-left: 46px;
     }
 
 }

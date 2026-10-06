@@ -1,23 +1,22 @@
 /* =========================================================
    SAFESPHERE
-   WELCOME / PARTICIPANT REGISTRATION
+   WELCOME / PARTICIPANT ACCESS
 ========================================================= */
+
+const API_URL = "https://safesphere-backend.onrender.com";
+
+const PARTICIPANTS_STORAGE_KEY = "safeSphereParticipants";
 
 
 /* =========================================================
-   CONFIGURATION
-========================================================= */
-
-const API_URL =
-    "https://safesphere-backend-c0tp.onrender.com";
-
-
-/* =========================================================
-   ELEMENTS
+   DOM ELEMENTS
 ========================================================= */
 
 const accessView =
     document.getElementById("accessView");
+
+const profilesView =
+    document.getElementById("profilesView");
 
 const formView =
     document.getElementById("formView");
@@ -25,26 +24,35 @@ const formView =
 const userAccessButton =
     document.getElementById("userAccessButton");
 
+const existingParticipantButton =
+    document.getElementById("existingParticipantButton");
+
+const profilesBackButton =
+    document.getElementById("profilesBackButton");
+
+const participantProfiles =
+    document.getElementById("participantProfiles");
+
+const noParticipantsMessage =
+    document.getElementById("noParticipantsMessage");
+
+const newParticipantButton =
+    document.getElementById("newParticipantButton");
+
 const backButton =
     document.getElementById("backButton");
 
 const continueButton =
     document.getElementById("continueButton");
 
-const existingParticipant =
-    document.getElementById("existingParticipant");
-
-const existingParticipantName =
-    document.getElementById("existingParticipantName");
-
 const participantForm =
     document.getElementById("participantForm");
 
-const startButton =
-    document.getElementById("startButton");
-
 const statusMessage =
     document.getElementById("statusMessage");
+
+const startButton =
+    document.getElementById("startButton");
 
 const nameInput =
     document.getElementById("name");
@@ -60,55 +68,7 @@ const institutionInput =
 
 
 /* =========================================================
-   VIEW CONTROL
-========================================================= */
-
-function showFormView() {
-
-    if (accessView) {
-        accessView.hidden = true;
-    }
-
-    if (formView) {
-        formView.hidden = false;
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-
-    setTimeout(() => {
-
-        if (nameInput) {
-            nameInput.focus();
-        }
-
-    }, 250);
-}
-
-
-function showAccessView() {
-
-    if (formView) {
-        formView.hidden = true;
-    }
-
-    if (accessView) {
-        accessView.hidden = false;
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* =========================================================
-   PARTICIPANT DATA
+   STORAGE HELPERS
 ========================================================= */
 
 function getStoredParticipant() {
@@ -116,15 +76,11 @@ function getStoredParticipant() {
     try {
 
         const stored =
-            localStorage.getItem(
-                "participantData"
-            );
-
+            localStorage.getItem("participantData");
 
         if (!stored) {
             return null;
         }
-
 
         return JSON.parse(stored);
 
@@ -141,7 +97,621 @@ function getStoredParticipant() {
 
 
 /* =========================================================
-   SHOW EXISTING PARTICIPANT
+   MULTIPLE PARTICIPANT PROFILES
+========================================================= */
+
+function getStoredParticipants() {
+
+    try {
+
+        const stored =
+            localStorage.getItem(
+                PARTICIPANTS_STORAGE_KEY
+            );
+
+        if (!stored) {
+            return [];
+        }
+
+        const participants =
+            JSON.parse(stored);
+
+        if (!Array.isArray(participants)) {
+            return [];
+        }
+
+        return participants;
+
+    } catch (error) {
+
+        console.error(
+            "Unable to read participant profiles:",
+            error
+        );
+
+        return [];
+    }
+}
+
+
+function saveStoredParticipants(participants) {
+
+    try {
+
+        localStorage.setItem(
+            PARTICIPANTS_STORAGE_KEY,
+            JSON.stringify(participants)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to save participant profiles:",
+            error
+        );
+    }
+}
+
+
+/* =========================================================
+   REGISTRATION KEY
+========================================================= */
+
+function getRegistrationKey() {
+
+    let registrationKey =
+        localStorage.getItem(
+            "safeSphereRegistrationKey"
+        );
+
+    if (!registrationKey) {
+
+        registrationKey =
+            "ss-" +
+            Date.now() +
+            "-" +
+            Math.random()
+                .toString(36)
+                .substring(2, 11);
+
+        localStorage.setItem(
+            "safeSphereRegistrationKey",
+            registrationKey
+        );
+    }
+
+    return registrationKey;
+}
+
+
+/* =========================================================
+   SAVE PARTICIPANT TO LOCAL PROFILE LIST
+========================================================= */
+
+function saveParticipantToProfiles(
+    participant
+) {
+
+    if (
+        !participant ||
+        !participant.participantId
+    ) {
+        return;
+    }
+
+    const participants =
+        getStoredParticipants();
+
+    const participantId =
+        String(
+            participant.participantId
+        );
+
+    const existingIndex =
+        participants.findIndex(
+            (item) =>
+                String(
+                    item.participantId || ""
+                ) === participantId
+        );
+
+    const profile = {
+
+        participantId:
+            participant.participantId,
+
+        name:
+            participant.name || "",
+
+        ageGroup:
+            participant.ageGroup || "",
+
+        category:
+            participant.category || "",
+
+        institution:
+            participant.institution || "",
+
+        registrationKey:
+            participant.registrationKey ||
+            participant.registration_key ||
+            localStorage.getItem(
+                "safeSphereRegistrationKey"
+            ) ||
+            "",
+
+        createdAt:
+            participant.createdAt ||
+            participant.created_at ||
+            new Date().toISOString()
+    };
+
+
+    if (existingIndex >= 0) {
+
+        participants[existingIndex] = {
+            ...participants[existingIndex],
+            ...profile
+        };
+
+    } else {
+
+        participants.push(profile);
+    }
+
+
+    saveStoredParticipants(
+        participants
+    );
+}
+
+
+/* =========================================================
+   STORE ACTIVE PARTICIPANT
+========================================================= */
+
+function storeParticipantData(
+    participant
+) {
+
+    if (!participant) {
+        return;
+    }
+
+
+    localStorage.setItem(
+        "participantData",
+        JSON.stringify(participant)
+    );
+
+
+    if (participant.participantId) {
+
+        localStorage.setItem(
+            "participantId",
+            participant.participantId
+        );
+    }
+
+
+    if (participant.name) {
+
+        localStorage.setItem(
+            "participantName",
+            participant.name
+        );
+    }
+
+
+    if (
+        participant.registrationKey ||
+        participant.registration_key
+    ) {
+
+        localStorage.setItem(
+            "safeSphereRegistrationKey",
+            participant.registrationKey ||
+            participant.registration_key
+        );
+    }
+
+
+    localStorage.setItem(
+        "safeSphereRegistrationComplete",
+        "true"
+    );
+}
+
+
+/* =========================================================
+   SET ACTIVE PARTICIPANT FROM PROFILE
+========================================================= */
+
+function setActiveParticipant(
+    participant
+) {
+
+    if (!participant) {
+        return;
+    }
+
+
+    storeParticipantData(
+        participant
+    );
+
+
+    /*
+       Preserve the selected participant
+       inside the local profile list as well.
+    */
+
+    saveParticipantToProfiles(
+        participant
+    );
+}
+
+
+/* =========================================================
+   START COMPLETELY NEW PARTICIPANT
+========================================================= */
+
+function startNewParticipant() {
+
+    /*
+       Only active participant/session information
+       is cleared.
+
+       The saved profile list remains untouched.
+    */
+
+    localStorage.removeItem(
+        "participantData"
+    );
+
+    localStorage.removeItem(
+        "participantId"
+    );
+
+    localStorage.removeItem(
+        "participantName"
+    );
+
+    localStorage.removeItem(
+        "safeSphereRegistrationComplete"
+    );
+
+    localStorage.removeItem(
+        "safeSphereRegistrationKey"
+    );
+
+    localStorage.removeItem(
+        "safesphereSessionId"
+    );
+
+
+    if (participantForm) {
+
+        participantForm.reset();
+    }
+
+
+    if (statusMessage) {
+
+        statusMessage.textContent = "";
+
+        statusMessage.className =
+            "status-message";
+    }
+
+
+    showFormView();
+}
+
+
+/* =========================================================
+   VIEW MANAGEMENT
+========================================================= */
+
+function hideAllViews() {
+
+    if (accessView) {
+
+        accessView.hidden = true;
+    }
+
+    if (profilesView) {
+
+        profilesView.hidden = true;
+    }
+
+    if (formView) {
+
+        formView.hidden = true;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   ACCESS VIEW
+--------------------------------------------------------- */
+
+function showAccessView() {
+
+    hideAllViews();
+
+    if (accessView) {
+
+        accessView.hidden = false;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   PROFILE VIEW
+--------------------------------------------------------- */
+
+function showProfilesView() {
+
+    hideAllViews();
+
+    if (profilesView) {
+
+        profilesView.hidden = false;
+    }
+
+    renderParticipantProfiles();
+}
+
+
+/* ---------------------------------------------------------
+   FORM VIEW
+--------------------------------------------------------- */
+
+function showFormView() {
+
+    hideAllViews();
+
+    if (formView) {
+
+        formView.hidden = false;
+    }
+
+    if (nameInput) {
+
+        nameInput.focus();
+    }
+}
+
+
+/* =========================================================
+   PROFILE AVATAR
+========================================================= */
+
+function getInitials(name) {
+
+    if (!name) {
+        return "?";
+    }
+
+    const words =
+        String(name)
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+    if (words.length === 1) {
+
+        return words[0]
+            .substring(0, 2)
+            .toUpperCase();
+    }
+
+    return (
+        words[0].charAt(0) +
+        words[words.length - 1].charAt(0)
+    ).toUpperCase();
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =========================================================
+   RENDER PARTICIPANT PROFILES
+========================================================= */
+
+function renderParticipantProfiles() {
+
+    if (!participantProfiles) {
+        return;
+    }
+
+
+    const participants =
+        getStoredParticipants();
+
+
+    participantProfiles.innerHTML = "";
+
+
+    if (
+        !participants.length
+    ) {
+
+        if (noParticipantsMessage) {
+
+            noParticipantsMessage.hidden =
+                false;
+        }
+
+        return;
+    }
+
+
+    if (noParticipantsMessage) {
+
+        noParticipantsMessage.hidden =
+            true;
+    }
+
+
+    participants.forEach(
+        (participant, index) => {
+
+            const profile =
+                document.createElement(
+                    "div"
+                );
+
+            profile.className =
+                "participant-profile";
+
+
+            const avatar =
+                document.createElement(
+                    "div"
+                );
+
+            avatar.className =
+                "profile-avatar";
+
+            avatar.textContent =
+                getInitials(
+                    participant.name
+                );
+
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+            info.className =
+                "profile-info";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+            name.className =
+                "profile-name";
+
+            name.textContent =
+                participant.name ||
+                "Participant";
+
+
+            const id =
+                document.createElement(
+                    "span"
+                );
+
+            id.className =
+                "profile-id";
+
+            id.textContent =
+                participant.participantId
+                    ? "ID: " +
+                      participant.participantId
+                    : "Participant profile";
+
+
+            info.appendChild(name);
+
+            info.appendChild(id);
+
+
+            const selectButton =
+                document.createElement(
+                    "button"
+                );
+
+            selectButton.type =
+                "button";
+
+            selectButton.className =
+                "select-profile-button";
+
+            selectButton.textContent =
+                "Continue";
+
+
+            selectButton.addEventListener(
+                "click",
+                () => {
+
+                    selectParticipant(
+                        participant
+                    );
+                }
+            );
+
+
+            profile.appendChild(
+                avatar
+            );
+
+            profile.appendChild(
+                info
+            );
+
+            profile.appendChild(
+                selectButton
+            );
+
+
+            participantProfiles.appendChild(
+                profile
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   SELECT EXISTING PARTICIPANT
+========================================================= */
+
+function selectParticipant(
+    participant
+) {
+
+    if (
+        !participant ||
+        !participant.participantId
+    ) {
+
+        return;
+    }
+
+
+    setActiveParticipant(
+        participant
+    );
+
+
+    window.location.href =
+        "../index.html";
+}
+
+
+/* =========================================================
+   LOAD CURRENT PARTICIPANT
 ========================================================= */
 
 function loadExistingParticipant() {
@@ -152,39 +722,28 @@ function loadExistingParticipant() {
 
     if (
         participant &&
-        participant.name
+        participant.participantId
     ) {
 
-        if (existingParticipant) {
-            existingParticipant.hidden = false;
-        }
+        /*
+           Make sure the current participant
+           is also present in the profile list.
+        */
 
-
-        if (existingParticipantName) {
-
-            existingParticipantName.textContent =
-                participant.name;
-
-        }
-
-    } else {
-
-        if (existingParticipant) {
-            existingParticipant.hidden = true;
-        }
-
+        saveParticipantToProfiles(
+            participant
+        );
     }
-
 }
 
 
 /* =========================================================
-   STATUS MESSAGE
+   FORM STATUS
 ========================================================= */
 
-function showStatus(
+function setStatus(
     message,
-    type = "normal"
+    type = ""
 ) {
 
     if (!statusMessage) {
@@ -200,269 +759,48 @@ function showStatus(
         "status-message";
 
 
-    if (type === "success") {
+    if (type) {
 
         statusMessage.classList.add(
-            "success"
+            type
         );
-
     }
-
-
-    if (type === "error") {
-
-        statusMessage.classList.add(
-            "error"
-        );
-
-    }
-
 }
 
 
 /* =========================================================
-   REGISTRATION KEY
+   START BUTTON STATE
 ========================================================= */
 
-/*
- * Used when the current participant is continuing.
- * If no key exists, create one.
- */
-
-function getRegistrationKey() {
-
-    let registrationKey =
-        localStorage.getItem(
-            "safeSphereRegistrationKey"
-        );
-
-
-    if (!registrationKey) {
-
-        registrationKey =
-            createRegistrationKey();
-
-
-        localStorage.setItem(
-            "safeSphereRegistrationKey",
-            registrationKey
-        );
-
-    }
-
-
-    return registrationKey;
-}
-
-
-/* =========================================================
-   CREATE COMPLETELY NEW REGISTRATION KEY
-========================================================= */
-
-/*
- * This is the important part for a new person using
- * the same computer/browser.
- *
- * The old registration key must NOT be reused because
- * the backend uses that key to recognise an existing
- * participant.
- */
-
-function createRegistrationKey() {
-
-    return (
-        "ss-" +
-        Date.now() +
-        "-" +
-        Math.random()
-            .toString(36)
-            .substring(2, 11)
-    );
-
-}
-
-
-/* =========================================================
-   START NEW PARTICIPANT REGISTRATION
-========================================================= */
-
-function startNewParticipantRegistration() {
-
-    /*
-     * Generate a fresh registration key.
-     *
-     * Do NOT reuse the previous person's key.
-     */
-
-    const newRegistrationKey =
-        createRegistrationKey();
-
-
-    localStorage.setItem(
-        "safeSphereRegistrationKey",
-        newRegistrationKey
-    );
-
-
-    /*
-     * We intentionally do NOT remove the old
-     * participantData yet.
-     *
-     * The old participant remains available until
-     * the new participant is successfully registered.
-     *
-     * Once registration succeeds, the new participant
-     * data will completely replace the old data.
-     */
-
-
-    showStatus("");
-
-}
-
-
-/* =========================================================
-   STORE PARTICIPANT DATA
-========================================================= */
-
-function storeParticipantData(
-    participant
+function setLoading(
+    loading
 ) {
 
-    /*
-     * Replace the previous participant completely.
-     */
-
-    localStorage.setItem(
-        "participantData",
-        JSON.stringify(participant)
-    );
-
-
-    if (
-        participant.participantId !== undefined &&
-        participant.participantId !== null
-    ) {
-
-        localStorage.setItem(
-            "participantId",
-            String(
-                participant.participantId
-            )
-        );
-
+    if (!startButton) {
+        return;
     }
 
 
-    if (participant.name) {
+    startButton.disabled =
+        loading;
 
-        localStorage.setItem(
-            "participantName",
-            participant.name
-        );
 
+    if (loading) {
+
+        startButton.textContent =
+            "Starting...";
+
+    } else {
+
+        startButton.textContent =
+            "Start SafeSphere";
     }
-
-
-    localStorage.setItem(
-        "safeSphereRegistrationComplete",
-        "true"
-    );
-
 }
 
 
 /* =========================================================
-   CLEAR OLD PARTICIPANT SESSION
-========================================================= */
-
-function resetParticipantSession(
-    participant
-) {
-
-    /*
-     * Remove old session information.
-     *
-     * This is necessary because the modules use
-     * safesphereSessionId for activity tracking.
-     */
-
-    localStorage.removeItem(
-        "safesphereSessionId"
-    );
-
-
-    localStorage.removeItem(
-        "safesphereParticipantId"
-    );
-
-
-    localStorage.removeItem(
-        "safesphereParticipantName"
-    );
-
-
-    localStorage.removeItem(
-        "safesphereAgeGroup"
-    );
-
-
-    localStorage.removeItem(
-        "safesphereCategory"
-    );
-
-
-    localStorage.removeItem(
-        "safesphereInstitution"
-    );
-
-
-    /*
-     * Create a fresh session for the newly registered
-     * participant.
-     */
-
-    if (
-        participant &&
-        participant.participantId !== undefined &&
-        participant.participantId !== null
-    ) {
-
-        const newSessionId =
-            "participant-" +
-            participant.participantId;
-
-
-        localStorage.setItem(
-            "safesphereSessionId",
-            newSessionId
-        );
-
-
-        localStorage.setItem(
-            "participantId",
-            String(
-                participant.participantId
-            )
-        );
-
-
-        if (participant.name) {
-
-            localStorage.setItem(
-                "participantName",
-                participant.name
-            );
-
-        }
-
-    }
-
-}
-
-
-/* =========================================================
-   USER / PARTICIPANT ACCESS
+   USER ACCESS
+   NEW PARTICIPANT
 ========================================================= */
 
 if (userAccessButton) {
@@ -471,30 +809,62 @@ if (userAccessButton) {
         "click",
         () => {
 
-            /*
-             * This button means that a NEW participant
-             * wants to enter SafeSphere.
-             *
-             * Therefore create a fresh registration key.
-             */
-
-            startNewParticipantRegistration();
-
-
-            /*
-             * Open the participant details form.
-             */
-
-            showFormView();
-
+            startNewParticipant();
         }
     );
-
 }
 
 
 /* =========================================================
-   BACK BUTTON
+   EXISTING PARTICIPANT
+========================================================= */
+
+if (existingParticipantButton) {
+
+    existingParticipantButton.addEventListener(
+        "click",
+        () => {
+
+            showProfilesView();
+        }
+    );
+}
+
+
+/* =========================================================
+   BACK FROM PROFILES
+========================================================= */
+
+if (profilesBackButton) {
+
+    profilesBackButton.addEventListener(
+        "click",
+        () => {
+
+            showAccessView();
+        }
+    );
+}
+
+
+/* =========================================================
+   NEW PARTICIPANT FROM PROFILE PAGE
+========================================================= */
+
+if (newParticipantButton) {
+
+    newParticipantButton.addEventListener(
+        "click",
+        () => {
+
+            startNewParticipant();
+        }
+    );
+}
+
+
+/* =========================================================
+   BACK FROM REGISTRATION
 ========================================================= */
 
 if (backButton) {
@@ -504,15 +874,14 @@ if (backButton) {
         () => {
 
             showAccessView();
-
         }
     );
-
 }
 
 
 /* =========================================================
-   RETURNING PARTICIPANT
+   CONTINUE BUTTON
+   KEPT FOR EXISTING HTML COMPATIBILITY
 ========================================================= */
 
 if (continueButton) {
@@ -530,11 +899,9 @@ if (continueButton) {
                 participant.participantId
             ) {
 
-                /*
-                 * This is intentionally the ONLY place
-                 * where the existing participant can
-                 * continue without registration.
-                 */
+                setActiveParticipant(
+                    participant
+                );
 
                 window.location.href =
                     "../index.html";
@@ -542,59 +909,56 @@ if (continueButton) {
             } else {
 
                 showFormView();
-
             }
-
         }
     );
-
 }
 
 
 /* =========================================================
-   FORM SUBMISSION
+   PARTICIPANT REGISTRATION
 ========================================================= */
 
 if (participantForm) {
 
     participantForm.addEventListener(
         "submit",
-        async function (event) {
+        async (event) => {
 
             event.preventDefault();
 
 
-            /* ---------------------------------------------
-               GET FORM VALUES
-            --------------------------------------------- */
-
             const name =
-                nameInput.value.trim();
-
+                nameInput
+                    ? nameInput.value.trim()
+                    : "";
 
             const ageGroup =
-                ageGroupInput.value;
-
+                ageGroupInput
+                    ? ageGroupInput.value
+                    : "";
 
             const category =
-                categoryInput.value;
-
+                categoryInput
+                    ? categoryInput.value
+                    : "";
 
             const institution =
-                institutionInput.value.trim();
+                institutionInput
+                    ? institutionInput.value.trim()
+                    : "";
 
-
-            /* ---------------------------------------------
-               VALIDATION
-            --------------------------------------------- */
 
             if (!name) {
 
-                alert(
-                    "Please enter your name."
+                setStatus(
+                    "Please enter your name.",
+                    "error"
                 );
 
-                nameInput.focus();
+                if (nameInput) {
+                    nameInput.focus();
+                }
 
                 return;
             }
@@ -602,11 +966,10 @@ if (participantForm) {
 
             if (!ageGroup) {
 
-                alert(
-                    "Please select your age group."
+                setStatus(
+                    "Please select your age group.",
+                    "error"
                 );
-
-                ageGroupInput.focus();
 
                 return;
             }
@@ -614,69 +977,47 @@ if (participantForm) {
 
             if (!category) {
 
-                alert(
-                    "Please select your category."
+                setStatus(
+                    "Please select your category.",
+                    "error"
                 );
-
-                categoryInput.focus();
 
                 return;
             }
 
 
-            /* ---------------------------------------------
-               BUTTON STATE
-            --------------------------------------------- */
+            if (!institution) {
 
-            startButton.disabled = true;
+                setStatus(
+                    "Please enter your institution.",
+                    "error"
+                );
+
+                if (institutionInput) {
+                    institutionInput.focus();
+                }
+
+                return;
+            }
 
 
-            startButton.innerHTML =
-                `
-                    <span>Saving details...</span>
-                    <span>...</span>
-                `;
+            setLoading(true);
 
-
-            showStatus(
-                "Connecting to SafeSphere..."
+            setStatus(
+                "Creating your participant profile..."
             );
 
 
+            /*
+               A fresh registration gets a fresh
+               registration key.
+            */
+
+            const registrationKey =
+                getRegistrationKey();
+
+
             try {
-
-
-                /* -----------------------------------------
-                   REGISTRATION KEY
-                ----------------------------------------- */
-
-                /*
-                 * The Participant button has already created
-                 * a NEW key.
-                 *
-                 * Do not accidentally generate/reuse the
-                 * previous participant's key.
-                 */
-
-                const registrationKey =
-                    localStorage.getItem(
-                        "safeSphereRegistrationKey"
-                    ) || createRegistrationKey();
-
-
-                /*
-                 * Make sure the key is stored.
-                 */
-
-                localStorage.setItem(
-                    "safeSphereRegistrationKey",
-                    registrationKey
-                );
-
-
-                /* -----------------------------------------
-                   REQUEST
-                ----------------------------------------- */
 
                 const response =
                     await fetch(
@@ -705,109 +1046,82 @@ if (participantForm) {
 
                                 registrationKey:
                                     registrationKey
-
                             })
                         }
                     );
 
 
-                /* -----------------------------------------
-                   RESPONSE
-                ----------------------------------------- */
-
                 const data =
-                    await response.json();
+                    await response.json()
+                        .catch(
+                            () => ({})
+                        );
 
 
-                if (
-                    !response.ok ||
-                    !data.success
-                ) {
+                if (!response.ok) {
 
                     throw new Error(
                         data.message ||
-                        "Unable to register participant."
+                        data.error ||
+                        "Unable to create participant."
                     );
-
                 }
 
 
-                /* -----------------------------------------
-                   PARTICIPANT DATA
-                ----------------------------------------- */
+                /*
+                   Support the participant object
+                   returned by the existing backend.
+                */
 
                 const participant =
-                    data.participant || {
+                    data.participant ||
+                    data.data ||
+                    data;
 
-                        participantId:
-                            data.participantId,
-
-                        name:
-                            name,
-
-                        ageGroup:
-                            ageGroup,
-
-                        category:
-                            category,
-
-                        institution:
-                            institution
-
-                    };
-
-
-                /*
-                 * Some backend responses may return the
-                 * participantId separately.
-                 */
 
                 if (
-                    data.participantId &&
+                    !participant ||
                     !participant.participantId
                 ) {
 
-                    participant.participantId =
-                        data.participantId;
-
+                    throw new Error(
+                        "Participant was created but no participant ID was returned."
+                    );
                 }
 
 
-                /* -----------------------------------------
-                   STORE NEW PARTICIPANT
-                ----------------------------------------- */
+                /*
+                   Keep registration information
+                   with the local profile.
+                */
+
+                if (
+                    !participant.registrationKey &&
+                    !participant.registration_key
+                ) {
+
+                    participant.registrationKey =
+                        registrationKey;
+                }
+
 
                 /*
-                 * This replaces the previous person's
-                 * participantData.
-                 */
+                   Save profile BEFORE setting it
+                   as the active participant.
+                */
+
+                saveParticipantToProfiles(
+                    participant
+                );
+
 
                 storeParticipantData(
                     participant
                 );
 
 
-                /* -----------------------------------------
-                   RESET SESSION
-                ----------------------------------------- */
-
-                /*
-                 * Remove the old person's session and
-                 * create a session for the new participant.
-                 */
-
-                resetParticipantSession(
-                    participant
-                );
-
-
-                /* -----------------------------------------
-                   SUCCESS
-                ----------------------------------------- */
-
-                showStatus(
-                    "Details saved. Opening SafeSphere...",
-                    "success"
+                setStatus(
+                    "Profile created successfully. Opening SafeSphere..."
                 );
 
 
@@ -818,61 +1132,52 @@ if (participantForm) {
                             "../index.html";
 
                     },
-                    700
+                    250
                 );
-
 
             } catch (error) {
 
                 console.error(
-                    "Participant registration error:",
+                    "Participant registration failed:",
                     error
                 );
 
 
-                showStatus(
+                setStatus(
                     error.message ||
                     "Something went wrong. Please try again.",
                     "error"
                 );
 
+            } finally {
 
-                /* -----------------------------------------
-                   RESTORE BUTTON
-                ----------------------------------------- */
-
-                startButton.disabled =
-                    false;
-
-
-                startButton.innerHTML =
-                    `
-                        <span>
-                            Start SafeSphere
-                        </span>
-
-                        <span>
-                            →
-                        </span>
-                    `;
-
+                setLoading(false);
             }
-
         }
     );
-
 }
 
 
 /* =========================================================
-   INITIAL LOAD
+   PAGE INITIALIZATION
 ========================================================= */
 
 document.addEventListener(
     "DOMContentLoaded",
     () => {
 
+        /*
+           Do NOT automatically enter Home.
+
+           Welcome is the starting page.
+           The user explicitly chooses:
+           - New Participant
+           - Existing Participant
+           - Admin
+        */
+
         loadExistingParticipant();
 
+        showAccessView();
     }
 );

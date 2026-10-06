@@ -31,7 +31,10 @@
 
     <!-- Welcome CSS -->
 
-    <link rel="stylesheet" href="welcome.css">
+    <link
+        rel="stylesheet"
+        href="welcome.css"
+    >
 
 </head>
 
@@ -64,8 +67,6 @@
 
         </a>
 
-
-        
     </header>
 
 
@@ -153,7 +154,9 @@
 
 
 
-                <!-- PARTICIPANT -->
+                <!-- =================================================
+                     NEW PARTICIPANT
+                ================================================== -->
 
                 <div class="participant-option">
 
@@ -164,15 +167,15 @@
 
 
                     <h3>
-                        Explore SafeSphere
+                        New Participant
                     </h3>
 
 
                     <p>
 
-                        Enter your details to explore
-                        the safety activities and
-                        complete the quiz.
+                        Create your SafeSphere profile and
+                        start exploring the safety activities
+                        and quiz.
 
                     </p>
 
@@ -184,7 +187,7 @@
                     >
 
                         <span>
-                            Continue as Participant
+                            Start as New Participant
                         </span>
 
                         <span class="button-arrow">
@@ -198,16 +201,14 @@
 
 
 
-                <!-- RETURNING PARTICIPANT -->
+                <!-- =================================================
+                     EXISTING PARTICIPANT
+                ================================================== -->
 
-                <div
-                    class="existing-participant"
-                    id="existingParticipant"
-                    hidden
-                >
+                <div class="existing-participant">
 
                     <div class="existing-label">
-                        ALREADY REGISTERED?
+                        EXISTING PARTICIPANT
                     </div>
 
 
@@ -215,15 +216,13 @@
 
                         <div class="existing-info">
 
-                            <strong
-                                id="existingParticipantName"
-                            >
-                                Participant
+                            <strong>
+                                Already registered?
                             </strong>
 
                             <p>
-                                Continue with your saved
-                                SafeSphere profile.
+                                Choose your saved profile
+                                to continue.
                             </p>
 
                         </div>
@@ -232,9 +231,9 @@
                         <button
                             type="button"
                             class="continue-button"
-                            id="continueButton"
+                            id="existingParticipantButton"
                         >
-                            Continue
+                            View Profiles
                         </button>
 
                     </div>
@@ -243,50 +242,170 @@
 
 
 
-                <!-- ADMIN -->
+                <!-- =================================================
+                     ADMIN
+                ================================================== -->
 
                 <div class="admin-option">
 
+                    <a
+                        href="../admin/admin.html"
+                        class="admin-access-button"
+                    >
 
-                    <div class="admin-content">
+                        <span>
+                            Admin Access
+                        </span>
 
-                        <div>
+                        <span class="button-arrow">
+                            →
+                        </span>
 
-                            <span class="option-label">
-                                ADMINISTRATOR
-                            </span>
-
-                            <h3>
-                                View project data
-                            </h3>
-
-                            <p>
-                                Access the SafeSphere
-                                administration dashboard.
-                            </p>
-
-                        </div>
-
-
-                        <a
-                            href="../admin/admin.html"
-                            class="secondary-button"
-                        >
-
-                            <span>
-                                Admin Login
-                            </span>
-
-                            <span class="button-arrow">
-                                →
-                            </span>
-
-                        </a>
-
-                    </div>
-
+                    </a>
 
                 </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXISTING PARTICIPANT PROFILES
+        ================================================== -->
+
+        <section
+            class="profiles-view"
+            id="profilesView"
+            hidden
+        >
+
+
+            <!-- PROFILE INTRO -->
+
+            <div class="profiles-intro">
+
+
+                <button
+                    type="button"
+                    class="back-button"
+                    id="profilesBackButton"
+                >
+
+                    <span>
+                        ←
+                    </span>
+
+                    Back
+
+                </button>
+
+
+                <p class="eyebrow">
+                    EXISTING PARTICIPANT
+                </p>
+
+
+                <h1>
+                    Choose your
+                    <span>profile.</span>
+                </h1>
+
+
+                <p class="form-description">
+
+                    Select your saved SafeSphere profile
+                    to continue with your participant
+                    identity.
+
+                </p>
+
+
+                <div class="form-note">
+
+                    <span class="note-line"></span>
+
+                    <p>
+
+                        Your existing participant records
+                        are not deleted when another person
+                        uses this device.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PROFILE PANEL -->
+
+            <div class="profiles-panel">
+
+
+                <div class="form-panel-heading">
+
+                    <span>
+                        SAVED PARTICIPANTS
+                    </span>
+
+                    <small>
+                        Select your profile
+                    </small>
+
+                </div>
+
+
+                <!-- PARTICIPANT LIST -->
+
+                <div
+                    id="participantProfiles"
+                    class="participant-profiles"
+                ></div>
+
+
+                <!-- NO PROFILES MESSAGE -->
+
+                <div
+                    id="noParticipantsMessage"
+                    class="no-participants-message"
+                    hidden
+                >
+
+                    <strong>
+                        No saved participants yet.
+                    </strong>
+
+                    <p>
+                        Create a new participant profile
+                        to start using SafeSphere.
+                    </p>
+
+                </div>
+
+
+                <!-- NEW PARTICIPANT -->
+
+                <button
+                    type="button"
+                    class="new-profile-button"
+                    id="newParticipantButton"
+                >
+
+                    <span class="new-profile-plus">
+                        +
+                    </span>
+
+                    <span>
+                        New Participant
+                    </span>
+
+                </button>
 
 
             </div>
@@ -621,6 +740,7 @@
 
 
 <script src="welcome.js"></script>
+
 
 </body>
 
