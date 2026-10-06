@@ -893,11 +893,14 @@ function showParticipantDetails(participantId) {
 
 
     if (!participant) {
+
         console.error(
             "Participant not found:",
             numericId
         );
+
         return;
+
     }
 
 
@@ -1302,9 +1305,17 @@ async function loadInteractions() {
             data.interactions || [];
 
 
+        /*
+         * IMPORTANT:
+         * Keep every backend interaction in memory.
+         * Nothing is deleted or modified here.
+         */
         interactionsData = interactions;
 
 
+        /*
+         * This remains the REAL backend interaction count.
+         */
         $("interactionCount").textContent =
             interactions.length;
 
@@ -1335,6 +1346,52 @@ async function loadInteractions() {
 }
 
 
+/* =====================================================
+   INTERACTION EXPLORER
+   DISPLAY HELPERS
+===================================================== */
+
+/*
+ * These are technical/system completion records.
+ *
+ * IMPORTANT:
+ * They are NOT deleted from the database.
+ * They are simply excluded from the learning-activity
+ * Explorer so that "Most Engaging Activity" represents
+ * meaningful participant activities.
+ */
+function isExplorerSystemActivity(activityName) {
+
+    const value =
+        String(activityName || "")
+            .trim()
+            .toLowerCase();
+
+
+    const systemActivities = new Set([
+
+        "tool completion",
+
+        "digital footprint module",
+
+        "scam-module",
+
+        "scam module",
+
+        "resources"
+
+    ]);
+
+
+    return systemActivities.has(value);
+
+}
+
+
+/* =====================================================
+   MODULE DISPLAY
+===================================================== */
+
 function getModuleDisplay(moduleName) {
 
     const value =
@@ -1342,274 +1399,1003 @@ function getModuleDisplay(moduleName) {
             .trim()
             .toLowerCase();
 
+
     const modules = {
-        "home": { name: "Home", icon: "🏠", theme: "home" },
-        "homepage": { name: "Home", icon: "🏠", theme: "home" },
-        "social-media-safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
-        "social media safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
-        "safety": { name: "Social Media Safety", icon: "🛡️", theme: "safety" },
-        "digital-footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
-        "digital footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
-        "footprint": { name: "Digital Footprint", icon: "👣", theme: "footprint" },
-        "scams": { name: "Scams", icon: "🚨", theme: "scams" },
-        "scam": { name: "Scams", icon: "🚨", theme: "scams" },
-        "quiz": { name: "Safety Quiz", icon: "🧠", theme: "quiz" },
-        "safety quiz": { name: "Safety Quiz", icon: "🧠", theme: "quiz" },
-        "resources": { name: "Resources", icon: "📚", theme: "resources" },
-        "help & resources": { name: "Resources", icon: "📚", theme: "resources" },
-        "help and resources": { name: "Resources", icon: "📚", theme: "resources" }
+
+        "home": {
+            name: "Home",
+            icon: "🏠",
+            theme: "home"
+        },
+
+        "homepage": {
+            name: "Home",
+            icon: "🏠",
+            theme: "home"
+        },
+
+        "social-media-safety": {
+            name: "Social Media Safety",
+            icon: "🛡️",
+            theme: "safety"
+        },
+
+        "social media safety": {
+            name: "Social Media Safety",
+            icon: "🛡️",
+            theme: "safety"
+        },
+
+        "safety": {
+            name: "Social Media Safety",
+            icon: "🛡️",
+            theme: "safety"
+        },
+
+        "digital-footprint": {
+            name: "Digital Footprint",
+            icon: "👣",
+            theme: "footprint"
+        },
+
+        "digital footprint": {
+            name: "Digital Footprint",
+            icon: "👣",
+            theme: "footprint"
+        },
+
+        "footprint": {
+            name: "Digital Footprint",
+            icon: "👣",
+            theme: "footprint"
+        },
+
+        "scams": {
+            name: "Scams",
+            icon: "🚨",
+            theme: "scams"
+        },
+
+        "scam": {
+            name: "Scams",
+            icon: "🚨",
+            theme: "scams"
+        },
+
+        "quiz": {
+            name: "Safety Quiz",
+            icon: "🧠",
+            theme: "quiz"
+        },
+
+        "safety quiz": {
+            name: "Safety Quiz",
+            icon: "🧠",
+            theme: "quiz"
+        },
+
+        "resources": {
+            name: "Resources",
+            icon: "📚",
+            theme: "resources"
+        },
+
+        "help & resources": {
+            name: "Resources",
+            icon: "📚",
+            theme: "resources"
+        },
+
+        "help and resources": {
+            name: "Resources",
+            icon: "📚",
+            theme: "resources"
+        }
+
     };
 
-    if (modules[value]) return modules[value];
+
+    if (modules[value]) {
+
+        return modules[value];
+
+    }
+
 
     return {
-        name: String(moduleName || "Other Module"),
+
+        name:
+            String(
+                moduleName ||
+                "Other Module"
+            ),
+
         icon: "📌",
+
         theme: "other"
+
     };
+
 }
 
+
+/* =====================================================
+   AVATAR THEME
+===================================================== */
+
 function getAvatarTheme(index) {
+
     return [
+
         "avatar-mint",
         "avatar-lavender",
         "avatar-blue",
         "avatar-peach",
         "avatar-yellow",
         "avatar-pink"
+
     ][index % 6];
+
 }
+
+
+/* =====================================================
+   RENDER INTERACTIONS
+===================================================== */
 
 function renderInteractions(interactions) {
 
-    const container = $("interactionsExplorer");
+    const container =
+        $("interactionsExplorer");
+
 
     if (!interactions.length) {
+
         container.innerHTML = `
+
             <div class="table-message">
+
                 No interactions recorded yet.
+
             </div>
+
         `;
+
         return;
+
     }
 
-    const moduleGroups = new Map();
 
-    interactions.forEach(interaction => {
+    /*
+     * Explorer-only data.
+     *
+     * We do NOT modify the original
+     * interactions array.
+     */
+    const explorerInteractions =
+        interactions.filter(
+            interaction =>
+                !isExplorerSystemActivity(
+                    interaction.activity
+                )
+        );
 
-        const moduleInfo = getModuleDisplay(interaction.module);
-        const moduleKey = moduleInfo.name;
 
-        if (!moduleGroups.has(moduleKey)) {
-            moduleGroups.set(moduleKey, {
-                ...moduleInfo,
-                users: new Map(),
-                activities: new Map(),
-                total: 0
-            });
+    if (!explorerInteractions.length) {
+
+        container.innerHTML = `
+
+            <div class="table-message">
+
+                No learning activities recorded yet.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const moduleGroups =
+        new Map();
+
+
+    /*
+     * Build:
+     *
+     * Module
+     *    ↓
+     * Participant
+     *    ↓
+     * Activity
+     */
+    explorerInteractions.forEach(
+        interaction => {
+
+            const moduleInfo =
+                getModuleDisplay(
+                    interaction.module
+                );
+
+
+            const moduleKey =
+                moduleInfo.name;
+
+
+            if (
+                !moduleGroups.has(
+                    moduleKey
+                )
+            ) {
+
+                moduleGroups.set(
+                    moduleKey,
+                    {
+                        ...moduleInfo,
+                        users: new Map(),
+                        activities: new Map(),
+                        total: 0
+                    }
+                );
+
+            }
+
+
+            const moduleGroup =
+                moduleGroups.get(
+                    moduleKey
+                );
+
+
+            const participantId =
+                Number(
+                    interaction.participant_id
+                );
+
+
+            const userKey =
+
+                Number.isInteger(
+                    participantId
+                ) &&
+                participantId > 0
+
+                    ? `id-${participantId}`
+
+                    : `name-${String(
+                        interaction.name ||
+                        "Unknown"
+                    )
+                        .trim()
+                        .toLowerCase()}`;
+
+
+            if (
+                !moduleGroup.users.has(
+                    userKey
+                )
+            ) {
+
+                moduleGroup.users.set(
+                    userKey,
+                    {
+                        participantId,
+                        name:
+                            interaction.name ||
+                            "Unknown participant",
+                        activities:
+                            new Map(),
+                        interactions: []
+                    }
+                );
+
+            }
+
+
+            const user =
+                moduleGroup.users.get(
+                    userKey
+                );
+
+
+            const activityName =
+                String(
+                    interaction.activity ||
+                    "Activity"
+                ).trim();
+
+
+            const activityKey =
+                activityName.toLowerCase();
+
+
+            if (
+                !user.activities.has(
+                    activityKey
+                )
+            ) {
+
+                user.activities.set(
+                    activityKey,
+                    activityName
+                );
+
+            }
+
+
+            user.interactions.push(
+                interaction
+            );
+
+
+            if (
+                !moduleGroup.activities.has(
+                    activityKey
+                )
+            ) {
+
+                moduleGroup.activities.set(
+                    activityKey,
+                    {
+                        name:
+                            activityName,
+                        participants:
+                            new Set(),
+                        total: 0
+                    }
+                );
+
+            }
+
+
+            const activity =
+                moduleGroup.activities.get(
+                    activityKey
+                );
+
+
+            activity.participants.add(
+                userKey
+            );
+
+
+            activity.total += 1;
+
+
+            moduleGroup.total += 1;
+
         }
+    );
 
-        const moduleGroup = moduleGroups.get(moduleKey);
-        const participantId = Number(interaction.participant_id);
 
-        const userKey =
-            Number.isInteger(participantId) && participantId > 0
-                ? `id-${participantId}`
-                : `name-${String(interaction.name || "Unknown")
-                    .trim()
-                    .toLowerCase()}`;
-
-        if (!moduleGroup.users.has(userKey)) {
-            moduleGroup.users.set(userKey, {
-                participantId,
-                name: interaction.name || "Unknown participant",
-                activities: new Map(),
-                interactions: []
-            });
-        }
-
-        const user = moduleGroup.users.get(userKey);
-        const activityName = String(interaction.activity || "Activity").trim();
-        const activityKey = activityName.toLowerCase();
-
-        if (!user.activities.has(activityKey)) {
-            user.activities.set(activityKey, activityName);
-        }
-
-        user.interactions.push(interaction);
-
-        if (!moduleGroup.activities.has(activityKey)) {
-            moduleGroup.activities.set(activityKey, {
-                name: activityName,
-                participants: new Set(),
-                total: 0
-            });
-        }
-
-        const activity = moduleGroup.activities.get(activityKey);
-        activity.participants.add(userKey);
-        activity.total += 1;
-        moduleGroup.total += 1;
-    });
-
+    /*
+     * Keep the modules in the same
+     * logical order throughout Admin.
+     */
     const preferredOrder = [
+
         "Home",
+
         "Social Media Safety",
+
         "Digital Footprint",
+
         "Scams",
+
         "Safety Quiz",
+
         "Resources"
+
     ];
 
-    const groups = Array.from(moduleGroups.values()).sort((a, b) => {
-        const ai = preferredOrder.indexOf(a.name);
-        const bi = preferredOrder.indexOf(b.name);
 
-        if (ai !== -1 || bi !== -1) {
-            return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-        }
+    const groups =
+        Array.from(
+            moduleGroups.values()
+        ).sort(
+            (a, b) => {
 
-        return b.total - a.total;
-    });
+                const ai =
+                    preferredOrder.indexOf(
+                        a.name
+                    );
+
+
+                const bi =
+                    preferredOrder.indexOf(
+                        b.name
+                    );
+
+
+                if (
+                    ai !== -1 ||
+                    bi !== -1
+                ) {
+
+                    return (
+
+                        ai === -1
+                            ? 99
+                            : ai
+
+                    ) - (
+
+                        bi === -1
+                            ? 99
+                            : bi
+
+                    );
+
+                }
+
+
+                return (
+                    b.total -
+                    a.total
+                );
+
+            }
+        );
+
 
     container.innerHTML = `
-        <div class="interaction-explorer-intro">
+
+        <div
+            class="interaction-explorer-intro"
+        >
+
             <div>
-                <span class="interaction-explorer-eyebrow">LEARNING ACTIVITY</span>
-                <h4>Explore participant engagement</h4>
+
+                <span
+                    class="interaction-explorer-eyebrow"
+                >
+                    LEARNING ACTIVITY
+                </span>
+
+                <h4>
+                    Explore participant engagement
+                </h4>
+
                 <p>
                     Open a module to see who interacted with it and which activity reached the most participants.
                 </p>
+
             </div>
-            <span class="interaction-explorer-total">${interactions.length} total</span>
+
+            <span
+                class="interaction-explorer-total"
+            >
+                ${interactions.length} total
+            </span>
+
         </div>
 
-        <div class="module-interaction-list">
-            ${groups.map((module, moduleIndex) => {
 
-                const moduleId = `interaction-module-${moduleIndex}`;
-                const users = Array.from(module.users.values()).sort((a, b) => {
-                    if (a.name && b.name) return a.name.localeCompare(b.name);
-                    return b.interactions.length - a.interactions.length;
-                });
+        <div
+            class="module-interaction-list"
+        >
 
-                const activityList = Array.from(module.activities.values()).sort((a, b) => {
-                    const participantDifference = b.participants.size - a.participants.size;
-                    if (participantDifference !== 0) return participantDifference;
-                    return b.total - a.total;
-                });
+            ${groups.map(
+                (
+                    module,
+                    moduleIndex
+                ) => {
 
-                const mostEngaging = activityList[0] || null;
+                    const moduleId =
+                        `interaction-module-${moduleIndex}`;
 
-                return `
-                    <article class="module-interaction-card theme-${module.theme}">
-                        <button
-                            type="button"
-                            class="module-interaction-header"
-                            data-module-target="${moduleId}"
-                            aria-expanded="false"
-                            aria-controls="${moduleId}"
+
+                    const users =
+                        Array.from(
+                            module.users.values()
+                        ).sort(
+                            (a, b) => {
+
+                                if (
+                                    a.name &&
+                                    b.name
+                                ) {
+
+                                    return a.name.localeCompare(
+                                        b.name
+                                    );
+
+                                }
+
+
+                                return (
+                                    b.interactions.length -
+                                    a.interactions.length
+                                );
+
+                            }
+                        );
+
+
+                    /*
+                     * Most engaging activity:
+                     *
+                     * 1. Most unique participants
+                     * 2. Total interactions as tie-breaker
+                     */
+                    const activityList =
+                        Array.from(
+                            module.activities.values()
+                        ).sort(
+                            (a, b) => {
+
+                                const participantDifference =
+                                    b.participants.size -
+                                    a.participants.size;
+
+
+                                if (
+                                    participantDifference !==
+                                    0
+                                ) {
+
+                                    return participantDifference;
+
+                                }
+
+
+                                return (
+                                    b.total -
+                                    a.total
+                                );
+
+                            }
+                        );
+
+
+                    const mostEngaging =
+                        activityList[0] ||
+                        null;
+
+
+                    return `
+
+                        <article
+                            class="module-interaction-card theme-${module.theme}"
                         >
-                            <span class="module-interaction-title-wrap">
-                                <span class="module-interaction-icon">${module.icon}</span>
-                                <span>
-                                    <strong class="module-interaction-title">${escapeHTML(module.name)}</strong>
-                                    <small>${users.length} ${users.length === 1 ? "participant" : "participants"} · ${module.total} ${module.total === 1 ? "activity" : "activities"}</small>
+
+                            <button
+                                type="button"
+                                class="module-interaction-header"
+                                data-module-target="${moduleId}"
+                                aria-expanded="false"
+                                aria-controls="${moduleId}"
+                            >
+
+                                <span
+                                    class="module-interaction-title-wrap"
+                                >
+
+                                    <span
+                                        class="module-interaction-icon"
+                                    >
+                                        ${module.icon}
+                                    </span>
+
+                                    <span>
+
+                                        <strong
+                                            class="module-interaction-title"
+                                        >
+                                            ${escapeHTML(
+                                                module.name
+                                            )}
+                                        </strong>
+
+                                        <small>
+                                            ${users.length}
+                                            ${
+                                                users.length === 1
+                                                    ? "participant"
+                                                    : "participants"
+                                            }
+
+                                            ·
+
+                                            ${module.total}
+
+                                            ${
+                                                module.total === 1
+                                                    ? "activity"
+                                                    : "activities"
+                                            }
+                                        </small>
+
+                                    </span>
+
                                 </span>
-                            </span>
-                            <span class="module-interaction-summary">
-                                <span class="module-total-badge">${module.total}</span>
-                                <span class="module-chevron" aria-hidden="true">›</span>
-                            </span>
-                        </button>
 
-                        <div id="${moduleId}" class="module-users-list hidden">
 
-                            ${mostEngaging ? `
-                                <div class="most-engaging-card">
-                                    <div class="most-engaging-icon">✦</div>
-                                    <div class="most-engaging-copy">
-                                        <span>MOST ENGAGING ACTIVITY</span>
-                                        <strong>${escapeHTML(mostEngaging.name)}</strong>
-                                        <small>${mostEngaging.participants.size} ${mostEngaging.participants.size === 1 ? "participant" : "participants"}</small>
+                                <span
+                                    class="module-interaction-summary"
+                                >
+
+                                    <span
+                                        class="module-total-badge"
+                                    >
+                                        ${module.total}
+                                    </span>
+
+                                    <span
+                                        class="module-chevron"
+                                        aria-hidden="true"
+                                    >
+                                        ›
+                                    </span>
+
+                                </span>
+
+                            </button>
+
+
+                            <div
+                                id="${moduleId}"
+                                class="module-users-list hidden"
+                            >
+
+                                ${
+                                    mostEngaging
+                                        ? `
+
+                                    <div
+                                        class="most-engaging-card"
+                                    >
+
+                                        <div
+                                            class="most-engaging-icon"
+                                        >
+                                            ✦
+                                        </div>
+
+                                        <div
+                                            class="most-engaging-copy"
+                                        >
+
+                                            <span>
+                                                MOST ENGAGING ACTIVITY
+                                            </span>
+
+                                            <strong>
+                                                ${escapeHTML(
+                                                    mostEngaging.name
+                                                )}
+                                            </strong>
+
+                                            <small>
+                                                ${
+                                                    mostEngaging
+                                                        .participants
+                                                        .size
+                                                }
+
+                                                ${
+                                                    mostEngaging
+                                                        .participants
+                                                        .size === 1
+                                                        ? "participant"
+                                                        : "participants"
+                                                }
+                                            </small>
+
+                                        </div>
+
                                     </div>
-                                </div>
-                            ` : ""}
 
-                            <div class="module-users-heading">
-                                <span>Participants</span>
-                                <small>${users.length} total</small>
+                                `
+                                        : ""
+                                }
+
+
+                                <div
+                                    class="module-users-heading"
+                                >
+
+                                    <span>
+                                        Participants
+                                    </span>
+
+                                    <small>
+                                        ${users.length}
+                                        total
+                                    </small>
+
+                                </div>
+
+
+                                ${users.map(
+                                    (
+                                        user,
+                                        userIndex
+                                    ) => {
+
+                                        const userId =
+                                            `${moduleId}-user-${userIndex}`;
+
+
+                                        const activityNames =
+                                            Array.from(
+                                                user.activities.values()
+                                            ).sort(
+                                                (
+                                                    a,
+                                                    b
+                                                ) =>
+                                                    a.localeCompare(
+                                                        b
+                                                    )
+                                            );
+
+
+                                        const avatar =
+                                            String(
+                                                user.name ||
+                                                "U"
+                                            )
+                                                .trim()
+                                                .charAt(0)
+                                                .toUpperCase();
+
+
+                                        return `
+
+                                            <div
+                                                class="module-user-card"
+                                            >
+
+                                                <button
+                                                    type="button"
+                                                    class="module-user-toggle"
+                                                    data-user-target="${userId}"
+                                                    aria-expanded="false"
+                                                    aria-controls="${userId}"
+                                                >
+
+                                                    <span
+                                                        class="module-user-left"
+                                                    >
+
+                                                        <span
+                                                            class="module-user-avatar ${getAvatarTheme(
+                                                                userIndex
+                                                            )}"
+                                                        >
+                                                            ${escapeHTML(
+                                                                avatar
+                                                            )}
+                                                        </span>
+
+
+                                                        <span>
+
+                                                            <strong
+                                                                class="module-user-name"
+                                                            >
+                                                                ${escapeHTML(
+                                                                    user.name
+                                                                )}
+                                                            </strong>
+
+                                                            <small>
+                                                                ${
+                                                                    user.activities.size
+                                                                }
+
+                                                                ${
+                                                                    user.activities.size ===
+                                                                    1
+                                                                        ? "activity"
+                                                                        : "activities"
+                                                                }
+                                                            </small>
+
+                                                        </span>
+
+                                                    </span>
+
+
+                                                    <span
+                                                        class="module-user-right"
+                                                    >
+
+                                                        <span
+                                                            class="module-user-count"
+                                                        >
+                                                            ${
+                                                                user.activities.size
+                                                            }
+                                                        </span>
+
+                                                        <span
+                                                            class="module-user-chevron"
+                                                            aria-hidden="true"
+                                                        >
+                                                            ›
+                                                        </span>
+
+                                                    </span>
+
+                                                </button>
+
+
+                                                <div
+                                                    id="${userId}"
+                                                    class="module-user-activities hidden"
+                                                >
+
+                                                    ${activityNames.map(
+                                                        activityName => `
+
+                                                        <div
+                                                            class="module-activity-row"
+                                                        >
+
+                                                            <div
+                                                                class="module-activity-icon"
+                                                            >
+                                                                ✓
+                                                            </div>
+
+                                                            <strong
+                                                                class="module-activity-name"
+                                                            >
+                                                                ${escapeHTML(
+                                                                    activityName
+                                                                )}
+                                                            </strong>
+
+                                                        </div>
+
+                                                    `
+                                                    ).join("")}
+
+                                                </div>
+
+                                            </div>
+
+                                        `;
+
+                                    }
+                                ).join("")}
+
                             </div>
 
-                            ${users.map((user, userIndex) => {
-                                const userId = `${moduleId}-user-${userIndex}`;
-                                const activityNames = Array.from(user.activities.values()).sort((a, b) => a.localeCompare(b));
-                                const avatar = String(user.name || "U").trim().charAt(0).toUpperCase();
+                        </article>
 
-                                return `
-                                    <div class="module-user-card">
-                                        <button
-                                            type="button"
-                                            class="module-user-toggle"
-                                            data-user-target="${userId}"
-                                            aria-expanded="false"
-                                            aria-controls="${userId}"
-                                        >
-                                            <span class="module-user-left">
-                                                <span class="module-user-avatar ${getAvatarTheme(userIndex)}">${escapeHTML(avatar)}</span>
-                                                <span>
-                                                    <strong class="module-user-name">${escapeHTML(user.name)}</strong>
-                                                    <small>${user.activities.size} ${user.activities.size === 1 ? "activity" : "activities"}</small>
-                                                </span>
-                                            </span>
-                                            <span class="module-user-right">
-                                                <span class="module-user-count">${user.activities.size}</span>
-                                                <span class="module-user-chevron" aria-hidden="true">›</span>
-                                            </span>
-                                        </button>
+                    `;
 
-                                        <div id="${userId}" class="module-user-activities hidden">
-                                            ${activityNames.map(activityName => `
-                                                <div class="module-activity-row">
-                                                    <div class="module-activity-icon">✓</div>
-                                                    <strong class="module-activity-name">${escapeHTML(activityName)}</strong>
-                                                </div>
-                                            `).join("")}
-                                        </div>
-                                    </div>
-                                `;
-                            }).join("")}
-                        </div>
-                    </article>
-                `;
-            }).join("")}
+                }
+            ).join("")}
+
         </div>
+
     `;
 
-    container.querySelectorAll("[data-module-target]").forEach(button => {
-        button.addEventListener("click", () => {
-            const target = $(button.dataset.moduleTarget);
-            const expanded = button.getAttribute("aria-expanded") === "true";
 
-            button.setAttribute("aria-expanded", String(!expanded));
-            target.classList.toggle("hidden", expanded);
-            button.closest(".module-interaction-card").classList.toggle("is-open", !expanded);
-        });
-    });
+    /*
+     * MODULE EXPAND / COLLAPSE
+     */
+    container
+        .querySelectorAll(
+            "[data-module-target]"
+        )
+        .forEach(
+            button => {
 
-    container.querySelectorAll("[data-user-target]").forEach(button => {
-        button.addEventListener("click", event => {
-            event.stopPropagation();
+                button.addEventListener(
+                    "click",
+                    () => {
 
-            const target = $(button.dataset.userTarget);
-            const expanded = button.getAttribute("aria-expanded") === "true";
+                        const target =
+                            $(
+                                button.dataset
+                                    .moduleTarget
+                            );
 
-            button.setAttribute("aria-expanded", String(!expanded));
-            target.classList.toggle("hidden", expanded);
-            button.closest(".module-user-card").classList.toggle("is-open", !expanded);
-        });
-    });
+
+                        const expanded =
+                            button.getAttribute(
+                                "aria-expanded"
+                            ) === "true";
+
+
+                        button.setAttribute(
+                            "aria-expanded",
+                            String(!expanded)
+                        );
+
+
+                        target.classList.toggle(
+                            "hidden",
+                            expanded
+                        );
+
+
+                        button
+                            .closest(
+                                ".module-interaction-card"
+                            )
+                            .classList.toggle(
+                                "is-open",
+                                !expanded
+                            );
+
+                    }
+                );
+
+            }
+        );
+
+
+    /*
+     * PARTICIPANT EXPAND / COLLAPSE
+     */
+    container
+        .querySelectorAll(
+            "[data-user-target]"
+        )
+        .forEach(
+            button => {
+
+                button.addEventListener(
+                    "click",
+                    event => {
+
+                        event.stopPropagation();
+
+
+                        const target =
+                            $(
+                                button.dataset
+                                    .userTarget
+                            );
+
+
+                        const expanded =
+                            button.getAttribute(
+                                "aria-expanded"
+                            ) === "true";
+
+
+                        button.setAttribute(
+                            "aria-expanded",
+                            String(!expanded)
+                        );
+
+
+                        target.classList.toggle(
+                            "hidden",
+                            expanded
+                        );
+
+
+                        button
+                            .closest(
+                                ".module-user-card"
+                            )
+                            .classList.toggle(
+                                "is-open",
+                                !expanded
+                            );
+
+                    }
+                );
+
+            }
+        );
+
 }
+
+
+/* =====================================================
+   ANALYTICS BARS
+===================================================== */
 
 function renderAnalyticsBars(
     containerId,
@@ -1666,7 +2452,9 @@ function renderAnalyticsBars(
 
                 <div class="analytics-bar">
 
-                    <div class="analytics-bar-top">
+                    <div
+                        class="analytics-bar-top"
+                    >
 
                         <span>
                             ${escapeHTML(label)}
@@ -1679,7 +2467,9 @@ function renderAnalyticsBars(
                     </div>
 
 
-                    <div class="bar-track">
+                    <div
+                        class="bar-track"
+                    >
 
                         <div
                             class="bar-fill"
@@ -1714,7 +2504,11 @@ function formatDate(value) {
         new Date(value);
 
 
-    if (Number.isNaN(date.getTime())) {
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
 
         return escapeHTML(value);
 
@@ -1749,11 +2543,15 @@ function formatTime(seconds) {
 
 
     const minutes =
-        Math.floor(value / 60);
+        Math.floor(
+            value / 60
+        );
 
 
     const remainingSeconds =
-        Math.floor(value % 60);
+        Math.floor(
+            value % 60
+        );
 
 
     if (minutes <= 0) {
@@ -1838,7 +2636,8 @@ function showSection(sectionId) {
 
         item.classList.toggle(
             "active",
-            item.dataset.section === sectionId
+            item.dataset.section ===
+            sectionId
         );
 
     });
@@ -1870,8 +2669,11 @@ function showSection(sectionId) {
 
 
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 
 }
@@ -1954,12 +2756,15 @@ document.addEventListener(
 
 
                     if (!button) {
+
                         return;
+
                     }
 
 
                     showParticipantDetails(
-                        button.dataset.participantId
+                        button.dataset
+                            .participantId
                     );
 
                 }
@@ -1984,7 +2789,8 @@ document.addEventListener(
                     () => {
 
                         showSection(
-                            button.dataset.section
+                            button.dataset
+                                .section
                         );
 
                     }

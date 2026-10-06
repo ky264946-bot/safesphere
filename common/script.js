@@ -242,39 +242,46 @@ function trackInteraction(
      */
     const data = {
 
-        sessionId:
-            sessionId,
+    participantId:
+        participant.participantId ||
+        getStorageItem(
+            "participantId"
+        ) ||
+        null,
 
-        name:
-            participant.name ||
-            getStorageItem(
-                "participantName"
-            ) ||
-            null,
+    sessionId:
+        sessionId,
 
-        /*
-         * Welcome currently stores
-         * ageGroup rather than numeric age.
-         *
-         * We do not invent an age value.
-         */
-        age:
-            participant.age ||
-            null,
+    name:
+        participant.name ||
+        getStorageItem(
+            "participantName"
+        ) ||
+        null,
 
-        module:
-            "Home",
+    /*
+     * Welcome currently stores
+     * ageGroup rather than numeric age.
+     *
+     * We do not invent an age value.
+     */
+    age:
+        participant.age ||
+        null,
 
-        activity:
-            activity,
+    module:
+        "Home",
 
-        action:
-            action,
+    activity:
+        activity,
 
-        result:
-            String(result)
+    action:
+        action,
 
-    };
+    result:
+        String(result)
+
+};
 
 
     /*
